@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#102b4e">
+<title>برنامج الرصد الذكي</title>
+<link id="appFavicon" rel="icon" type="image/svg+xml" href="">
+<link id="appleIcon" rel="apple-touch-icon" href="">
+<style>
+:root{color-scheme:light;--navy:#102b4e;--navy2:#173d68;--gold:#c6a24a;--gold2:#e2c879;--bg:#f3f6fa;--ink:#1d2b3b;--muted:#718096;--line:#e3e9f0;--white:#fff;--green:#18865b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;overscroll-behavior-y:contain}
+input,select,textarea{font-size:16px !important;font-family:Tahoma,Arial,sans-serif}
+
+/* تنسيق الشعار الرسمي */
+.app-logo{
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  background:#081629;
+  border:2px solid var(--gold2);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  flex-shrink:0;
+  box-shadow:0 4px 12px rgba(0,0,0,.28);
+}
+.app-logo img, .app-logo svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* شاشة البداية */
+#start{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(circle at 50% 0,#1f4a80,#0b1f3a 70%);color:#fff;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex}
+.st-in{margin:auto;width:100%;max-width:460px}.st-in p{margin:0}.st-min{font-weight:bold;color:#e2c879;font-size:15px}
+#start .app-logo{width:118px;height:118px;border-radius:50%;margin:16px auto 12px;border:3px solid #e2c879;box-shadow:0 8px 25px rgba(0,0,0,.45)}
+#start h1{font-size:28px;margin:0 0 6px}.st-sub{color:#cbd9ee;font-size:14px}
+.st-card{background:#fff;color:#1d2b3b;border-radius:16px;border-top:5px solid #c6a24a;margin:18px 0;padding:14px 16px}
+.st-card h2{font-size:15px;color:#102b4e;margin:0 0 6px}
+.st-card label{display:grid;gap:4px;text-align:right;font-size:12px;color:#718096;margin-top:9px}
+.st-card input{width:100%;font-weight:bold;text-align:center;color:#14263d;background:#fff;border:1px solid #c9d3df;border-radius:9px;padding:10px}
+.st-card input[readonly]{border-color:transparent;border-bottom-color:#e3e9f0;border-radius:0;background:#f8fafc}
+#ssave,#sedit,#snew{width:100%;margin-top:10px;border-radius:9px;padding:11px;font-size:14px;cursor:pointer;border:1px solid #102b4e;background:#102b4e;color:#fff}
+#sedit{background:#fff;color:#102b4e}
+#snew{background:#fff9e9;color:#765d22;border-color:#e2c879}
+#smsg{font-size:12px;color:#18865b;margin-top:6px;font-weight:bold}
+#enter{width:100%;border:0;border-radius:13px;padding:15px;font:bold 18px Tahoma;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.st-hint{font-size:12px;color:#cbd9ee;margin-top:8px!important}
+#start footer{margin-top:20px;font-size:13px}#start footer small{display:block;color:#9eb0c5;margin-top:5px}
+
+/* الهيكل العام */
+.app{display:flex;min-height:100vh}
+.sidebar{width:270px;background:linear-gradient(180deg,var(--navy),#0b203a);color:#fff;padding:22px 16px;position:fixed;right:0;top:0;bottom:0;overflow:auto;z-index:15}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 22px;border-bottom:1px solid #ffffff22}
+.brand h1{font-size:17px;margin:0 0 5px}.brand small{color:#cbd6e4;font-size:11px}
+.nav-title{font-size:11px;color:#9eb0c5;margin:24px 10px 9px}
+.nav button{width:100%;border:0;background:transparent;color:#dce5ef;text-align:right;padding:12px 13px;border-radius:10px;font:14px Tahoma;cursor:pointer;margin:2px 0;display:flex;gap:11px;align-items:center}
+.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav button.active{border-right:3px solid var(--gold2)}
+.nav .ico{width:22px;text-align:center;color:var(--gold2);font-size:17px}
+.side-foot{border-top:1px solid #ffffff22;margin-top:25px;padding:16px 8px;color:#bdc9d8;font-size:11px;line-height:1.9}
+.main{margin-right:270px;width:calc(100% - 270px);padding:25px 30px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}
+.breadcrumb{color:var(--muted);font-size:13px}.top-actions{display:flex;align-items:center;gap:10px}
+.demo{background:#fff7df;color:#87671c;border:1px solid #ead9a4;border-radius:30px;padding:8px 13px;font-size:12px}
+.profile{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:30px;font-size:12px}
+.avatar{width:29px;height:29px;background:#e8eef6;color:var(--navy);border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.page-title{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 22px;gap:12px}
+.page-title h2{font-size:23px;color:var(--navy);margin:0 0 7px}.page-title p{margin:0;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:9px;padding:12px 16px;background:var(--navy);color:#fff;font:14px Tahoma;cursor:pointer;touch-action:manipulation}
+.btn.gold{background:var(--gold);color:#172b43;font-weight:bold}.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.danger{background:#b3261e;color:#fff}
+.sections{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.section-card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #102b4e08;padding:20px;cursor:pointer;transition:.18s;border-top:4px solid var(--gold)}
+.section-card:active{transform:scale(.98)}
+.section-card .bigico{width:48px;height:48px;background:#f6f1e5;border-radius:13px;display:grid;place-items:center;color:#92712a;font-size:23px;margin-bottom:14px}
+.section-card h4{margin:0 0 8px;color:var(--navy);font-size:16px}.section-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.arrow{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--navy);font-size:12px;font-weight:bold}
+.content-page{display:none}.content-page.active{display:block}
+.placeholder{padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;line-height:1.8;color:var(--muted)}
+input,select,textarea{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right}th{background:#f7f9fc;color:var(--navy)}
+.note{background:#fff9e9;border:1px solid #f0e2b9;color:#765d22;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.8;margin:12px 0}
+.footer{text-align:center;color:#8491a1;font-size:11px;margin:30px 0 0}
+.menu{display:none}[hidden]{display:none!important}
+
+/* الرصد ولوحة اللمس */
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pick label,#cfg label{display:grid;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+.pick select{width:100%}
+.status{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px}
+#prog{width:100%;height:8px;accent-color:var(--gold)}
+.row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;flex-wrap:wrap}
+.row:focus-within{border-color:var(--gold);background:#fffdf5}
+.row b{flex:1 1 100%;font-size:15px;color:var(--navy);margin-bottom:4px}
+.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;width:100%}
+.cells label,.sum{display:grid;gap:2px;text-align:center;font-size:11px;color:var(--muted);min-width:0}
+.cells input{width:100%;text-align:center;font-size:18px !important;font-weight:bold;padding:8px 2px;border:1px solid #cbd5e1;border-radius:8px}
+.cells input:focus{outline:2px solid var(--gold);border-color:var(--gold);background:#fffbeb}
+input.bad{background:#fdecea !important;border-color:#b3261e !important;color:#b3261e !important}
+.sum b{font-size:18px;color:var(--navy);align-self:center;padding:8px 0;background:#f1f5f9;border-radius:8px}
+#msg{color:#b3261e;font-weight:bold;margin:10px 0;min-height:1.2em;font-size:13px}
+#actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#actions .btn{flex:1;font-size:15px;padding:14px}
+#keys{position:fixed;bottom:0;left:0;right:270px;background:#fff;border-top:3px solid var(--gold);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr;z-index:25;box-shadow:0 -4px 15px rgba(0,0,0,.1)}
+#keys button{font:bold 20px Tahoma;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#keys button:active{background:var(--gold2)}
+#keys .go{grid-row:span 2;background:var(--navy);color:#fff;font-size:15px}
+#keys .zero{grid-column:span 2}
+body.pad .main{padding-bottom:260px}
+
+/* نماذج وبطاقات */
+.form{display:grid;gap:10px;max-width:460px;margin-bottom:18px;color:var(--ink)}
+.form label{display:grid;gap:4px;font-size:13px}
+.form input,.form select{width:100%}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:7px 11px;background:#fff;font-size:12px}
+.checks input{width:auto}
+.back{margin-bottom:12px}
+.section-card.home{border:0;color:#fff;box-shadow:0 10px 24px #102b4e30}
+.section-card.home h4,.section-card.home p,.section-card.home .arrow{color:#fff}.section-card.home h4{font-size:19px}
+.section-card.home .bigico{background:#ffffff2e;color:#fff;font-size:28px;width:58px;height:58px}
+.c-admin{background:linear-gradient(140deg,#2563c9,#122f66)}.c-teach{background:linear-gradient(140deg,#0e8f72,#07493f)}.c-mgr{background:linear-gradient(140deg,#8b46c9,#46176f)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.tile{border-radius:13px;padding:12px;color:#fff;font-size:12px}.tile b{display:block;font-size:24px;margin-top:4px}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+.scroll th,.scroll td{text-align:center;padding:8px 6px;white-space:nowrap}
+.scroll td:first-child,.scroll th:first-child{text-align:right;position:sticky;right:0;background:#fff;z-index:2}
+.st0{background:#e9edf2;color:#4a5666;padding:4px 8px;border-radius:6px;font-size:11px;display:inline-block}
+.st1{background:#ffe7ad;color:#6b4a00;padding:4px 8px;border-radius:6px;font-size:11px;display:inline-block}
+.st3{background:#c5edd9;color:#0b5c40;padding:4px 8px;border-radius:6px;font-size:11px;display:inline-block}
+.credit{display:grid;gap:3px;text-align:center;margin:0 auto 10px;padding:10px;border:1px solid #c6a24a;border-radius:12px;font-size:12px;line-height:1.7}.credit b{font-size:14px}.footer .credit{background:#fff;color:#102b4e}#start footer .credit{color:#e2c879}
+#xone{width:100%;margin-top:8px}
+details{margin-top:16px;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--line)}
+.chk{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;color:var(--navy)}
+.pill button{border:0;background:#fdecea;color:#b3261e;border-radius:50%;width:22px;height:22px;cursor:pointer;font-weight:bold}
+
+/* توافق الموبايل والشاشات الصغيرة */
+@media(max-width:1000px){.sidebar{width:225px}.main{margin-right:225px;width:calc(100% - 225px);padding:20px}.sections{grid-template-columns:1fr}#keys{right:225px}}
+@media(max-width:680px){
+  .sidebar{position:sticky;top:0;width:100%;bottom:auto;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .app{display:block}
+  .brand{border:0;padding:0 0 8px}
+  .brand .app-logo{width:42px;height:42px;border-radius:12px}
+  .brand h1{font-size:15px}
+  .menu{display:block;width:100%;background:#ffffff22;color:#fff;border:0;border-radius:9px;padding:10px;font:bold 14px Tahoma;cursor:pointer}
+  .sidebar .nav{display:none;margin-top:8px;grid-template-columns:1fr 1fr;gap:4px}
+  .sidebar.open .nav{display:grid}
+  .nav-title,.side-foot,.topbar{display:none}
+  .main{margin:0;width:100%;padding:14px 12px 35px}
+  .page-title{align-items:flex-start;flex-direction:column;margin-bottom:14px}
+  .page-title h2{font-size:20px}
+  .tiles{grid-template-columns:1fr 1fr}
+  #keys{right:0}
+  body.pad .main{padding-bottom:260px}
+}
+</style>
+</head>
+<body>
+
+<div id="start" dir="rtl">
+  <div class="st-in">
+    <p class="st-min">وزارة التربية والتعليم والتعليم الفني</p>
+    <div class="app-logo" id="startLogo" title="شعار برنامج الرصد الذكي"></div>
+    <h1>برنامج الرصد الذكي</h1>
+    <p class="st-sub">منظومة إدارة ورصد درجات الطلاب (نسخة الهاتف والكمبيوتر)</p>
+    <div class="st-card">
+      <h2>بيانات المؤسسة التعليمية</h2>
+      <label>المديرية التعليمية<input id="s_dir" autocomplete="off" placeholder="أدخل المديرية التعليمية"></label>
+      <label>الإدارة التعليمية<input id="s_adm" autocomplete="off" placeholder="أدخل الإدارة التعليمية"></label>
+      <label>اسم المدرسة<input id="s_sch" autocomplete="off" placeholder="أدخل اسم المدرسة"></label>
+      <label>مدير المدرسة<input id="s_head" autocomplete="off" placeholder="أدخل اسم مدير المدرسة"></label>
+      <button id="ssave">حفظ وفتح ملف المدرسة</button>
+      <button id="sedit" hidden>تعديل بيانات المدرسة</button>
+      <button id="snew" hidden>＋ بدء مدرسة جديدة (بيانات فارغة)</button>
+      <div id="smsg" role="status"></div>
+    </div>
+    <button id="enter">دخول إلى البرنامج</button>
+    <p class="st-hint">الرمز الافتراضي لإدارة البرنامج: <b>0000</b></p>
+    <footer>
+      <div class="credit">
+        <b>فكرة وتصميم السيد/ سالم حسين</b>
+        <span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span>
+        <span dir="ltr">01014435114</span>
+      </div>
+      إهداء مدرسة السادات الثانوية
+      <small>يعمل على الهاتف المحمول والكمبيوتر بدون إنترنت</small>
+    </footer>
+  </div>
+</div>
+
+<div dir="rtl" lang="ar" style="text-align:right">
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="app-logo" id="sideLogo" title="شعار برنامج الرصد الذكي"></div>
+    <div><h1>برنامج الرصد الذكي</h1><small id="sideSchoolName">الإدارة المدرسية والتحكم</small></div>
+  </div>
+  <button class="menu" id="menu" aria-expanded="false">☰ القائمة الرئيسية</button>
+  <div class="nav-title">القائمة الرئيسية</div>
+  <nav class="nav" id="mainNav">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>الرئيسية</button>
+    <button data-page="admin"><span class="ico">⚙</span>إدارة البرنامج</button>
+    <button data-page="teachers"><span class="ico">♙</span>المعلمين</button>
+    <button data-page="manager"><span class="ico">▥</span>متابعة مدير المدرسة</button>
+  </nav>
+  <div class="side-foot">نسخة متوافقة مع الموبايل<br>إهداء مدرسة السادات الثانوية</div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="breadcrumb">برنامج الرصد الذكي / <span id="crumb">الرئيسية</span></div>
+    <div class="top-actions"><span class="demo" id="schoolBadge">● بيانات مستقلة</span><div class="profile"><span class="avatar">م</span>مسؤول البرنامج</div></div>
+  </div>
+
+  <!-- الرئيسية -->
+  <section class="content-page dashboard active" id="dashboard">
+    <div class="page-title"><div><h2>مرحبًا بك في برنامج الرصد الذكي</h2><p id="dashSub">منصة موحدة لإدارة أعمال الرصد والمتابعة المدرسية.</p></div><button class="btn light" onclick="openStartScreen()">🏫 تغيير / بيانات المدرسة</button></div>
+    <div class="sections">
+      <div class="section-card home c-admin" onclick="showPage('admin')"><div class="bigico">⚙</div><h4>إدارة البرنامج</h4><p>إعداد بيانات المدرسة والفصول والمواد والطلاب والمعلمين، والتحكم الكامل في الرصد والتقارير.</p><div class="arrow"><span>فتح الإدارة</span><span>←</span></div></div>
+      <div class="section-card home c-teach" onclick="showPage('teachers')"><div class="bigico">♙</div><h4>المعلمين</h4><p>مساحة عمل المعلم للاطلاع على الفصول والمواد المسندة إليه، ورصد الدرجات واعتماد الكشوف.</p><div class="arrow"><span>دخول المعلمين</span><span>←</span></div></div>
+      <div class="section-card home c-mgr" onclick="showPage('manager')"><div class="bigico">▥</div><h4>متابعة مدير المدرسة</h4><p>متابعة نسب الإنجاز وحالة الرصد والاعتماد، وعرض المؤشرات على مستوى المدرسة.</p><div class="arrow"><span>فتح المتابعة</span><span>←</span></div></div>
+    </div>
+  </section>
+
+  <!-- بوابة التحقق لإدارة البرنامج -->
+  <section class="content-page" id="gate">
+    <div class="page-title"><div><h2>إدارة البرنامج</h2><p>أدخل رمز مسؤول البرنامج للمتابعة.</p></div></div>
+    <div class="placeholder">
+      <div class="note">الرمز الافتراضي للدخول لأول مرة هو: <b>0000</b> (يمكنك تغييره من الداخل)</div>
+      <div class="form">
+        <label>رمز المسؤول<input id="gpin" type="password" inputmode="numeric" placeholder="أدخل 0000" autocomplete="off"></label>
+        <button class="btn gold" id="gok">دخول</button>
+        <div id="gmsg" role="status" style="color:#b3261e;font-weight:bold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- لوحة تحكم الإدارة -->
+  <section class="content-page" id="admin">
+    <div class="page-title"><div><h2>إدارة البرنامج</h2><p>لوحة التحكم الرئيسية لمسؤول البرنامج.</p></div><button class="btn light" onclick="lockAdmin()">🔒 قفل الإدارة</button></div>
+    <div class="sections">
+      <div class="section-card" onclick="openAdminRasd()"><div class="bigico">✍</div><h4>رصد الدرجات</h4><p>رصد ومراجعة جميع المواد والفصول.</p></div>
+      <div class="section-card" onclick="showPage('assign')"><div class="bigico">♙</div><h4>المعلمين وتوزيع المواد</h4><p>حسابات المعلمين وإسناد المواد والفصول.</p></div>
+      <div class="section-card" onclick="showPage('students')"><div class="bigico">♧</div><h4>الطلاب</h4><p>إضافة وتعديل أسماء طلاب كل فصل.</p></div>
+      <div class="section-card" onclick="showPage('classes')"><div class="bigico">▦</div><h4>الفصول الدراسية</h4><p>إدارة فصول المدرسة وإضافة أو حذف الفصول.</p></div>
+      <div class="section-card" onclick="showPage('subjects')"><div class="bigico">▤</div><h4>المواد الدراسية</h4><p>المواد وتوزيع درجاتها.</p></div>
+      <div class="section-card" onclick="showPage('grading')"><div class="bigico">✎</div><h4>إعدادات الرصد</h4><p>تفعيل لوحة اللمس الرقمية للموبايل.</p></div>
+      <div class="section-card" onclick="showPage('reports')"><div class="bigico">▧</div><h4>التقارير والتصدير</h4><p>تصدير كشوف الرصد والشيت المجمع بصيغة Excel.</p></div>
+      <div class="section-card" onclick="showPage('backup')"><div class="bigico">⇅</div><h4>النسخة الاحتياطية</h4><p>حفظ كل بيانات المدرسة واستعادتها أو تصفيرها.</p></div>
+      <div class="section-card" onclick="showPage('logs')"><div class="bigico">◷</div><h4>سجل العمليات</h4><p>الاعتمادات وإعادة فتح الكشوف.</p></div>
+    </div>
+  </section>
+
+  <!-- بوابة المعلمين -->
+  <section class="content-page" id="teachers">
+    <div class="page-title"><div><h2>بوابة المعلمين</h2><p>اختر اسمك وأدخل الرمز السري للبدء في الرصد.</p></div></div>
+    <div class="placeholder">
+      <div id="noTeachersNote" class="note" hidden>لا يوجد معلمون مسجلون لهذه المدرسة بعد. يجب على مسؤول البرنامج إضافتهم من قسم <b>إدارة البرنامج ← المعلمين وتوزيع المواد</b>.</div>
+      <div class="form" id="teacherLoginForm">
+        <label>اسم المعلم<select id="who"></select></label>
+        <label>الرمز السري<input id="tpin" type="password" inputmode="numeric" placeholder="الافتراضي 1111" autocomplete="off"></label>
+        <button class="btn gold" id="tlogin">دخول</button>
+        <div id="tmsg" role="status" style="color:#b3261e;font-weight:bold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تغيير رمز مسؤول البرنامج عند أول دخول أو حسب الطلب -->
+  <section class="content-page" id="chg_admin">
+    <div class="page-title"><div><h2>تغيير رمز مسؤول البرنامج</h2><p id="chgAdminSub">تم تسجيل الدخول بالرمز الافتراضي. يُرجى تعيين رمز جديد من 4 أرقام على الأقل.</p></div></div>
+    <div class="placeholder">
+      <div class="form">
+        <label>الرمز الجديد لمسؤول البرنامج<input id="ap1" type="password" inputmode="numeric" autocomplete="new-password"></label>
+        <label>أعد كتابة الرمز الجديد<input id="ap2" type="password" inputmode="numeric" autocomplete="new-password"></label>
+        <button class="btn gold" id="apok">حفظ الرمز والدخول للإدارة</button>
+        <button class="btn light" id="apskip" onclick="showPage('admin')">تخطي الآن والمتابعة</button>
+        <div id="apmsg" role="status" style="color:#b3261e;font-weight:bold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تغيير رمز المعلم عند أول دخول -->
+  <section class="content-page" id="chg">
+    <div class="page-title"><div><h2>تغيير الرمز السري</h2><p>هذه أول مرة تدخل فيها. اختر رمزاً جديداً من 4 أرقام على الأقل.</p></div></div>
+    <div class="placeholder">
+      <div class="form">
+        <label>الرمز الجديد<input id="n1" type="password" inputmode="numeric" autocomplete="new-password"></label>
+        <label>أعد كتابة الرمز<input id="n2" type="password" inputmode="numeric" autocomplete="new-password"></label>
+        <button class="btn gold" id="nok">حفظ ومتابعة</button>
+        <div id="nmsg2" role="status" style="color:#b3261e"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- متابعة مدير المدرسة -->
+  <section class="content-page" id="manager">
+    <div class="page-title"><div><h2>متابعة مدير المدرسة</h2><p>متابعة نسب إنجاز الرصد والاعتماد لجميع الفصول والمواد.</p></div></div>
+    <div id="mbody"></div>
+  </section>
+
+  <!-- الفصول -->
+  <section class="content-page" id="classes">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>الفصول الدراسية</h2><p>إضافة وتخصيص فصول المدرسة.</p></div></div>
+    <div class="placeholder">
+      <div class="form">
+        <label>إضافة فصل جديد (مثال: 1/1 أو 8/1)<input id="newClsInput" placeholder="اكتب اسم الفصل"></label>
+        <button class="btn gold" id="addClsBtn">＋ إضافة الفصل</button>
+        <div id="clsMsg" role="status" style="color:var(--green);font-weight:bold"></div>
+      </div>
+      <b>الفصول المسجلة حالياً:</b>
+      <div class="pill-list" id="clsPills"></div>
+    </div>
+  </section>
+
+  <!-- المواد -->
+  <section class="content-page" id="subjects">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>المواد الدراسية</h2><p>توزيع الدرجات لكل مجموعة مواد.</p></div></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>المجموعة</th><th>عدد المواد</th><th>نظام الرصد</th></tr></thead>
+        <tbody>
+          <tr><td>المواد الأساسية</td><td>9</td><td>تقييم 15 + كراسة 15 + سلوك 10 + اختبار 30 = 70</td></tr>
+          <tr><td>التربية الرياضية</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr>
+          <tr><td>النشاط الاختياري</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">المواد الأساسية: اللغة العربية، اللغة الإنجليزية، الرياضيات، العلوم المتكاملة، التاريخ، الفلسفة، اللغة الثانية، تربية دينية، البرمجة والذكاء.</div>
+  </section>
+
+  <!-- إدارة الطلاب -->
+  <section class="content-page" id="students">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>إدارة الطلاب</h2><p>إضافة أو تعديل أسماء طلاب كل فصل يدوياً أو بالاستيراد من ملف Excel.</p></div></div>
+    
+    <!-- بطاقة الاستيراد من Excel -->
+    <div class="placeholder" style="margin-bottom:16px;border-top:4px solid var(--gold)">
+      <h3 style="margin:0 0 8px;color:var(--navy);font-size:16px">📥 استيراد الطلاب من ملف Excel (.xlsx / .xls / .csv)</h3>
+      <div class="note">
+        <b>يدعم البرنامج طريقتين للاستيراد الذكي من ملف Excel:</b><br>
+        1. <b>ملف مجمع لكل الفصول:</b> يحتوي على عمود لـ <b>(اسم الطالب)</b> وعمود لـ <b>(الفصل)</b> مثل: <code>1/1</code> أو <code>2/1</code> (أو أوراق عمل Sheet مسماة بأسماء الفصول)، فيقوم البرنامج بتوزيع كل طالب على فصله تلقائياً وإنشاء أي فصل غير موجود.<br>
+        2. <b>ملف لفصل واحد:</b> يحتوي على قائمة أسماء الطلاب فقط، ويتم استيراده للفصل المحدد أدناه.
+      </div>
+      <div class="form" style="max-width:540px">
+        <label>اختر ملف Excel من جهازك
+          <input type="file" id="excelStuFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+        </label>
+        <label>وضع الاستيراد
+          <select id="excelImportMode">
+            <option value="auto">توزيع تلقائي حسب عمود/ورقة الفصل (وإن لم يوجد يُضاف للفصل المختار أدناه)</option>
+            <option value="selected">استيراد جميع الأسماء إلى الفصل المختار أدناه فقط</option>
+          </select>
+        </label>
+        <label>طريقة التعامل مع البيانات الحالية
+          <select id="excelMergeMode">
+            <option value="replace">استبدال طلاب الفصول المستوردة بالقائمة الجديدة</option>
+            <option value="append">إضافة (دمج) على الطلاب الحاليين دون تكرار</option>
+          </select>
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn light" id="dlStuTemplate">⬇ تحميل نموذج Excel جاهز للتعبئة</button>
+        </div>
+      </div>
+      <div id="excelPreviewBox" hidden style="margin-top:12px;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px">
+        <div id="excelSummary" style="font-size:13px;color:var(--navy);font-weight:bold;margin-bottom:8px"></div>
+        <div id="excelPreviewTable" class="scroll" style="max-height:220px;overflow:auto;margin-bottom:10px"></div>
+        <button type="button" class="btn gold" id="confirmExcelImport" style="width:100%">✔ تأكيد وحفظ الطلاب المستوردين في فصولهم</button>
+      </div>
+      <div id="excelMsg" role="status" style="color:var(--green);font-weight:bold;margin-top:8px"></div>
+    </div>
+
+    <!-- الإدخال اليدوي / اللصق السريع -->
+    <div class="placeholder">
+      <h3 style="margin:0 0 8px;color:var(--navy);font-size:16px">✍ التعديل اليدوي أو اللصق المباشر لفصل محدد</h3>
+      <div class="form">
+        <label>اختر الفصل<select id="ncls"></select></label>
+      </div>
+      <p style="font-size:13px;margin:6px 0">اكتب أسماء الطلاب أو الصقها من Excel (كل طالب في سطر مستقل):</p>
+      <textarea id="nlist" rows="10" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1" placeholder="اكتب اسم كل طالب في سطر جديد..."></textarea>
+      <button class="btn gold" id="nsave" style="margin-top:10px;width:100%">حفظ أسماء الفصل</button>
+      <div id="nmsg" role="status" style="color:var(--green);font-weight:bold;margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- توزيع المواد والمعلمين -->
+  <section class="content-page" id="assign">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>المعلمين وتوزيع المواد</h2><p>إضافة معلم وإسناد المواد والفصول له، وإدارة رموز الدخول.</p></div></div>
+    <div class="placeholder">
+      <div class="form">
+        <label>اسم المعلم<input id="an" placeholder="أدخل اسم المعلم ثلاثياً"></label>
+        <div class="note">رمز المعلم الافتراضي <b>1111</b>، ويُطلب منه تغييره عند أول دخول.</div>
+        <b>المواد المسندة:</b><div class="checks" id="asubs"></div>
+        <b>الفصول المسندة:</b><div class="checks" id="acls"></div>
+        <button class="btn gold" id="asave">حفظ المعلم</button>
+        <div id="amsg" role="status" style="color:var(--green);font-weight:bold"></div>
+      </div>
+      <div id="tlist" style="margin:20px 0"></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <h4 style="color:var(--navy);margin:0 0 10px">إعدادات رموز الأمان</h4>
+      <div class="form">
+        <button class="btn light" id="chadmin">تغيير رمز مسؤول البرنامج (الافتراضي 0000)</button>
+        <button class="btn light" id="resetadmin">إعادة رمز مسؤول البرنامج إلى 0000</button>
+        <div id="cmsg" role="status" style="color:var(--green);font-weight:bold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- إعدادات الرصد -->
+  <section class="content-page" id="grading">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>إعدادات الرصد</h2><p>اختيار طريقة إدخال الدرجات المناسبة لجهازك.</p></div></div>
+    <div class="sections">
+      <div class="section-card" onclick="pickPad(true)"><div class="bigico">☷</div><h4>لوحة اللمس الرقمية (موصى به للموبايل)</h4><p>إظهار لوحة أرقام كبيرة أسفل شاشة الهاتف لسرعة الرصد بيد واحدة.</p></div>
+      <div class="section-card" onclick="pickPad(false)"><div class="bigico">⌨</div><h4>لوحة مفاتيح الهاتف / الكمبيوتر</h4><p>الاعتماد على لوحة المفاتيح الافتراضية للجهاز.</p></div>
+    </div>
+    <div id="gsetmsg" class="note"></div>
+  </section>
+
+  <!-- التقارير والتصدير -->
+  <section class="content-page" id="reports">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>التقارير والتصدير</h2><p>تصدير كشوف الرصد الفردية أو الشيت المجمع بصيغة Excel.</p></div></div>
+    <div class="placeholder">
+      <div class="form">
+        <label>الفصل<select id="xc"></select></label>
+        <label>المادة<select id="xs"></select></label>
+        <button class="btn gold" id="xgo">⬇ تحميل كشف المادة المحددة (Excel)</button>
+        <button class="btn" id="xall">⬇ تحميل الشيت المجمع لكل مواد الفصل (Excel)</button>
+        <div id="xmsg" role="status" style="color:var(--green);font-weight:bold"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- سجل العمليات -->
+  <section class="content-page" id="logs">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>سجل العمليات</h2><p>توثيق الاعتمادات وإعادة فتح الكشوف.</p></div></div>
+    <div id="logbox"></div>
+  </section>
+
+  <!-- النسخة الاحتياطية -->
+  <section class="content-page" id="backup">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>النسخة الاحتياطية وإدارة البيانات</h2><p>حفظ بيانات المدرسة الحالية واستعادتها أو تصفيرها للبدء من جديد.</p></div></div>
+    <div class="placeholder">
+      <div class="form">
+        <button class="btn gold" id="bsave">⬇ تنزيل نسخة احتياطية كاملة للمدرسة (JSON)</button>
+        <div id="bmsg" role="status" style="color:var(--green);font-weight:bold"></div>
+        <label style="margin-top:14px">استعادة نسخة محفوظة من الجهاز<input type="file" id="bfile" accept=".json,application/json"></label>
+        <div id="binfo" role="status"></div>
+        <button class="btn" id="bgo" hidden>نعم، استبدل بيانات المدرسة الحالية بهذه النسخة</button>
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <button class="btn danger" id="resetSchoolBtn">🗑 إفراغ بيانات المدرسة الحالية (تصفير كامل)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة رصد الدرجات -->
+  <section class="content-page" id="rasd">
+    <h3 id="hello" style="margin:0 0 10px;color:var(--navy)"></h3>
+    <button class="btn light" id="noNames" style="width:100%;margin-bottom:10px" onclick="openNames()">＋ إضافة / تعديل أسماء طلاب هذا الفصل</button>
+    <div class="pick">
+      <label>الفصل<select id="cls"></select></label>
+      <label>المادة<select id="sub"></select></label>
+    </div>
+    <div class="status"><span id="count"></span><span id="state"></span></div>
+    <progress id="prog" max="1" value="0"></progress>
+    <div id="list"></div>
+    <div id="msg" role="status"></div>
+    <div id="actions"></div>
+    <button class="btn light" id="xone">⬇ تصدير هذا الكشف (Excel)</button>
+    <details>
+      <summary style="cursor:pointer;font-weight:bold;color:var(--navy)">⚙ خيارات الرصد ولوحة الأرقام</summary>
+      <label class="chk"><input type="checkbox" id="usepad"> تفعيل لوحة الأرقام اللمسية الكبيرة أسفل الشاشة</label>
+      <label class="chk"><input type="checkbox" id="auto" checked> الانتقال التلقائي للخانة التالية عند اكتمال الرقم</label>
+    </details>
+  </section>
+
+  <div class="footer">
+    <div class="credit">
+      <b>فكرة وتصميم السيد/ سالم حسين</b>
+      <span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span>
+      <span dir="ltr">01014435114</span>
+    </div>
+    إهداء مدرسة السادات الثانوية
+  </div>
+</main>
+</div>
+<div id="keys" hidden></div>
+</div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+/* الشعار الرسمي للبرنامج بصيغة متجهة عالية الدقة مدمجة للعمل أونلاين وأوفلاين */
+const APP_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="شعار برنامج الرصد الذكي">
+  <defs>
+    <radialGradient id="bgG" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#1e88e5"/>
+      <stop offset="55%" stop-color="#0d47a1"/>
+      <stop offset="100%" stop-color="#061730"/>
+    </radialGradient>
+    <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="45%" stop-color="#e2b842"/>
+      <stop offset="100%" stop-color="#9e6f14"/>
+    </linearGradient>
+    <linearGradient id="ribbonG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1959b8"/>
+      <stop offset="100%" stop-color="#082352"/>
+    </linearGradient>
+  </defs>
+  <!-- الخلفية الدائرية -->
+  <circle cx="200" cy="200" r="192" fill="#050d1a"/>
+  <circle cx="200" cy="195" r="168" fill="url(#bgG)" stroke="url(#goldG)" stroke-width="11"/>
+  <!-- مسارات إلكترونية ذكية -->
+  <g stroke="#4fc3f7" stroke-width="3.5" fill="none" opacity="0.75" stroke-linecap="round">
+    <path d="M46 170 H85 L100 155"/>
+    <path d="M42 200 H92"/>
+    <path d="M52 230 H88 L104 246"/>
+    <path d="M354 165 H315 L298 148"/>
+    <path d="M358 198 H308"/>
+    <path d="M350 232 H312 L296 248"/>
+  </g>
+  <g fill="#81d4fa">
+    <circle cx="46" cy="170" r="4.5"/><circle cx="42" cy="200" r="4.5"/><circle cx="52" cy="230" r="4.5"/>
+    <circle cx="354" cy="165" r="4.5"/><circle cx="358" cy="198" r="4.5"/><circle cx="350" cy="232" r="4.5"/>
+  </g>
+  <!-- قبعة التخرج أعلى اليمين -->
+  <g transform="translate(215, 22) rotate(16)">
+    <polygon points="85,12 165,45 85,78 5,45" fill="#1e293b" stroke="url(#goldG)" stroke-width="4"/>
+    <path d="M38,60 V86 C38,98 132,98 132,86 V60" fill="#0f172a" stroke="url(#goldG)" stroke-width="3.5"/>
+    <line x1="145" y1="53" x2="152" y2="108" stroke="url(#goldG)" stroke-width="4"/>
+    <polygon points="146,106 158,106 162,128 142,128" fill="url(#goldG)"/>
+  </g>
+  <!-- لوح الرصد والكشوف -->
+  <g transform="translate(92, 74) rotate(-8)">
+    <rect x="0" y="18" width="152" height="196" rx="16" fill="#1565c0" stroke="#90caf9" stroke-width="3"/>
+    <rect x="12" y="30" width="128" height="172" rx="10" fill="#f8fafc"/>
+    <rect x="46" y="4" width="60" height="26" rx="9" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+    <circle cx="76" cy="15" r="5" fill="#0d47a1"/>
+    <!-- مربعات التحقق والسطور -->
+    <rect x="26" y="52" width="24" height="24" rx="5" fill="#1565c0"/>
+    <path d="M31 64 L36 69 L45 58" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="60" y1="59" x2="124" y2="59" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="60" y1="70" x2="108" y2="70" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+
+    <rect x="26" y="92" width="24" height="24" rx="5" fill="#1565c0"/>
+    <path d="M31 104 L36 109 L45 98" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="60" y1="99" x2="124" y2="99" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="60" y1="110" x2="105" y2="110" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+
+    <rect x="26" y="132" width="24" height="24" rx="5" fill="#1565c0"/>
+    <path d="M31 144 L36 149 L45 138" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="60" y1="139" x2="120" y2="139" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+    <line x1="60" y1="150" x2="98" y2="150" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- العدسة المكبرة والمؤشر البياني -->
+  <g transform="translate(232, 195)">
+    <circle cx="0" cy="0" r="66" fill="#0b3b75" stroke="url(#goldG)" stroke-width="9"/>
+    <circle cx="0" cy="0" r="56" fill="#e0f2fe" opacity="0.92"/>
+    <!-- أعمدة الرسم البياني -->
+    <rect x="-34" y="14" width="12" height="22" rx="2" fill="#0284c7"/>
+    <rect x="-17" y="4" width="12" height="32" rx="2" fill="#0369a1"/>
+    <rect x="0" y="-8" width="12" height="44" rx="2" fill="#0284c7"/>
+    <rect x="17" y="-20" width="12" height="56" rx="2" fill="#0d47a1"/>
+    <!-- السهم الذهبي الصاعد -->
+    <path d="M-36 8 Q-4 4 24 -28" stroke="url(#goldG)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <polygon points="31,-35 12,-31 25,-17" fill="url(#goldG)"/>
+    <!-- مقبض العدسة -->
+    <g transform="rotate(42)">
+      <rect x="64" y="-8" width="16" height="16" fill="url(#goldG)"/>
+      <rect x="78" y="-11" width="52" height="22" rx="7" fill="#0f172a" stroke="url(#goldG)" stroke-width="3.5"/>
+    </g>
+  </g>
+  <!-- الشريط الذهبي السفلي وعنوان الرصد الذكي -->
+  <g transform="translate(0, 268)">
+    <path d="M16,22 L54,14 L54,78 L16,86 L32,54 Z" fill="#0b2e6b" stroke="url(#goldG)" stroke-width="4"/>
+    <path d="M384,22 L346,14 L346,78 L384,86 L368,54 Z" fill="#0b2e6b" stroke="url(#goldG)" stroke-width="4"/>
+    <path d="M44,8 Q200,-12 356,8 L356,74 Q200,54 44,74 Z" fill="url(#ribbonG)" stroke="url(#goldG)" stroke-width="5"/>
+    <text x="200" y="48" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="bold" font-size="37" fill="#ffffff">
+      <tspan fill="#ffffff">الرصد </tspan><tspan fill="#ffd54f">الذكي</tspan>
+    </text>
+    <!-- نجمة وزخرفة سفلية -->
+    <line x1="125" y1="84" x2="182" y2="84" stroke="url(#goldG)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="218" y1="84" x2="275" y2="84" stroke="url(#goldG)" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="200,74 203,81 211,81 205,86 207,93 200,89 193,93 195,86 189,81 197,81" fill="url(#goldG)"/>
+  </g>
+</svg>`;
+
+function injectAppBranding(){
+  const startLogo = document.getElementById("startLogo");
+  const sideLogo = document.getElementById("sideLogo");
+  if(startLogo) startLogo.innerHTML = APP_LOGO_SVG;
+  if(sideLogo) sideLogo.innerHTML = APP_LOGO_SVG;
+
+  const svgUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(APP_LOGO_SVG);
+  const fav = document.getElementById("appFavicon");
+  const apple = document.getElementById("appleIcon");
+  if(fav) fav.href = svgUri;
+  if(apple) apple.href = svgUri;
+}
+injectAppBranding();
+
+const STORAGE_PREFIX = "rasd_smart_online_v3";
+const ACTIVE_SCHOOL_KEY = `${STORAGE_PREFIX}:active_school`;
+
+const DEFAULT_CLASSES = ["1/1","2/1","3/1","4/1","5/1","6/1","7/1"];
+const SUBJECTS = [
+  {id:"ar", name:"اللغة العربية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"en", name:"اللغة الإنجليزية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"math", name:"الرياضيات", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"sci", name:"العلوم المتكاملة", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"hist", name:"التاريخ", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"phil", name:"الفلسفة", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"fr", name:"اللغة الثانية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"rel", name:"تربية دينية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"prog", name:"البرمجة والذكاء", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
+  {id:"pe", name:"التربية الرياضية", cols:[{n:"أعمال سنة",m:70},{n:"امتحان عملي",m:30}]},
+  {id:"act", name:"النشاط الاختياري", cols:[{n:"أعمال سنة",m:70},{n:"امتحان عملي",m:30}]}
+];
+
+/* توليد مُعرّف فريد لكل مدرسة لعزل البيانات تماماً */
+function buildSchoolId(school){
+  const parts = [school?.dir, school?.adm, school?.sch]
+    .map(s => (s || "").trim().toLowerCase().replace(/\s+/g, "_"))
+    .filter(Boolean);
+  return parts.length ? parts.join("__") : "empty_school_default";
+}
+
+function getSchoolStorageKey(schoolId){
+  return `${STORAGE_PREFIX}:school:${encodeURIComponent(schoolId)}`;
+}
+
+/* إنشاء قاعدة بيانات فارغة تماماً بدون أي أسماء أو درجات تجريبية */
+function createEmptyDB(schoolMeta = {}){
+  const students = {};
+  DEFAULT_CLASSES.forEach(c => students[c] = []);
+  return {
+    school: {
+      dir: (schoolMeta.dir || "").trim(),
+      adm: (schoolMeta.adm || "").trim(),
+      sch: (schoolMeta.sch || "").trim(),
+      head: (schoolMeta.head || "").trim(),
+      locked: Boolean(schoolMeta.locked)
+    },
+    adminPin: "0000",
+    adminFirst: true,
+    usePad: window.innerWidth <= 768,
+    classes: [...DEFAULT_CLASSES],
+    students,
+    teachers: [],
+    grades: {},
+    approved: {},
+    logs: []
+  };
+}
+
+function loadDB(){
+  try{
+    const activeId = localStorage.getItem(ACTIVE_SCHOOL_KEY);
+    if(!activeId) return createEmptyDB();
+    const raw = localStorage.getItem(getSchoolStorageKey(activeId));
+    if(!raw) return createEmptyDB();
+    const parsed = JSON.parse(raw);
+    const base = createEmptyDB(parsed.school || {});
+    return {
+      ...base,
+      ...parsed,
+      adminFirst: typeof parsed.adminFirst === "boolean" ? parsed.adminFirst : (parsed.adminPin === "0000"),
+      school: { ...base.school, ...(parsed.school || {}) },
+      classes: Array.isArray(parsed.classes) && parsed.classes.length ? parsed.classes : [...DEFAULT_CLASSES],
+      students: parsed.students || base.students,
+      teachers: Array.isArray(parsed.teachers) ? parsed.teachers : [],
+      grades: parsed.grades || {},
+      approved: parsed.approved || {},
+      logs: Array.isArray(parsed.logs) ? parsed.logs : []
+    };
+  }catch(e){
+    return createEmptyDB();
+  }
+}
+
+function saveDB(){
+  try{
+    const schoolId = buildSchoolId(db.school);
+    localStorage.setItem(ACTIVE_SCHOOL_KEY, schoolId);
+    localStorage.setItem(getSchoolStorageKey(schoolId), JSON.stringify(db));
+    updateSchoolHeaderUI();
+  }catch(e){}
+}
+
+let db = loadDB();
+let adminUnlocked = false;
+let currentTeacher = null;
+let activeInput = null;
+
+function addLog(txt){
+  db.logs.unshift({t: new Date().toLocaleString("ar-EG"), txt});
+  if(db.logs.length > 150) db.logs.pop();
+  saveDB();
+}
+
+function updateSchoolHeaderUI(){
+  const sName = db.school.sch || "لم يتم تحديد اسم المدرسة";
+  document.getElementById("sideSchoolName").textContent = sName;
+  document.getElementById("schoolBadge").textContent = "● " + sName;
+  document.getElementById("dashSub").textContent = db.school.sch
+    ? `${db.school.sch} — ${db.school.adm || ""} (${db.school.dir || ""})`
+    : "منصة موحدة لإدارة أعمال الرصد والمتابعة المدرسية.";
+}
+
+/* شاشة البداية وعزل المدارس */
+const sFields = ["s_dir","s_adm","s_sch","s_head"];
+function initStart(){
+  document.getElementById("s_dir").value = db.school.dir || "";
+  document.getElementById("s_adm").value = db.school.adm || "";
+  document.getElementById("s_sch").value = db.school.sch || "";
+  document.getElementById("s_head").value = db.school.head || "";
+  setSchoolLock(db.school.locked);
+  updateSchoolHeaderUI();
+}
+
+function setSchoolLock(locked){
+  sFields.forEach(id => document.getElementById(id).readOnly = locked);
+  document.getElementById("ssave").hidden = locked;
+  document.getElementById("sedit").hidden = !locked;
+  document.getElementById("snew").hidden = !locked;
+}
+
+function openStartScreen(){
+  document.getElementById("smsg").textContent = "";
+  initStart();
+  document.getElementById("start").style.display = "flex";
+}
+
+document.getElementById("ssave").onclick = () => {
+  const newMeta = {
+    dir: document.getElementById("s_dir").value.trim(),
+    adm: document.getElementById("s_adm").value.trim(),
+    sch: document.getElementById("s_sch").value.trim(),
+    head: document.getElementById("s_head").value.trim(),
+    locked: true
+  };
+  const newSchoolId = buildSchoolId(newMeta);
+  const existingRaw = localStorage.getItem(getSchoolStorageKey(newSchoolId));
+
+  if(existingRaw){
+    localStorage.setItem(ACTIVE_SCHOOL_KEY, newSchoolId);
+    db = loadDB();
+    db.school = { ...db.school, ...newMeta };
+    saveDB();
+    document.getElementById("smsg").textContent = "✔ تم فتح ملف المدرسة المحفوظ بنجاح";
+  } else {
+    db = createEmptyDB(newMeta);
+    saveDB();
+    document.getElementById("smsg").textContent = "✔ تم إنشاء ملف جديد مستقل للمدرسة (بيانات فارغة)";
+  }
+  setSchoolLock(true);
+};
+
+document.getElementById("sedit").onclick = () => {
+  setSchoolLock(false);
+  document.getElementById("smsg").textContent = "";
+};
+
+document.getElementById("snew").onclick = () => {
+  localStorage.removeItem(ACTIVE_SCHOOL_KEY);
+  db = createEmptyDB();
+  adminUnlocked = false;
+  currentTeacher = null;
+  initStart();
+  setSchoolLock(false);
+  document.getElementById("smsg").textContent = "تم تجهيز نموذج فارغ لإدخال بيانات مدرسة جديدة.";
+};
+
+document.getElementById("enter").onclick = () => {
+  if(!db.school.locked){
+    db.school.dir = document.getElementById("s_dir").value.trim();
+    db.school.adm = document.getElementById("s_adm").value.trim();
+    db.school.sch = document.getElementById("s_sch").value.trim();
+    db.school.head = document.getElementById("s_head").value.trim();
+    saveDB();
+  }
+  document.getElementById("start").style.display = "none";
+  showPage("dashboard");
+};
+
+/* قائمة الموبايل والتنقل */
+const menuBtn = document.getElementById("menu");
+const sidebar = document.getElementById("sidebar");
+menuBtn.onclick = () => {
+  const open = sidebar.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+};
+
+document.querySelectorAll("#mainNav button").forEach(btn => {
+  btn.onclick = () => {
+    sidebar.classList.remove("open");
+    showPage(btn.dataset.page);
+  };
+});
+
+const PAGE_NAMES = {
+  dashboard:"الرئيسية", admin:"إدارة البرنامج", gate:"دخول الإدارة",
+  teachers:"بوابة المعلمين", manager:"متابعة مدير المدرسة", rasd:"رصد الدرجات",
+  students:"إدارة الطلاب", assign:"توزيع المواد", classes:"الفصول الدراسية",
+  subjects:"المواد الدراسية", grading:"إعدادات الرصد", reports:"التقارير",
+  backup:"النسخة الاحتياطية", logs:"سجل العمليات", chg:"تغيير الرمز", chg_admin:"تغيير رمز الإدارة"
+};
+
+function showPage(id){
+  if(id === "admin" && !adminUnlocked){
+    id = "gate";
+    document.getElementById("gpin").value = "";
+    document.getElementById("gmsg").textContent = "";
+  }
+  document.querySelectorAll(".content-page").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById(id);
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll("#mainNav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === id || (id==="gate" && b.dataset.page==="admin"));
+  });
+  document.getElementById("crumb").textContent = PAGE_NAMES[id] || id;
+  sidebar.classList.remove("open");
+  window.scrollTo(0,0);
+
+  if(id !== "rasd") toggleKeypad(false);
+  if(id === "teachers") renderTeacherLogin();
+  if(id === "manager") renderManager();
+  if(id === "students") renderStudentsAdmin();
+  if(id === "classes") renderClassesAdmin();
+  if(id === "assign") renderAssignAdmin();
+  if(id === "reports") renderReports();
+  if(id === "logs") renderLogs();
+  if(id === "grading") document.getElementById("gsetmsg").textContent = "الوضع الحالي: " + (db.usePad ? "لوحة اللمس الرقمية مفعلة" : "لوحة مفاتيح الجهاز");
+}
+
+/* التحقق من رمز الإدارة: دخول بالافتراضي 0000 ثم تغيير الباسورد */
+document.getElementById("gok").onclick = () => {
+  const val = document.getElementById("gpin").value.trim();
+  if(val === db.adminPin){
+    adminUnlocked = true;
+    if(db.adminFirst || val === "0000"){
+      document.getElementById("ap1").value = "";
+      document.getElementById("ap2").value = "";
+      document.getElementById("apmsg").textContent = "";
+      document.getElementById("chgAdminSub").textContent = "تم دخولك بالرمز الافتراضي (0000). يُفضل الآن تعيين كلمة مرور جديدة لمسؤول البرنامج.";
+      showPage("chg_admin");
+    } else {
+      showPage("admin");
+    }
+  } else {
+    document.getElementById("gmsg").textContent = "الرمز غير صحيح! الرمز الافتراضي هو 0000";
+  }
+};
+
+document.getElementById("apok").onclick = () => {
+  const p1 = document.getElementById("ap1").value.trim();
+  const p2 = document.getElementById("ap2").value.trim();
+  const msg = document.getElementById("apmsg");
+  if(p1.length < 4){ msg.textContent = "يجب أن يكون الرمز 4 أرقام على الأقل."; return; }
+  if(p1 !== p2){ msg.textContent = "الرمزان غير متطابقين."; return; }
+  if(p1 === "0000"){ msg.textContent = "اختر رمزًا مختلفًا عن الرمز الافتراضي 0000."; return; }
+  db.adminPin = p1;
+  db.adminFirst = false;
+  saveDB();
+  addLog("تغيير رمز مسؤول البرنامج بعد الدخول");
+  showPage("admin");
+};
+document.getElementById("gpin").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("gok").click(); });
+
+function lockAdmin(){
+  adminUnlocked = false;
+  showPage("dashboard");
+}
+
+/* بوابة المعلمين */
+function renderTeacherLogin(){
+  const sel = document.getElementById("who");
+  const note = document.getElementById("noTeachersNote");
+  const form = document.getElementById("teacherLoginForm");
+  document.getElementById("tpin").value = "";
+  document.getElementById("tmsg").textContent = "";
+
+  if(!db.teachers.length){
+    note.hidden = false;
+    form.hidden = true;
+    return;
+  }
+  note.hidden = true;
+  form.hidden = false;
+  sel.innerHTML = db.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+}
+
+document.getElementById("tlogin").onclick = () => {
+  const tid = document.getElementById("who").value;
+  const pin = document.getElementById("tpin").value.trim();
+  const t = db.teachers.find(x => x.id === tid);
+  if(!t){
+    document.getElementById("tmsg").textContent = "اختر اسم المعلم أولاً.";
+    return;
+  }
+  if(pin !== t.pin){
+    document.getElementById("tmsg").textContent = "الرمز السري غير صحيح! (الافتراضي: 1111)";
+    return;
+  }
+  currentTeacher = t;
+  if(t.first || pin === "1111"){
+    document.getElementById("n1").value = "";
+    document.getElementById("n2").value = "";
+    document.getElementById("nmsg2").textContent = "";
+    showPage("chg");
+  } else {
+    openTeacherRasd(t);
+  }
+};
+
+document.getElementById("tpin").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("tlogin").click(); });
+
+document.getElementById("nok").onclick = () => {
+  const p1 = document.getElementById("n1").value.trim();
+  const p2 = document.getElementById("n2").value.trim();
+  const msg = document.getElementById("nmsg2");
+  if(p1.length < 4){ msg.textContent = "يجب أن يكون الرمز 4 أرقام على الأقل."; return; }
+  if(p1 !== p2){ msg.textContent = "الرمزان غير متطابقين."; return; }
+  currentTeacher.pin = p1;
+  currentTeacher.first = false;
+  saveDB();
+  addLog(`تغيير الرمز السري للمعلم: ${currentTeacher.name}`);
+  openTeacherRasd(currentTeacher);
+};
+
+/* شاشة الرصد */
+function gKey(cls, subId){
+  return `${cls}__${subId}`;
+}
+
+function openAdminRasd(){
+  currentTeacher = null;
+  document.getElementById("hello").textContent = "رصد ومراجعة الدرجات (صلاحية الإدارة)";
+  populateRasdSelectors(db.classes, SUBJECTS.map(s => s.id));
+  showPage("rasd");
+  renderRasdRows();
+}
+
+function openTeacherRasd(t){
+  document.getElementById("hello").textContent = `مرحبًا: ${t.name}`;
+  const allowedCls = (t.cls && t.cls.length) ? t.cls.filter(c => db.classes.includes(c)) : db.classes;
+  const allowedSubs = (t.subs && t.subs.length) ? t.subs : SUBJECTS.map(s => s.id);
+  populateRasdSelectors(allowedCls.length ? allowedCls : db.classes, allowedSubs);
+  showPage("rasd");
+  renderRasdRows();
+}
+
+function populateRasdSelectors(clsList, subIds){
+  const clsSel = document.getElementById("cls");
+  const subSel = document.getElementById("sub");
+  clsSel.innerHTML = clsList.map(c => `<option value="${c}">${c}</option>`).join("");
+  const subObjs = SUBJECTS.filter(s => subIds.includes(s.id));
+  subSel.innerHTML = subObjs.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+  clsSel.onchange = renderRasdRows;
+  subSel.onchange = renderRasdRows;
+}
+
+function openNames(){
+  const curCls = document.getElementById("cls").value || db.classes[0];
+  if(!adminUnlocked){
+    alert("لإضافة أو تعديل أسماء الطلاب، يرجى الدخول أولاً إلى (إدارة البرنامج) برمز المسؤول.");
+    showPage("gate");
+    return;
+  }
+  showPage("students");
+  renderStudentsAdmin(curCls);
+}
+
+function renderRasdRows(){
+  const cls = document.getElementById("cls").value;
+  const subId = document.getElementById("sub").value;
+  const sub = SUBJECTS.find(s => s.id === subId) || SUBJECTS[0];
+  const students = db.students[cls] || [];
+  const key = gKey(cls, sub.id);
+  const gMap = db.grades[key] || {};
+  const isApproved = Boolean(db.approved[key]);
+  const canEdit = !isApproved || adminUnlocked;
+
+  const list = document.getElementById("list");
+  const actions = document.getElementById("actions");
+  const msg = document.getElementById("msg");
+  msg.textContent = "";
+
+  document.getElementById("noNames").style.display = students.length ? "none" : "block";
+  document.getElementById("count").textContent = `عدد الطلاب: ${students.length}`;
+  document.getElementById("state").innerHTML = isApproved
+    ? `<span class="st3">معتمد</span>`
+    : `<span class="st1">قيد الرصد</span>`;
+
+  const prog = document.getElementById("prog");
+  prog.max = Math.max(students.length, 1);
+
+  if(!students.length){
+    list.innerHTML = `<div class="note">لا توجد أسماء طلاب مسجلة في الفصل <b>${cls}</b> بعد. أضف أسماء الطلاب من إدارة البرنامج ← الطلاب.</div>`;
+    actions.innerHTML = "";
+    prog.value = 0;
+    return;
+  }
+
+  let completedCount = 0;
+  list.innerHTML = students.map((stuName, idx) => {
+    const stuGrades = gMap[idx] || [];
+    const inputsHtml = sub.cols.map((col, cIdx) => {
+      const val = stuGrades[cIdx] ?? "";
+      return `<label>${col.n} (${col.m})<input type="text" inputmode="decimal" data-s="${idx}" data-c="${cIdx}" data-max="${col.m}" value="${val}" ${canEdit ? "" : "disabled"}></label>`;
+    }).join("");
+    const total = sub.cols.reduce((acc, _, cIdx) => acc + (parseFloat(stuGrades[cIdx]) || 0), 0);
+    const hasAny = sub.cols.some((_, cIdx) => stuGrades[cIdx] !== "" && stuGrades[cIdx] !== undefined);
+    if(hasAny) completedCount++;
+    return `<div class="row"><b>${idx + 1}. ${stuName}</b><div class="cells" style="--n:${sub.cols.length + 1}">${inputsHtml}<div class="sum"><span>المجموع</span><b>${total}</b></div></div></div>`;
+  }).join("");
+
+  prog.value = completedCount;
+
+  list.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("focus", () => {
+      activeInput = inp;
+      if(db.usePad) toggleKeypad(true);
+    });
+    inp.addEventListener("input", () => validateAndRecalc(inp, sub));
+  });
+
+  actions.innerHTML = `
+    <button class="btn" id="saveGradesBtn" ${canEdit ? "" : "disabled"}>💾 حفظ الدرجات</button>
+    ${!isApproved ? `<button class="btn gold" id="approveBtn">✔ اعتماد الكشف</button>` : (adminUnlocked ? `<button class="btn light" id="reopenBtn">🔓 إعادة فتح الكشف</button>` : "")}
+  `;
+
+  const saveBtn = document.getElementById("saveGradesBtn");
+  if(saveBtn) saveBtn.onclick = () => collectGrades(cls, sub, false);
+
+  const appBtn = document.getElementById("approveBtn");
+  if(appBtn) appBtn.onclick = () => {
+    if(collectGrades(cls, sub, true)){
+      db.approved[key] = true;
+      saveDB();
+      const actor = currentTeacher ? currentTeacher.name : "مسؤول البرنامج";
+      addLog(`اعتماد كشف ${sub.name} للفصل ${cls} بواسطة (${actor})`);
+      renderRasdRows();
+    }
+  };
+
+  const reBtn = document.getElementById("reopenBtn");
+  if(reBtn) reBtn.onclick = () => {
+    db.approved[key] = false;
+    saveDB();
+    addLog(`إعادة فتح كشف ${sub.name} للفصل ${cls}`);
+    renderRasdRows();
+  };
+}
+
+function validateAndRecalc(inp, sub){
+  const max = parseFloat(inp.dataset.max);
+  const raw = inp.value.trim();
+  const num = parseFloat(raw);
+  const msg = document.getElementById("msg");
+
+  if(raw !== "" && (isNaN(num) || num < 0 || num > max)){
+    inp.classList.add("bad");
+    msg.textContent = `الدرجة يجب أن تكون بين 0 و ${max}`;
+  } else {
+    inp.classList.remove("bad");
+    if(!document.querySelector("#list input.bad")) msg.textContent = "";
+  }
+
+  const row = inp.closest(".row");
+  if(row){
+    const vals = [...row.querySelectorAll("input")].map(x => parseFloat(x.value) || 0);
+    const sumEl = row.querySelector(".sum b");
+    if(sumEl) sumEl.textContent = vals.reduce((a,b) => a + b, 0);
+  }
+
+  if(document.getElementById("auto")?.checked && raw !== "" && !raw.endsWith(".") && raw.length >= String(max).length && !inp.classList.contains("bad")){
+    const all = [...document.querySelectorAll("#list input:not([disabled])")];
+    const i = all.indexOf(inp);
+    if(i > -1 && i < all.length - 1) all[i + 1].focus();
+  }
+}
+
+function collectGrades(cls, sub, strictApprove){
+  const msg = document.getElementById("msg");
+  const badInputs = [...document.querySelectorAll("#list input.bad")];
+  if(badInputs.length){
+    msg.textContent = "يوجد درجات تتجاوز الحد الأقصى المسموح.";
+    return false;
+  }
+  const key = gKey(cls, sub.id);
+  const gMap = {};
+  const rows = [...document.querySelectorAll("#list .row")];
+  for(const row of rows){
+    const inputs = [...row.querySelectorAll("input")];
+    const sIdx = inputs[0]?.dataset.s;
+    if(sIdx === undefined) continue;
+    const arr = inputs.map(x => x.value.trim() === "" ? "" : Number(x.value.trim()));
+    if(strictApprove && arr.some(v => v === "")){
+      msg.textContent = "لا يمكن اعتماد الكشف قبل استكمال جميع خانات الدرجات.";
+      return false;
+    }
+    gMap[sIdx] = arr;
+  }
+  db.grades[key] = gMap;
+  saveDB();
+  msg.style.color = "#18865b";
+  msg.textContent = "✔ تم حفظ الدرجات بنجاح.";
+  setTimeout(() => { msg.style.color = "#b3261e"; }, 2200);
+  return true;
+}
+
+/* لوحة اللمس الرقمية */
+const keysEl = document.getElementById("keys");
+const KEY_LAYOUT = ["7","8","9","⌫","4","5","6","→","1","2","3","تالي","0","."];
+keysEl.innerHTML = KEY_LAYOUT.map(k => {
+  const cls = k === "تالي" ? "go" : (k === "0" ? "zero" : "");
+  return `<button type="button" class="${cls}" data-k="${k}">${k}</button>`;
+}).join("");
+
+keysEl.addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if(!btn || !activeInput || activeInput.disabled) return;
+  const k = btn.dataset.k;
+  const subId = document.getElementById("sub").value;
+  const sub = SUBJECTS.find(s => s.id === subId) || SUBJECTS[0];
+
+  if(k === "⌫"){
+    activeInput.value = activeInput.value.slice(0, -1);
+  } else if(k === "→" || k === "تالي"){
+    const all = [...document.querySelectorAll("#list input:not([disabled])")];
+    const i = all.indexOf(activeInput);
+    if(i > -1 && i < all.length - 1){
+      activeInput = all[i + 1];
+      activeInput.focus();
+    } else {
+      toggleKeypad(false);
+    }
+    return;
+  } else {
+    if(k === "." && activeInput.value.includes(".")) return;
+    activeInput.value += k;
+  }
+  validateAndRecalc(activeInput, sub);
+});
+
+function toggleKeypad(show){
+  keysEl.hidden = !show;
+  document.body.classList.toggle("pad", Boolean(show));
+}
+
+document.getElementById("usepad").onchange = e => {
+  db.usePad = e.target.checked;
+  saveDB();
+  toggleKeypad(db.usePad && document.getElementById("rasd").classList.contains("active"));
+};
+
+function pickPad(enabled){
+  db.usePad = enabled;
+  document.getElementById("usepad").checked = enabled;
+  saveDB();
+  document.getElementById("gsetmsg").textContent = "تم حفظ الإعداد: " + (enabled ? "لوحة اللمس الرقمية مفعلة" : "لوحة مفاتيح الجهاز");
+}
+
+/* إدارة الفصول */
+function renderClassesAdmin(){
+  const box = document.getElementById("clsPills");
+  box.innerHTML = db.classes.map((c, i) =>
+    `<span class="pill"><b>${c}</b> (${(db.students[c]||[]).length} طالب) <button type="button" title="حذف الفصل" onclick="removeClass(${i})">×</button></span>`
+  ).join("");
+}
+
+document.getElementById("addClsBtn").onclick = () => {
+  const val = document.getElementById("newClsInput").value.trim();
+  const msg = document.getElementById("clsMsg");
+  if(!val){ msg.textContent = "اكتب اسم الفصل أولاً."; return; }
+  if(db.classes.includes(val)){ msg.textContent = "هذا الفصل موجود بالفعل."; return; }
+  db.classes.push(val);
+  if(!db.students[val]) db.students[val] = [];
+  saveDB();
+  addLog(`إضافة فصل جديد: ${val}`);
+  document.getElementById("newClsInput").value = "";
+  msg.textContent = `✔ تمت إضافة الفصل ${val}`;
+  renderClassesAdmin();
+};
+
+function removeClass(idx){
+  if(db.classes.length <= 1){
+    alert("يجب أن يحتوي البرنامج على فصل واحد على الأقل.");
+    return;
+  }
+  const clsName = db.classes[idx];
+  if(!confirm(`هل تريد حذف الفصل ${clsName}؟`)) return;
+  db.classes.splice(idx, 1);
+  delete db.students[clsName];
+  saveDB();
+  addLog(`حذف الفصل: ${clsName}`);
+  renderClassesAdmin();
+}
+
+/* إدارة الطلاب */
+function renderStudentsAdmin(preselectedCls){
+  const sel = document.getElementById("ncls");
+  sel.innerHTML = db.classes.map(c => `<option value="${c}">${c}</option>`).join("");
+  if(preselectedCls && db.classes.includes(preselectedCls)) sel.value = preselectedCls;
+  const loadArea = () => {
+    document.getElementById("nlist").value = (db.students[sel.value] || []).join("\n");
+    document.getElementById("nmsg").textContent = "";
+  };
+  sel.onchange = loadArea;
+  loadArea();
+}
+
+document.getElementById("nsave").onclick = () => {
+  const cls = document.getElementById("ncls").value;
+  const lines = document.getElementById("nlist").value
+    .split(/\r?\n/)
+    .map(s => s.trim())
+    .filter(Boolean);
+  db.students[cls] = lines;
+  saveDB();
+  addLog(`تحديث قائمة طلاب الفصل ${cls} (${lines.length} طالب)`);
+  document.getElementById("nmsg").textContent = `✔ تم حفظ ${lines.length} طالب في الفصل ${cls}`;
+};
+
+
+/* =========================================================
+   استيراد الطلاب من ملف Excel (.xlsx / .xls / .csv)
+   ========================================================= */
+let parsedExcelResult = null;
+
+function normalizeClassLabel(raw){
+  if(raw === null || raw === undefined) return "";
+  let s = String(raw).trim();
+  const arNums = "٠١٢٣٤٥٦٧٨٩";
+  s = s.replace(/[٠-٩]/g, d => arNums.indexOf(d));
+  s = s.replace(/\\/g, "/").replace(/\s+/g, "");
+  return s;
+}
+
+function isHeaderWord(txt){
+  const t = String(txt || "").trim().toLowerCase();
+  const headers = ["م", "مسلسل", "الرقم", "اسم الطالب", "الاسم", "اسم", "طالب", "طلاب", "الفصل", "فصل", "الصف", "الشعبة", "name", "student", "class", "id", "no"];
+  return headers.includes(t);
+}
+
+function cleanStudentName(raw){
+  if(raw === null || raw === undefined) return "";
+  let s = String(raw).trim().replace(/\s+/g, " ");
+  if(!s || /^\d+$/.test(s) || isHeaderWord(s)) return "";
+  return s;
+}
+
+function parseRowsToClassMap(rows, fallbackClass){
+  const map = {};
+  if(!rows || !rows.length) return map;
+
+  let headerRowIdx = -1;
+  let nameCol = -1;
+  let classCol = -1;
+
+  for(let r = 0; r < Math.min(5, rows.length); r++){
+    const row = rows[r] || [];
+    for(let c = 0; c < row.length; c++){
+      const cell = String(row[c] || "").trim().toLowerCase();
+      if(["اسم الطالب", "الاسم", "اسم", "student", "name", "student name"].includes(cell)) nameCol = c;
+      if(["الفصل", "فصل", "الشعبة", "class", "classroom"].includes(cell)) classCol = c;
+    }
+    if(nameCol !== -1 || classCol !== -1){
+      headerRowIdx = r;
+      break;
+    }
+  }
+
+  const startRow = headerRowIdx !== -1 ? headerRowIdx + 1 : 0;
+
+  for(let r = startRow; r < rows.length; r++){
+    const row = rows[r] || [];
+    if(!row.some(cell => String(cell ?? "").trim() !== "")) continue;
+
+    let stuName = "";
+    let clsName = "";
+
+    if(nameCol !== -1){
+      stuName = cleanStudentName(row[nameCol]);
+      if(classCol !== -1) clsName = normalizeClassLabel(row[classCol]);
+    } else {
+      const nonEmpty = row.map((v, idx) => ({v: String(v ?? "").trim(), idx})).filter(x => x.v !== "");
+      for(const item of nonEmpty){
+        if(/^\d+[\/\-]\d+$/.test(normalizeClassLabel(item.v))){
+          clsName = normalizeClassLabel(item.v).replace("-", "/");
+        } else if(!/^\d+$/.test(item.v) && !isHeaderWord(item.v) && item.v.length >= 2 && !stuName){
+          stuName = cleanStudentName(item.v);
+        }
+      }
+    }
+
+    if(!stuName) continue;
+    const targetCls = clsName || fallbackClass;
+    if(!map[targetCls]) map[targetCls] = [];
+    if(!map[targetCls].includes(stuName)) map[targetCls].push(stuName);
+  }
+  return map;
+}
+
+function parseCSVText(text){
+  const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
+  return lines.map(line => {
+    const out = [];
+    let cur = "", inQ = false;
+    for(let i = 0; i < line.length; i++){
+      const ch = line[i];
+      if(ch === '"'){
+        if(inQ && line[i+1] === '"'){ cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if((ch === "," || ch === ";" || ch === "\t") && !inQ){
+        out.push(cur.trim()); cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  });
+}
+
+document.getElementById("dlStuTemplate").onclick = () => {
+  const sampleCls1 = db.classes[0] || "1/1";
+  const sampleCls2 = db.classes[1] || "2/1";
+  const rows = [
+    ["م", "اسم الطالب", "الفصل"],
+    [1, "أحمد محمد محمود علي", sampleCls1],
+    [2, "سارة إبراهيم حسن السيد", sampleCls1],
+    [3, "يوسف خالد عبد الرحمن", sampleCls2],
+    [4, "مريم طارق مصطفى أحمد", sampleCls2]
+  ];
+  if(typeof XLSX !== "undefined"){
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws["!cols"] = [{wch:6},{wch:32},{wch:12}];
+    XLSX.utils.book_append_sheet(wb, ws, "الطلاب");
+    XLSX.writeFile(wb, "نموذج_استيراد_الطلاب.xlsx");
+  } else {
+    downloadCSV("نموذج_استيراد_الطلاب.csv", rows);
+  }
+};
+
+document.getElementById("excelStuFile").onchange = e => {
+  const file = e.target.files[0];
+  const msgEl = document.getElementById("excelMsg");
+  const prevBox = document.getElementById("excelPreviewBox");
+  msgEl.textContent = "";
+  prevBox.hidden = true;
+  parsedExcelResult = null;
+  if(!file) return;
+
+  const selectedCls = document.getElementById("ncls").value || db.classes[0] || "1/1";
+  const importMode = document.getElementById("excelImportMode").value;
+  const isCSV = file.name.toLowerCase().endsWith(".csv");
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try{
+      const combinedMap = {};
+      if(isCSV || typeof XLSX === "undefined"){
+        const text = new TextDecoder("utf-8").decode(ev.target.result);
+        const rows = parseCSVText(text);
+        const part = parseRowsToClassMap(rows, selectedCls);
+        Object.entries(part).forEach(([c, list]) => {
+          const target = importMode === "selected" ? selectedCls : c;
+          if(!combinedMap[target]) combinedMap[target] = [];
+          list.forEach(n => { if(!combinedMap[target].includes(n)) combinedMap[target].push(n); });
+        });
+      } else {
+        const data = new Uint8Array(ev.target.result);
+        const wb = XLSX.read(data, {type: "array"});
+        wb.SheetNames.forEach(sheetName => {
+          const ws = wb.Sheets[sheetName];
+          const rows = XLSX.utils.sheet_to_json(ws, {header: 1, defval: ""});
+          const normSheet = normalizeClassLabel(sheetName).replace("-", "/");
+          const sheetFallback = (/^\d+\/\d+$/.test(normSheet) && importMode === "auto") ? normSheet : selectedCls;
+          const part = parseRowsToClassMap(rows, sheetFallback);
+          Object.entries(part).forEach(([c, list]) => {
+            const target = importMode === "selected" ? selectedCls : c;
+            if(!combinedMap[target]) combinedMap[target] = [];
+            list.forEach(n => { if(!combinedMap[target].includes(n)) combinedMap[target].push(n); });
+          });
+        });
+      }
+
+      const classKeys = Object.keys(combinedMap);
+      const totalStudents = classKeys.reduce((acc, k) => acc + combinedMap[k].length, 0);
+
+      if(!totalStudents){
+        msgEl.style.color = "#b3261e";
+        msgEl.textContent = "لم يتم العثور على أسماء طلاب صالحة داخل الملف. تأكد من وجود عمود لأسماء الطلاب.";
+        return;
+      }
+
+      parsedExcelResult = combinedMap;
+      document.getElementById("excelSummary").textContent = `تمت قراءة ${totalStudents} طالب موزعين على ${classKeys.length} فصل:`;
+      document.getElementById("excelPreviewTable").innerHTML = `<table><thead><tr><th>الفصل</th><th>عدد الطلاب</th><th>أمثلة من الأسماء</th></tr></thead><tbody>` +
+        classKeys.map(c => {
+          const isNew = !db.classes.includes(c);
+          const sample = combinedMap[c].slice(0, 3).join("، ") + (combinedMap[c].length > 3 ? " ..." : "");
+          return `<tr><td><b>${c}</b> ${isNew ? '<span class="st1">فصل جديد</span>' : ''}</td><td>${combinedMap[c].length}</td><td>${sample}</td></tr>`;
+        }).join("") + `</tbody></table>`;
+      prevBox.hidden = false;
+    } catch(err){
+      msgEl.style.color = "#b3261e";
+      msgEl.textContent = "حدث خطأ أثناء قراءة الملف. تأكد أنه ملف Excel أو CSV سليم.";
+    }
+  };
+  reader.readAsArrayBuffer(file);
+};
+
+document.getElementById("excelImportMode").onchange = () => {
+  const fileInput = document.getElementById("excelStuFile");
+  if(fileInput.files && fileInput.files[0]) fileInput.onchange({target: fileInput});
+};
+
+document.getElementById("confirmExcelImport").onclick = () => {
+  if(!parsedExcelResult) return;
+  const mergeMode = document.getElementById("excelMergeMode").value;
+  let totalImported = 0;
+  const importedClasses = [];
+
+  Object.entries(parsedExcelResult).forEach(([cls, newNames]) => {
+    if(!db.classes.includes(cls)){
+      db.classes.push(cls);
+      db.students[cls] = [];
+    }
+    if(mergeMode === "replace"){
+      db.students[cls] = [...newNames];
+    } else {
+      const existing = db.students[cls] || [];
+      newNames.forEach(n => { if(!existing.includes(n)) existing.push(n); });
+      db.students[cls] = existing;
+    }
+    totalImported += newNames.length;
+    importedClasses.push(cls);
+  });
+
+  saveDB();
+  addLog(`استيراد ${totalImported} طالب من ملف Excel إلى الفصول: (${importedClasses.join("، ")})`);
+  renderStudentsAdmin(importedClasses[0]);
+  document.getElementById("excelPreviewBox").hidden = true;
+  document.getElementById("excelStuFile").value = "";
+  parsedExcelResult = null;
+  const msgEl = document.getElementById("excelMsg");
+  msgEl.style.color = "var(--green)";
+  msgEl.textContent = `✔ تم استيراد وحفظ ${totalImported} طالب بنجاح في الفصول (${importedClasses.join("، ")})!`;
+};
+
+/* توزيع المواد والمعلمين والرموز */
+function renderAssignAdmin(){
+  document.getElementById("asubs").innerHTML = SUBJECTS.map(s =>
+    `<label><input type="checkbox" value="${s.id}"> ${s.name}</label>`
+  ).join("");
+  document.getElementById("acls").innerHTML = db.classes.map(c =>
+    `<label><input type="checkbox" value="${c}"> ${c}</label>`
+  ).join("");
+  renderTeachersList();
+}
+
+function renderTeachersList(){
+  const box = document.getElementById("tlist");
+  if(!db.teachers.length){
+    box.innerHTML = `<div class="note">لا يوجد معلمون مضافون لهذه المدرسة بعد.</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="scroll"><table><thead><tr><th>المعلم</th><th>المواد</th><th>الفصول</th><th>إجراء</th></tr></thead><tbody>` +
+    db.teachers.map((t, idx) => {
+      const sNames = (t.subs || []).map(id => SUBJECTS.find(x => x.id === id)?.name || id).join("، ");
+      const cNames = (t.cls || []).join("، ");
+      return `<tr><td><b>${t.name}</b></td><td>${sNames || "-"}</td><td>${cNames || "-"}</td><td><button class="btn light" onclick="resetTeacherPin(${idx})">تصفير الرمز</button> <button class="btn danger" onclick="deleteTeacher(${idx})">حذف</button></td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+}
+
+function resetTeacherPin(idx){
+  if(!db.teachers[idx]) return;
+  db.teachers[idx].pin = "1111";
+  db.teachers[idx].first = true;
+  saveDB();
+  addLog(`إعادة ضبط رمز المعلم: ${db.teachers[idx].name} إلى 1111`);
+  alert(`تمت إعادة رمز (${db.teachers[idx].name}) إلى 1111`);
+}
+
+function deleteTeacher(idx){
+  const removed = db.teachers[idx]?.name || "";
+  if(!confirm(`هل تريد حذف حساب المعلم (${removed})؟`)) return;
+  db.teachers.splice(idx, 1);
+  saveDB();
+  addLog(`حذف حساب المعلم: ${removed}`);
+  renderTeachersList();
+}
+
+document.getElementById("asave").onclick = () => {
+  const name = document.getElementById("an").value.trim();
+  const subs = [...document.querySelectorAll("#asubs input:checked")].map(i => i.value);
+  const cls = [...document.querySelectorAll("#acls input:checked")].map(i => i.value);
+  if(!name){
+    document.getElementById("amsg").textContent = "يرجى إدخال اسم المعلم.";
+    return;
+  }
+  db.teachers.push({
+    id: "t_" + Date.now(),
+    name,
+    pin: "1111",
+    first: true,
+    subs,
+    cls
+  });
+  saveDB();
+  addLog(`إضافة المعلم: ${name}`);
+  document.getElementById("an").value = "";
+  document.querySelectorAll("#asubs input, #acls input").forEach(i => i.checked = false);
+  document.getElementById("amsg").textContent = "✔ تم حفظ حساب المعلم بنجاح.";
+  renderTeachersList();
+};
+
+document.getElementById("chadmin").onclick = () => {
+  document.getElementById("ap1").value = "";
+  document.getElementById("ap2").value = "";
+  document.getElementById("apmsg").textContent = "";
+  document.getElementById("chgAdminSub").textContent = "أدخل الرمز الجديد لمسؤول البرنامج (4 أرقام على الأقل).";
+  showPage("chg_admin");
+};
+
+document.getElementById("resetadmin").onclick = () => {
+  db.adminPin = "0000";
+  db.adminFirst = true;
+  saveDB();
+  addLog("إعادة رمز مسؤول البرنامج إلى 0000");
+  document.getElementById("cmsg").textContent = "✔ تمت إعادة الرمز إلى 0000.";
+};
+
+/* متابعة مدير المدرسة */
+function renderManager(){
+  const totalPairs = db.classes.length * SUBJECTS.length;
+  let approvedCount = 0;
+  let startedCount = 0;
+
+  db.classes.forEach(c => SUBJECTS.forEach(s => {
+    const k = gKey(c, s.id);
+    if(db.approved[k]) approvedCount++;
+    if(db.grades[k] && Object.keys(db.grades[k]).length) startedCount++;
+  }));
+
+  const pct = totalPairs ? Math.round((approvedCount / totalPairs) * 100) : 0;
+  document.getElementById("mbody").innerHTML = `
+    <div class="tiles">
+      <div class="tile c-admin">إجمالي الفصول<b>${db.classes.length}</b></div>
+      <div class="tile c-teach">كشوف بدأ رصدها<b>${startedCount}</b></div>
+      <div class="tile c-mgr">كشوف معتمدة<b>${approvedCount}</b></div>
+      <div class="tile" style="background:#b7791f">نسبة الاعتماد<b>${pct}%</b></div>
+    </div>
+    <div class="scroll"><table><thead><tr><th>الفصل</th><th>عدد الطلاب</th><th>الكشوف المعتمدة</th><th>الحالة</th></tr></thead><tbody>` +
+    db.classes.map(c => {
+      const stCount = (db.students[c] || []).length;
+      const appSubs = SUBJECTS.filter(s => db.approved[gKey(c, s.id)]).length;
+      const badge = appSubs === SUBJECTS.length ? `<span class="st3">مكتمل</span>` : (appSubs > 0 ? `<span class="st1">جارٍ الرصد</span>` : `<span class="st0">لم يبدأ</span>`);
+      return `<tr><td><b>${c}</b></td><td>${stCount}</td><td>${appSubs} / ${SUBJECTS.length}</td><td>${badge}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+}
+
+/* التصدير والنسخة الاحتياطية والسجل */
+function renderReports(){
+  document.getElementById("xc").innerHTML = db.classes.map(c => `<option value="${c}">${c}</option>`).join("");
+  document.getElementById("xs").innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+}
+
+function downloadCSV(filename, rows){
+  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportSheetCSV(cls, subId){
+  const sub = SUBJECTS.find(s => s.id === subId) || SUBJECTS[0];
+  const students = db.students[cls] || [];
+  const gMap = db.grades[gKey(cls, sub.id)] || {};
+  const headers = ["م", "اسم الطالب", ...sub.cols.map(c => `${c.n} (${c.m})`), "المجموع"];
+  const rows = students.map((name, i) => {
+    const vals = gMap[i] || [];
+    const nums = sub.cols.map((_, idx) => vals[idx] ?? "");
+    const total = nums.reduce((a, b) => a + (parseFloat(b) || 0), 0);
+    return [i + 1, name, ...nums, total];
+  });
+  downloadCSV(`كشف_${sub.name}_${cls.replace("/","-")}.csv`, [headers, ...rows]);
+}
+
+function exportAllClassCSV(cls){
+  const students = db.students[cls] || [];
+  const headers = ["م", "اسم الطالب", ...SUBJECTS.map(s => s.name)];
+  const rows = students.map((name, i) => {
+    const totals = SUBJECTS.map(s => {
+      const vals = (db.grades[gKey(cls, s.id)] || {})[i] || [];
+      const hasVal = vals.some(v => v !== "" && v !== undefined);
+      if(!hasVal) return "";
+      return vals.reduce((a, b) => a + (parseFloat(b) || 0), 0);
+    });
+    return [i + 1, name, ...totals];
+  });
+  downloadCSV(`الشيت_المجمع_فصل_${cls.replace("/","-")}.csv`, [headers, ...rows]);
+}
+
+document.getElementById("xgo").onclick = () => {
+  exportSheetCSV(document.getElementById("xc").value, document.getElementById("xs").value);
+  document.getElementById("xmsg").textContent = "✔ تم تنزيل كشف المادة.";
+};
+
+document.getElementById("xall").onclick = () => {
+  exportAllClassCSV(document.getElementById("xc").value);
+  document.getElementById("xmsg").textContent = "✔ تم تنزيل الشيت المجمع للفصل.";
+};
+
+document.getElementById("xone").onclick = () => {
+  exportSheetCSV(document.getElementById("cls").value, document.getElementById("sub").value);
+};
+
+document.getElementById("bsave").onclick = () => {
+  const blob = new Blob([JSON.stringify(db, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `نسخة_احتياطية_${buildSchoolId(db.school)}_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  document.getElementById("bmsg").textContent = "✔ تم تنزيل النسخة الاحتياطية للمدرسة.";
+};
+
+let pendingBackup = null;
+document.getElementById("bfile").onchange = e => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try{
+      pendingBackup = JSON.parse(ev.target.result);
+      document.getElementById("binfo").textContent = `الملف جاهز: ${file.name}`;
+      document.getElementById("bgo").hidden = false;
+    } catch(err){
+      document.getElementById("binfo").textContent = "ملف غير صالح.";
+    }
+  };
+  reader.readAsText(file);
+};
+
+document.getElementById("bgo").onclick = () => {
+  if(!pendingBackup) return;
+  const base = createEmptyDB(pendingBackup.school || db.school);
+  db = {
+    ...base,
+    ...pendingBackup,
+    school: { ...base.school, ...(pendingBackup.school || {}) }
+  };
+  saveDB();
+  initStart();
+  addLog("استعادة نسخة احتياطية للمدرسة");
+  document.getElementById("bmsg").textContent = "✔ تمت استعادة البيانات بنجاح.";
+  document.getElementById("bgo").hidden = true;
+};
+
+document.getElementById("resetSchoolBtn").onclick = () => {
+  if(!confirm("تحذير: سيتم مسح جميع الطلاب والمعلمين والدرجات المسجلة لهذه المدرسة فقط والبدء من الصفر. هل أنت متأكد؟")) return;
+  const keepSchool = { ...db.school };
+  db = createEmptyDB(keepSchool);
+  saveDB();
+  addLog("تصفير بيانات المدرسة والبدء من جديد");
+  alert("تم إفراغ بيانات المدرسة بنجاح.");
+  showPage("admin");
+};
+
+function renderLogs(){
+  const box = document.getElementById("logbox");
+  if(!db.logs.length){
+    box.innerHTML = `<div class="placeholder">لا توجد عمليات مسجلة بعد.</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="scroll"><table><thead><tr><th>الوقت</th><th>البيان</th></tr></thead><tbody>` +
+    db.logs.map(l => `<tr><td>${l.t}</td><td>${l.txt}</td></tr>`).join("") +
+    `</tbody></table></div>`;
+}
+
+/* التشغيل الأولي ببيانات فارغة لكل مدرسة */
+initStart();
+document.getElementById("usepad").checked = Boolean(db.usePad);
+</script>
+</body>
+</html>
+```[cite: 2]
+
+### خطوات الحفظ السريعة:
+1. انسخ الكود بالكامل من الأعلى.
+2. افتح برنامج **المفكرة (Notepad)** أو **Visual Studio Code**.
+3. الصق الكود بداخله ثم اختر **حفظ باسم (Save As)** واكتب اسم الملف `index.html` (وتأكد من اختيار ترميز `UTF-8` إذا كنت تستخدم المفكرة).
