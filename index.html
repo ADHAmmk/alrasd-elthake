@@ -1,62 +1,16 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#102b4e">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0">
 <title>برنامج الرصد الذكي</title>
-<link id="appFavicon" rel="icon" type="image/svg+xml" href="">
-<link id="appleIcon" rel="apple-touch-icon" href="">
+
+
 <style>
-:root{color-scheme:light;--navy:#102b4e;--navy2:#173d68;--gold:#c6a24a;--gold2:#e2c879;--bg:#f3f6fa;--ink:#1d2b3b;--muted:#718096;--line:#e3e9f0;--white:#fff;--green:#18865b}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;overscroll-behavior-y:contain}
-input,select,textarea{font-size:16px !important;font-family:Tahoma,Arial,sans-serif}
-
-/* تنسيق الشعار الرسمي */
-.app-logo{
-  width:52px;
-  height:52px;
-  border-radius:15px;
-  background:#081629;
-  border:2px solid var(--gold2);
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  flex-shrink:0;
-  box-shadow:0 4px 12px rgba(0,0,0,.28);
-}
-.app-logo img, .app-logo svg{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-/* شاشة البداية */
-#start{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(circle at 50% 0,#1f4a80,#0b1f3a 70%);color:#fff;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex}
-.st-in{margin:auto;width:100%;max-width:460px}.st-in p{margin:0}.st-min{font-weight:bold;color:#e2c879;font-size:15px}
-#start .app-logo{width:118px;height:118px;border-radius:50%;margin:16px auto 12px;border:3px solid #e2c879;box-shadow:0 8px 25px rgba(0,0,0,.45)}
-#start h1{font-size:28px;margin:0 0 6px}.st-sub{color:#cbd9ee;font-size:14px}
-.st-card{background:#fff;color:#1d2b3b;border-radius:16px;border-top:5px solid #c6a24a;margin:18px 0;padding:14px 16px}
-.st-card h2{font-size:15px;color:#102b4e;margin:0 0 6px}
-.st-card label{display:grid;gap:4px;text-align:right;font-size:12px;color:#718096;margin-top:9px}
-.st-card input{width:100%;font-weight:bold;text-align:center;color:#14263d;background:#fff;border:1px solid #c9d3df;border-radius:9px;padding:10px}
-.st-card input[readonly]{border-color:transparent;border-bottom-color:#e3e9f0;border-radius:0;background:#f8fafc}
-#ssave,#sedit,#snew{width:100%;margin-top:10px;border-radius:9px;padding:11px;font-size:14px;cursor:pointer;border:1px solid #102b4e;background:#102b4e;color:#fff}
-#sedit{background:#fff;color:#102b4e}
-#snew{background:#fff9e9;color:#765d22;border-color:#e2c879}
-#smsg{font-size:12px;color:#18865b;margin-top:6px;font-weight:bold}
-#enter{width:100%;border:0;border-radius:13px;padding:15px;font:bold 18px Tahoma;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.st-hint{font-size:12px;color:#cbd9ee;margin-top:8px!important}
-#start footer{margin-top:20px;font-size:13px}#start footer small{display:block;color:#9eb0c5;margin-top:5px}
-
-/* الهيكل العام */
-.app{display:flex;min-height:100vh}
-.sidebar{width:270px;background:linear-gradient(180deg,var(--navy),#0b203a);color:#fff;padding:22px 16px;position:fixed;right:0;top:0;bottom:0;overflow:auto;z-index:15}
+  #start{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(circle at 50% 0,#1f4a80,#0b1f3a 70%);color:#fff;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex}.st-in{margin:auto;width:100%;max-width:460px}.st-in p{margin:0}.st-min{font-weight:bold;color:#e2c879;font-size:15px}#start .logo{width:74px;height:74px;font-size:40px;border-radius:22px;margin:16px auto 10px}#start h1{font-size:30px;margin:0 0 6px}.st-sub{color:#cbd9ee;font-size:14px}.st-card{background:#fff;color:#1d2b3b;border-radius:16px;border-top:5px solid #c6a24a;margin:18px 0;padding:14px 16px}.st-card h2{font-size:15px;color:#102b4e;margin:0 0 6px}.st-card dl{margin:0}.st-card dl div{padding:9px 0;border-top:1px solid #e3e9f0}.st-card dt{font-size:12px;color:#718096;margin-bottom:3px}.st-card dd{margin:0;font-size:16px;font-weight:bold}.st-card label{display:grid;gap:4px;text-align:right;font-size:12px;color:#718096;margin-top:9px}.st-card input{width:100%;font:bold 15px Tahoma;text-align:center;color:#14263d;background:#fff;border:1px solid #c9d3df;border-radius:9px;padding:10px}.st-card input[readonly]{border-color:transparent;border-bottom-color:#e3e9f0;border-radius:0}#ssave,#sedit{width:100%;margin-top:12px;border-radius:9px;padding:11px;font:14px Tahoma;cursor:pointer;border:1px solid #102b4e;background:#102b4e;color:#fff}#sedit{background:#fff;color:#102b4e}#smsg{font-size:12px;color:#b3261e;margin-top:6px}#enter{width:100%;border:0;border-radius:13px;padding:15px;font:bold 18px Tahoma;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;cursor:pointer}.st-hint{font-size:12px;color:#cbd9ee;margin-top:8px!important}#start footer{margin-top:20px;font-size:13px}#start footer small{display:block;color:#9eb0c5;margin-top:5px}
+:root{color-scheme:light}
+:root{--navy:#102b4e;--navy2:#173d68;--gold:#c6a24a;--gold2:#e2c879;--bg:#f3f6fa;--ink:#1d2b3b;--muted:#718096;--line:#e3e9f0;--white:#fff;--green:#18865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.app{display:flex;min-height:100vh}.sidebar{width:270px;background:linear-gradient(180deg,var(--navy),#0b203a);color:#fff;padding:22px 16px;position:fixed;right:0;top:0;bottom:0;overflow:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 22px;border-bottom:1px solid #ffffff22}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,var(--gold2),var(--gold));display:grid;place-items:center;color:var(--navy);font-size:25px;font-weight:bold}
 .brand h1{font-size:17px;margin:0 0 5px}.brand small{color:#cbd6e4;font-size:11px}
 .nav-title{font-size:11px;color:#9eb0c5;margin:24px 10px 9px}
 .nav button{width:100%;border:0;background:transparent;color:#dce5ef;text-align:right;padding:12px 13px;border-radius:10px;font:14px Tahoma;cursor:pointer;margin:2px 0;display:flex;gap:11px;align-items:center}
@@ -70,1643 +24,664 @@ input,select,textarea{font-size:16px !important;font-family:Tahoma,Arial,sans-se
 .profile{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:30px;font-size:12px}
 .avatar{width:29px;height:29px;background:#e8eef6;color:var(--navy);border-radius:50%;display:grid;place-items:center;font-weight:bold}
 .page-title{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 22px;gap:12px}
-.page-title h2{font-size:23px;color:var(--navy);margin:0 0 7px}.page-title p{margin:0;color:var(--muted);font-size:13px}
-.btn{border:0;border-radius:9px;padding:12px 16px;background:var(--navy);color:#fff;font:14px Tahoma;cursor:pointer;touch-action:manipulation}
-.btn.gold{background:var(--gold);color:#172b43;font-weight:bold}.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.danger{background:#b3261e;color:#fff}
+.page-title h2{font-size:25px;color:var(--navy);margin:0 0 7px}.page-title p{margin:0;color:var(--muted);font-size:13px}
+.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--navy);color:#fff;font:13px Tahoma;cursor:pointer}
+.btn.gold{background:var(--gold);color:#172b43}.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat,.panel,.section-card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #102b4e08}
+.stat{padding:17px;display:flex;justify-content:space-between;align-items:center}
+.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;color:var(--navy);font-size:25px;margin-top:8px}
+.stat-icon{width:43px;height:43px;border-radius:12px;background:#f5f0e3;color:#98772e;display:grid;place-items:center;font-size:20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px}
+.section-head h3{font-size:17px;color:var(--navy);margin:0}.section-head span{font-size:12px;color:var(--muted)}
 .sections{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.section-card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #102b4e08;padding:20px;cursor:pointer;transition:.18s;border-top:4px solid var(--gold)}
-.section-card:active{transform:scale(.98)}
+.section-card{padding:20px;cursor:pointer;transition:.18s;border-top:4px solid var(--gold)}
+.section-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #102b4e12}
 .section-card .bigico{width:48px;height:48px;background:#f6f1e5;border-radius:13px;display:grid;place-items:center;color:#92712a;font-size:23px;margin-bottom:14px}
 .section-card h4{margin:0 0 8px;color:var(--navy);font-size:16px}.section-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
 .arrow{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--navy);font-size:12px;font-weight:bold}
+.panel{padding:19px;margin-top:18px}.panel h3{font-size:16px;color:var(--navy);margin:0 0 15px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick{background:#f8fafc;border:1px solid var(--line);padding:13px;border-radius:10px;text-align:center;color:var(--navy);font-size:12px;cursor:pointer}
+.quick:hover{border-color:var(--gold);background:#fffdf7}
 .content-page{display:none}.content-page.active{display:block}
-.placeholder{padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;line-height:1.8;color:var(--muted)}
-input,select,textarea{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right}th{background:#f7f9fc;color:var(--navy)}
-.note{background:#fff9e9;border:1px solid #f0e2b9;color:#765d22;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.8;margin:12px 0}
+.dashboard.active{display:block}
+.placeholder{padding:24px;background:#fff;border:1px solid var(--line);border-radius:14px;line-height:2;color:var(--muted)}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select{padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:13px Tahoma;background:#fff;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:right}th{background:#f7f9fc;color:var(--navy)}
+.pill{background:#eef5f1;color:var(--green);padding:5px 9px;border-radius:20px;font-size:11px}
+.note{background:#fff9e9;border:1px solid #f0e2b9;color:#765d22;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.8;margin-top:15px}
 .footer{text-align:center;color:#8491a1;font-size:11px;margin:30px 0 0}
+@media(max-width:1000px){.sidebar{width:225px}.main{margin-right:225px;width:calc(100% - 225px);padding:20px}.stats{grid-template-columns:repeat(2,1fr)}.sections{grid-template-columns:1fr}}
+@media(max-width:680px){.sidebar{position:relative;width:100%;bottom:auto}.app{display:block}.brand{padding-bottom:12px}.nav{display:grid;grid-template-columns:1fr 1fr}.nav-title,.side-foot{display:none}.main{margin:0;width:100%;padding:18px}.topbar{align-items:flex-start}.quick-grid{grid-template-columns:1fr 1fr}.page-title{align-items:flex-start;flex-direction:column}}
+
 .menu{display:none}[hidden]{display:none!important}
-
-/* الرصد ولوحة اللمس */
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pick label,#cfg label{display:grid;gap:3px;font-size:12px;color:var(--muted);min-width:0}
-.pick select{width:100%}
-.status{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px}
+.pick select{width:100%;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips button,.abs{font:13px Tahoma;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:9px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.abs[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}
+.status{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 #prog{width:100%;height:8px;accent-color:var(--gold)}
-.row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px}
 .row:focus-within{border-color:var(--gold);background:#fffdf5}
-.row b{flex:1 1 100%;font-size:15px;color:var(--navy);margin-bottom:4px}
-.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;width:100%}
-.cells label,.sum{display:grid;gap:2px;text-align:center;font-size:11px;color:var(--muted);min-width:0}
-.cells input{width:100%;text-align:center;font-size:18px !important;font-weight:bold;padding:8px 2px;border:1px solid #cbd5e1;border-radius:8px}
-.cells input:focus{outline:2px solid var(--gold);border-color:var(--gold);background:#fffbeb}
-input.bad{background:#fdecea !important;border-color:#b3261e !important;color:#b3261e !important}
-.sum b{font-size:18px;color:var(--navy);align-self:center;padding:8px 0;background:#f1f5f9;border-radius:8px}
-#msg{color:#b3261e;font-weight:bold;margin:10px 0;min-height:1.2em;font-size:13px}
-#actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#actions .btn{flex:1;font-size:15px;padding:14px}
-#keys{position:fixed;bottom:0;left:0;right:270px;background:#fff;border-top:3px solid var(--gold);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr;z-index:25;box-shadow:0 -4px 15px rgba(0,0,0,.1)}
-#keys button{font:bold 20px Tahoma;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;color:var(--ink);cursor:pointer;touch-action:manipulation}
-#keys button:active{background:var(--gold2)}
-#keys .go{grid-row:span 2;background:var(--navy);color:#fff;font-size:15px}
-#keys .zero{grid-column:span 2}
-body.pad .main{padding-bottom:260px}
+.row b{flex:1;min-width:0;font-size:14px}.row b small{display:block;font-weight:normal;color:var(--muted);font-size:12px}
+.row input{width:72px;text-align:center;font-size:20px;padding:8px 2px}
+.row.all{flex-wrap:wrap}.row.all b{flex-basis:60%}
+.cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:100%}.cells input{width:100%;min-width:0}
+input.bad{background:#fdecea;border-color:#b3261e;color:#b3261e}
+#msg{color:#b3261e;font-weight:bold;margin:10px 0;min-height:1em}
+#actions{display:flex;gap:8px;flex-wrap:wrap}#actions .btn{flex:1;font-size:15px;padding:14px}#actions input{flex-basis:100%}
+details{margin-top:18px;font-size:13px}.chk{display:block;margin:10px 0}
+#cfg>div{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:6px}#cfg input{min-width:0;width:100%}
+#keys{position:fixed;bottom:0;left:0;right:270px;background:#fff;border-top:3px solid var(--gold);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr;z-index:5}
+#keys button{font:22px Tahoma;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;color:var(--ink)}
+#keys .go{grid-row:span 2;background:var(--navy);color:#fff;font-size:16px}#keys .zero{grid-column:span 2}
+body.pad .main{padding-bottom:280px}
+@media(max-width:1000px){#keys{right:225px}}
+@media(max-width:680px){#keys{right:0}.sidebar{padding:10px 16px}.brand{border:0;padding:0 0 8px}.menu{display:block;width:100%;background:#ffffff18;color:#fff;border:0;border-radius:9px;padding:10px;font:14px Tahoma}.sidebar .nav{display:none}.sidebar.open .nav{display:grid}.topbar{display:none}.main{padding:12px 16px 30px}body.pad .main{padding-bottom:280px}}
 
-/* نماذج وبطاقات */
-.form{display:grid;gap:10px;max-width:460px;margin-bottom:18px;color:var(--ink)}
-.form label{display:grid;gap:4px;font-size:13px}
-.form input,.form select{width:100%}
-.checks{display:flex;flex-wrap:wrap;gap:6px}
-.checks label{display:flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:7px 11px;background:#fff;font-size:12px}
-.checks input{width:auto}
+.fast{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.fast .btn{font-size:16px;padding:16px 8px}
+#quick{position:fixed;inset:0;background:#f3f6fa;z-index:20;overflow:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.q{max-width:520px;margin:0 auto}.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.qname{text-align:center;font-size:24px;font-weight:bold;color:var(--navy);margin:14px 0 4px}
+.qsub{text-align:center;color:var(--muted);min-height:1.5em}
+.grid{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:6px;margin:12px 0}
+.grid button{font:bold 20px Tahoma;min-height:52px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}
+.grid button.sel{background:var(--gold);border-color:var(--gold)}
+.qfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#quick textarea{width:100%;min-height:110px;font:18px Tahoma;padding:10px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.pv{display:flex;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px}
+.pv.no{background:#fdecea;color:#b3261e}
+.who{text-align:center;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:10px;margin-top:10px;color:var(--muted)}.who .qname{margin:4px 0;font-size:26px}#noNames{width:100%;margin-bottom:10px}
+#chips{display:none}.status{margin-top:12px}
+.qcells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-top:10px}
+.qcells button{font:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 2px;color:var(--ink);cursor:pointer}
+.qcells button.on{border-color:var(--navy);background:#e8eef6}
+.qcells small{display:block;color:var(--muted);font-size:11px}.qcells b{font-size:20px}
+.grid.many button{min-height:42px;font-size:18px}
+.cells{gap:4px}.cells label,.sum{display:grid;gap:2px;text-align:center;font-size:11px;color:var(--muted);min-width:0;white-space:nowrap}
+.cells label input{padding:8px 0}.sum b,.qsum b{font-size:20px;color:var(--navy);align-self:center}
+.qsum{display:grid;text-align:center;background:#f6f1e5;border:2px solid var(--gold);border-radius:10px;padding:6px 2px}.qsum small{color:var(--muted);font-size:10px}
+.grade{display:grid;text-align:center;background:#eef5f1;border:2px solid #b9dccb;border-radius:10px;padding:6px 2px}.grade small{color:var(--muted);font-size:10px}.grade b{color:#0b5c40;font-size:16px}
+.form{display:grid;gap:10px;max-width:420px;margin-bottom:18px;color:var(--ink)}.form label{display:grid;gap:4px;font-size:13px}.form input,.form select{width:100%;font-size:16px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}.checks label{display:flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:7px 11px}.checks input{width:auto}
+#hello{margin:0 0 10px;color:var(--navy)}
 .back{margin-bottom:12px}
-.section-card.home{border:0;color:#fff;box-shadow:0 10px 24px #102b4e30}
-.section-card.home h4,.section-card.home p,.section-card.home .arrow{color:#fff}.section-card.home h4{font-size:19px}
+.section-card.home{border:0;color:#fff;box-shadow:0 10px 24px #102b4e30}.section-card.home h4,.section-card.home p,.section-card.home .arrow{color:#fff}.section-card.home h4{font-size:19px}
 .section-card.home .bigico{background:#ffffff2e;color:#fff;font-size:28px;width:58px;height:58px}
 .c-admin{background:linear-gradient(140deg,#2563c9,#122f66)}.c-teach{background:linear-gradient(140deg,#0e8f72,#07493f)}.c-mgr{background:linear-gradient(140deg,#8b46c9,#46176f)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.tile{border-radius:13px;padding:12px;color:#fff;font-size:12px}.tile b{display:block;font-size:24px;margin-top:4px}
-.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
-.scroll th,.scroll td{text-align:center;padding:8px 6px;white-space:nowrap}
-.scroll td:first-child,.scroll th:first-child{text-align:right;position:sticky;right:0;background:#fff;z-index:2}
-.st0{background:#e9edf2;color:#4a5666;padding:4px 8px;border-radius:6px;font-size:11px;display:inline-block}
-.st1{background:#ffe7ad;color:#6b4a00;padding:4px 8px;border-radius:6px;font-size:11px;display:inline-block}
-.st3{background:#c5edd9;color:#0b5c40;padding:4px 8px;border-radius:6px;font-size:11px;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tile{border-radius:13px;padding:12px;color:#fff;font-size:12px}.tile b{display:block;font-size:26px}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}.scroll th,.scroll td{text-align:center;padding:7px 5px;white-space:nowrap}.scroll td:first-child,.scroll th:first-child{text-align:right;position:sticky;right:0;background:#fff}
+.scroll td button{font:bold 12px Tahoma;border:0;border-radius:8px;padding:8px 4px;width:52px;cursor:pointer}
+.st0{background:#e9edf2;color:#4a5666}.st1{background:#ffe7ad;color:#6b4a00}.st2{background:#cfe0ff;color:#123e8a}.st3{background:#c5edd9;color:#0b5c40}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:12px}.legend span{border-radius:20px;padding:4px 10px}
+.line{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:13px}.line progress{width:100%;accent-color:#0e8f72}
+@media(max-width:680px){.tiles{grid-template-columns:1fr 1fr}}
 .credit{display:grid;gap:3px;text-align:center;margin:0 auto 10px;padding:10px;border:1px solid #c6a24a;border-radius:12px;font-size:12px;line-height:1.7}.credit b{font-size:14px}.footer .credit{background:#fff;color:#102b4e}#start footer .credit{color:#e2c879}
-#xone{width:100%;margin-top:8px}
-details{margin-top:16px;background:#fff;padding:12px;border-radius:12px;border:1px solid var(--line)}
-.chk{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}
-.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px;color:var(--navy)}
-.pill button{border:0;background:#fdecea;color:#b3261e;border-radius:50%;width:22px;height:22px;cursor:pointer;font-weight:bold}
+#quick::after{content:"فكرة وتصميم السيد/ سالم حسين — أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين — 01014435114";display:block;max-width:520px;margin:18px auto 0;text-align:center;font-size:11px;line-height:1.8;color:#5d6b7e}
+.mode{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mode button{flex:1;font:bold 13px Tahoma;padding:11px 6px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}.mode button[aria-pressed="true"]{background:var(--navy);color:#fff}.mode small{width:100%;color:var(--muted)}
+.qtyped{font-size:40px;font-weight:bold;text-align:center;color:var(--navy);margin-top:8px}.qok{width:100%;font-size:20px;padding:14px;margin-bottom:10px}
+#xone{width:100%;margin-top:8px}.row{flex-wrap:wrap}
 
-/* توافق الموبايل والشاشات الصغيرة */
-@media(max-width:1000px){.sidebar{width:225px}.main{margin-right:225px;width:calc(100% - 225px);padding:20px}.sections{grid-template-columns:1fr}#keys{right:225px}}
-@media(max-width:680px){
-  .sidebar{position:sticky;top:0;width:100%;bottom:auto;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-  .app{display:block}
-  .brand{border:0;padding:0 0 8px}
-  .brand .app-logo{width:42px;height:42px;border-radius:12px}
-  .brand h1{font-size:15px}
-  .menu{display:block;width:100%;background:#ffffff22;color:#fff;border:0;border-radius:9px;padding:10px;font:bold 14px Tahoma;cursor:pointer}
-  .sidebar .nav{display:none;margin-top:8px;grid-template-columns:1fr 1fr;gap:4px}
-  .sidebar.open .nav{display:grid}
-  .nav-title,.side-foot,.topbar{display:none}
-  .main{margin:0;width:100%;padding:14px 12px 35px}
-  .page-title{align-items:flex-start;flex-direction:column;margin-bottom:14px}
-  .page-title h2{font-size:20px}
-  .tiles{grid-template-columns:1fr 1fr}
-  #keys{right:0}
-  body.pad .main{padding-bottom:260px}
-}
 </style>
-</head>
-<body>
-
-<div id="start" dir="rtl">
-  <div class="st-in">
-    <p class="st-min">وزارة التربية والتعليم والتعليم الفني</p>
-    <div class="app-logo" id="startLogo" title="شعار برنامج الرصد الذكي"></div>
-    <h1>برنامج الرصد الذكي</h1>
-    <p class="st-sub">منظومة إدارة ورصد درجات الطلاب (نسخة الهاتف والكمبيوتر)</p>
-    <div class="st-card">
-      <h2>بيانات المؤسسة التعليمية</h2>
-      <label>المديرية التعليمية<input id="s_dir" autocomplete="off" placeholder="أدخل المديرية التعليمية"></label>
-      <label>الإدارة التعليمية<input id="s_adm" autocomplete="off" placeholder="أدخل الإدارة التعليمية"></label>
-      <label>اسم المدرسة<input id="s_sch" autocomplete="off" placeholder="أدخل اسم المدرسة"></label>
-      <label>مدير المدرسة<input id="s_head" autocomplete="off" placeholder="أدخل اسم مدير المدرسة"></label>
-      <button id="ssave">حفظ وفتح ملف المدرسة</button>
-      <button id="sedit" hidden>تعديل بيانات المدرسة</button>
-      <button id="snew" hidden>＋ بدء مدرسة جديدة (بيانات فارغة)</button>
-      <div id="smsg" role="status"></div>
-    </div>
-    <button id="enter">دخول إلى البرنامج</button>
-    <p class="st-hint">الرمز الافتراضي لإدارة البرنامج: <b>0000</b></p>
-    <footer>
-      <div class="credit">
-        <b>فكرة وتصميم السيد/ سالم حسين</b>
-        <span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span>
-        <span dir="ltr">01014435114</span>
-      </div>
-      إهداء مدرسة السادات الثانوية
-      <small>يعمل على الهاتف المحمول والكمبيوتر بدون إنترنت</small>
-    </footer>
-  </div>
-</div>
-
+<div id="start" dir="rtl"><div class="st-in"><p class="st-min">وزارة التربية والتعليم والتعليم الفني</p><div class="logo">ر</div><h1>برنامج الرصد الذكي</h1><p class="st-sub">منظومة إدارة ورصد درجات الطلاب</p><div class="st-card"><h2>بيانات المؤسسة التعليمية</h2><label>المديرية التعليمية<input id="s_dir" autocomplete="off"></label><label>الإدارة التعليمية<input id="s_adm" autocomplete="off"></label><label>اسم المدرسة<input id="s_sch" autocomplete="off"></label><label>مدير المدرسة<input id="s_head" autocomplete="off"></label><button id="ssave">حفظ البيانات</button><button id="sedit">تعديل البيانات</button><div id="smsg" role="status"></div></div><button id="enter">دخول إلى البرنامج</button><p class="st-hint">الانتقال إلى بوابة تسجيل الدخول</p><footer><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية<small>تصميم تجريبي قابل للتعديل</small></footer></div></div>
 <div dir="rtl" lang="ar" style="text-align:right">
 <div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="app-logo" id="sideLogo" title="شعار برنامج الرصد الذكي"></div>
-    <div><h1>برنامج الرصد الذكي</h1><small id="sideSchoolName">الإدارة المدرسية والتحكم</small></div>
-  </div>
-  <button class="menu" id="menu" aria-expanded="false">☰ القائمة الرئيسية</button>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">ر</div><div><h1>برنامج الرصد الذكي</h1><small>الإدارة المدرسية والتحكم</small></div></div>
+  <button class="menu" id="menu" aria-expanded="false">☰ القائمة</button>
   <div class="nav-title">القائمة الرئيسية</div>
-  <nav class="nav" id="mainNav">
+  <nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">⌂</span>الرئيسية</button>
     <button data-page="admin"><span class="ico">⚙</span>إدارة البرنامج</button>
     <button data-page="teachers"><span class="ico">♙</span>المعلمين</button>
     <button data-page="manager"><span class="ico">▥</span>متابعة مدير المدرسة</button>
   </nav>
-  <div class="side-foot">نسخة متوافقة مع الموبايل<br>إهداء مدرسة السادات الثانوية</div>
+  <div class="side-foot">نسخة تجريبية أولية<br>إهداء مدرسة السادات الثانوية</div>
 </aside>
-
 <main class="main">
   <div class="topbar">
-    <div class="breadcrumb">برنامج الرصد الذكي / <span id="crumb">الرئيسية</span></div>
-    <div class="top-actions"><span class="demo" id="schoolBadge">● بيانات مستقلة</span><div class="profile"><span class="avatar">م</span>مسؤول البرنامج</div></div>
+    <div class="breadcrumb">برنامج الرصد الذكي　/　<span id="crumb">الرئيسية</span></div>
+    <div class="top-actions"><span class="demo">● وضع تجريبي</span><div class="profile"><span class="avatar">م</span>مسؤول البرنامج</div></div>
   </div>
-
-  <!-- الرئيسية -->
   <section class="content-page dashboard active" id="dashboard">
-    <div class="page-title"><div><h2>مرحبًا بك في برنامج الرصد الذكي</h2><p id="dashSub">منصة موحدة لإدارة أعمال الرصد والمتابعة المدرسية.</p></div><button class="btn light" onclick="openStartScreen()">🏫 تغيير / بيانات المدرسة</button></div>
+    <div class="page-title"><div><h2>مرحبًا بك في برنامج الرصد الذكي</h2><p>منصة موحدة لإدارة أعمال الرصد والمتابعة المدرسية.</p></div></div>
     <div class="sections">
-      <div class="section-card home c-admin" onclick="showPage('admin')"><div class="bigico">⚙</div><h4>إدارة البرنامج</h4><p>إعداد بيانات المدرسة والفصول والمواد والطلاب والمعلمين، والتحكم الكامل في الرصد والتقارير.</p><div class="arrow"><span>فتح الإدارة</span><span>←</span></div></div>
+      <div class="section-card home c-admin" onclick="showPage('admin')"><div class="bigico">⚙</div><h4>إدارة البرنامج</h4><p>إعداد بيانات المدرسة والفصول والمواد والطلاب والمعلمين، والتحكم الكامل في إعدادات الرصد والتقارير.</p><div class="arrow"><span>فتح الإدارة</span><span>←</span></div></div>
       <div class="section-card home c-teach" onclick="showPage('teachers')"><div class="bigico">♙</div><h4>المعلمين</h4><p>مساحة عمل المعلم للاطلاع على الفصول والمواد المسندة إليه، ورصد الدرجات واعتماد الكشوف.</p><div class="arrow"><span>دخول المعلمين</span><span>←</span></div></div>
-      <div class="section-card home c-mgr" onclick="showPage('manager')"><div class="bigico">▥</div><h4>متابعة مدير المدرسة</h4><p>متابعة نسب الإنجاز وحالة الرصد والاعتماد، وعرض المؤشرات على مستوى المدرسة.</p><div class="arrow"><span>فتح المتابعة</span><span>←</span></div></div>
+      <div class="section-card home c-mgr" onclick="showPage('manager')"><div class="bigico">▥</div><h4>متابعة مدير المدرسة</h4><p>متابعة نسب الإنجاز وحالة الرصد والاعتماد، وعرض المؤشرات والتقارير على مستوى المدرسة.</p><div class="arrow"><span>فتح المتابعة</span><span>←</span></div></div>
     </div>
-  </section>
+    </section>
 
-  <!-- بوابة التحقق لإدارة البرنامج -->
-  <section class="content-page" id="gate">
-    <div class="page-title"><div><h2>إدارة البرنامج</h2><p>أدخل رمز مسؤول البرنامج للمتابعة.</p></div></div>
-    <div class="placeholder">
-      <div class="note">الرمز الافتراضي للدخول لأول مرة هو: <b>0000</b> (يمكنك تغييره من الداخل)</div>
-      <div class="form">
-        <label>رمز المسؤول<input id="gpin" type="password" inputmode="numeric" placeholder="أدخل 0000" autocomplete="off"></label>
-        <button class="btn gold" id="gok">دخول</button>
-        <div id="gmsg" role="status" style="color:#b3261e;font-weight:bold"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- لوحة تحكم الإدارة -->
   <section class="content-page" id="admin">
-    <div class="page-title"><div><h2>إدارة البرنامج</h2><p>لوحة التحكم الرئيسية لمسؤول البرنامج.</p></div><button class="btn light" onclick="lockAdmin()">🔒 قفل الإدارة</button></div>
-    <div class="sections">
-      <div class="section-card" onclick="openAdminRasd()"><div class="bigico">✍</div><h4>رصد الدرجات</h4><p>رصد ومراجعة جميع المواد والفصول.</p></div>
-      <div class="section-card" onclick="showPage('assign')"><div class="bigico">♙</div><h4>المعلمين وتوزيع المواد</h4><p>حسابات المعلمين وإسناد المواد والفصول.</p></div>
-      <div class="section-card" onclick="showPage('students')"><div class="bigico">♧</div><h4>الطلاب</h4><p>إضافة وتعديل أسماء طلاب كل فصل.</p></div>
-      <div class="section-card" onclick="showPage('classes')"><div class="bigico">▦</div><h4>الفصول الدراسية</h4><p>إدارة فصول المدرسة وإضافة أو حذف الفصول.</p></div>
-      <div class="section-card" onclick="showPage('subjects')"><div class="bigico">▤</div><h4>المواد الدراسية</h4><p>المواد وتوزيع درجاتها.</p></div>
-      <div class="section-card" onclick="showPage('grading')"><div class="bigico">✎</div><h4>إعدادات الرصد</h4><p>تفعيل لوحة اللمس الرقمية للموبايل.</p></div>
-      <div class="section-card" onclick="showPage('reports')"><div class="bigico">▧</div><h4>التقارير والتصدير</h4><p>تصدير كشوف الرصد والشيت المجمع بصيغة Excel.</p></div>
-      <div class="section-card" onclick="showPage('backup')"><div class="bigico">⇅</div><h4>النسخة الاحتياطية</h4><p>حفظ كل بيانات المدرسة واستعادتها أو تصفيرها.</p></div>
-      <div class="section-card" onclick="showPage('logs')"><div class="bigico">◷</div><h4>سجل العمليات</h4><p>الاعتمادات وإعادة فتح الكشوف.</p></div>
-    </div>
+    <div class="page-title"><div><h2>إدارة البرنامج</h2><p>لوحة التحكم الرئيسية لمسؤول البرنامج.</p></div></div>
+    <div class="sections"><div class="section-card" onclick="showPage('rasd')"><div class="bigico">✍</div><h4>رصد الدرجات</h4><p>رصد ومراجعة جميع المواد والفصول.</p></div><div class="section-card" onclick="showPage('assign')"><div class="bigico">♙</div><h4>المعلمين وتوزيع المواد</h4><p>حسابات المعلمين وإسناد المواد والفصول.</p></div><div class="section-card" onclick="showPage('students')"><div class="bigico">♧</div><h4>الطلاب</h4><p>أسماء طلاب كل فصل.</p></div><div class="section-card" onclick="showPage('classes')"><div class="bigico">▦</div><h4>الفصول الدراسية</h4><p>الفصول السبعة.</p></div><div class="section-card" onclick="showPage('subjects')"><div class="bigico">▤</div><h4>المواد الدراسية</h4><p>المواد وتوزيع درجاتها.</p></div><div class="section-card" onclick="showPage('grading')"><div class="bigico">✎</div><h4>إعدادات الرصد</h4><p>طريقة إدخال الدرجات.</p></div><div class="section-card" onclick="showPage('reports')"><div class="bigico">▧</div><h4>التقارير والتصدير</h4><p>كشوف الرصد والتصدير.</p></div><div class="section-card" onclick="showPage('backup')"><div class="bigico">⇅</div><h4>النسخة الاحتياطية</h4><p>حفظ كل بيانات البرنامج واستعادتها.</p></div><div class="section-card" onclick="showPage('logs')"><div class="bigico">◷</div><h4>سجل العمليات</h4><p>الاعتمادات وإعادة الفتح.</p></div></div>
   </section>
 
-  <!-- بوابة المعلمين -->
-  <section class="content-page" id="teachers">
-    <div class="page-title"><div><h2>بوابة المعلمين</h2><p>اختر اسمك وأدخل الرمز السري للبدء في الرصد.</p></div></div>
-    <div class="placeholder">
-      <div id="noTeachersNote" class="note" hidden>لا يوجد معلمون مسجلون لهذه المدرسة بعد. يجب على مسؤول البرنامج إضافتهم من قسم <b>إدارة البرنامج ← المعلمين وتوزيع المواد</b>.</div>
-      <div class="form" id="teacherLoginForm">
-        <label>اسم المعلم<select id="who"></select></label>
-        <label>الرمز السري<input id="tpin" type="password" inputmode="numeric" placeholder="الافتراضي 1111" autocomplete="off"></label>
-        <button class="btn gold" id="tlogin">دخول</button>
-        <div id="tmsg" role="status" style="color:#b3261e;font-weight:bold"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- تغيير رمز مسؤول البرنامج عند أول دخول أو حسب الطلب -->
-  <section class="content-page" id="chg_admin">
-    <div class="page-title"><div><h2>تغيير رمز مسؤول البرنامج</h2><p id="chgAdminSub">تم تسجيل الدخول بالرمز الافتراضي. يُرجى تعيين رمز جديد من 4 أرقام على الأقل.</p></div></div>
-    <div class="placeholder">
-      <div class="form">
-        <label>الرمز الجديد لمسؤول البرنامج<input id="ap1" type="password" inputmode="numeric" autocomplete="new-password"></label>
-        <label>أعد كتابة الرمز الجديد<input id="ap2" type="password" inputmode="numeric" autocomplete="new-password"></label>
-        <button class="btn gold" id="apok">حفظ الرمز والدخول للإدارة</button>
-        <button class="btn light" id="apskip" onclick="showPage('admin')">تخطي الآن والمتابعة</button>
-        <div id="apmsg" role="status" style="color:#b3261e;font-weight:bold"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- تغيير رمز المعلم عند أول دخول -->
-  <section class="content-page" id="chg">
-    <div class="page-title"><div><h2>تغيير الرمز السري</h2><p>هذه أول مرة تدخل فيها. اختر رمزاً جديداً من 4 أرقام على الأقل.</p></div></div>
-    <div class="placeholder">
-      <div class="form">
-        <label>الرمز الجديد<input id="n1" type="password" inputmode="numeric" autocomplete="new-password"></label>
-        <label>أعد كتابة الرمز<input id="n2" type="password" inputmode="numeric" autocomplete="new-password"></label>
-        <button class="btn gold" id="nok">حفظ ومتابعة</button>
-        <div id="nmsg2" role="status" style="color:#b3261e"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- متابعة مدير المدرسة -->
-  <section class="content-page" id="manager">
-    <div class="page-title"><div><h2>متابعة مدير المدرسة</h2><p>متابعة نسب إنجاز الرصد والاعتماد لجميع الفصول والمواد.</p></div></div>
-    <div id="mbody"></div>
-  </section>
-
-  <!-- الفصول -->
-  <section class="content-page" id="classes">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>الفصول الدراسية</h2><p>إضافة وتخصيص فصول المدرسة.</p></div></div>
-    <div class="placeholder">
-      <div class="form">
-        <label>إضافة فصل جديد (مثال: 1/1 أو 8/1)<input id="newClsInput" placeholder="اكتب اسم الفصل"></label>
-        <button class="btn gold" id="addClsBtn">＋ إضافة الفصل</button>
-        <div id="clsMsg" role="status" style="color:var(--green);font-weight:bold"></div>
-      </div>
-      <b>الفصول المسجلة حالياً:</b>
-      <div class="pill-list" id="clsPills"></div>
-    </div>
-  </section>
-
-  <!-- المواد -->
-  <section class="content-page" id="subjects">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>المواد الدراسية</h2><p>توزيع الدرجات لكل مجموعة مواد.</p></div></div>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>المجموعة</th><th>عدد المواد</th><th>نظام الرصد</th></tr></thead>
-        <tbody>
-          <tr><td>المواد الأساسية</td><td>9</td><td>تقييم 15 + كراسة 15 + سلوك 10 + اختبار 30 = 70</td></tr>
-          <tr><td>التربية الرياضية</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr>
-          <tr><td>النشاط الاختياري</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note">المواد الأساسية: اللغة العربية، اللغة الإنجليزية، الرياضيات، العلوم المتكاملة، التاريخ، الفلسفة، اللغة الثانية، تربية دينية، البرمجة والذكاء.</div>
-  </section>
-
-  <!-- إدارة الطلاب -->
-  <section class="content-page" id="students">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>إدارة الطلاب</h2><p>إضافة أو تعديل أسماء طلاب كل فصل يدوياً أو بالاستيراد من ملف Excel.</p></div></div>
-    
-    <!-- بطاقة الاستيراد من Excel -->
-    <div class="placeholder" style="margin-bottom:16px;border-top:4px solid var(--gold)">
-      <h3 style="margin:0 0 8px;color:var(--navy);font-size:16px">📥 استيراد الطلاب من ملف Excel (.xlsx / .xls / .csv)</h3>
-      <div class="note">
-        <b>يدعم البرنامج طريقتين للاستيراد الذكي من ملف Excel:</b><br>
-        1. <b>ملف مجمع لكل الفصول:</b> يحتوي على عمود لـ <b>(اسم الطالب)</b> وعمود لـ <b>(الفصل)</b> مثل: <code>1/1</code> أو <code>2/1</code> (أو أوراق عمل Sheet مسماة بأسماء الفصول)، فيقوم البرنامج بتوزيع كل طالب على فصله تلقائياً وإنشاء أي فصل غير موجود.<br>
-        2. <b>ملف لفصل واحد:</b> يحتوي على قائمة أسماء الطلاب فقط، ويتم استيراده للفصل المحدد أدناه.
-      </div>
-      <div class="form" style="max-width:540px">
-        <label>اختر ملف Excel من جهازك
-          <input type="file" id="excelStuFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
-        </label>
-        <label>وضع الاستيراد
-          <select id="excelImportMode">
-            <option value="auto">توزيع تلقائي حسب عمود/ورقة الفصل (وإن لم يوجد يُضاف للفصل المختار أدناه)</option>
-            <option value="selected">استيراد جميع الأسماء إلى الفصل المختار أدناه فقط</option>
-          </select>
-        </label>
-        <label>طريقة التعامل مع البيانات الحالية
-          <select id="excelMergeMode">
-            <option value="replace">استبدال طلاب الفصول المستوردة بالقائمة الجديدة</option>
-            <option value="append">إضافة (دمج) على الطلاب الحاليين دون تكرار</option>
-          </select>
-        </label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn light" id="dlStuTemplate">⬇ تحميل نموذج Excel جاهز للتعبئة</button>
-        </div>
-      </div>
-      <div id="excelPreviewBox" hidden style="margin-top:12px;padding:12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px">
-        <div id="excelSummary" style="font-size:13px;color:var(--navy);font-weight:bold;margin-bottom:8px"></div>
-        <div id="excelPreviewTable" class="scroll" style="max-height:220px;overflow:auto;margin-bottom:10px"></div>
-        <button type="button" class="btn gold" id="confirmExcelImport" style="width:100%">✔ تأكيد وحفظ الطلاب المستوردين في فصولهم</button>
-      </div>
-      <div id="excelMsg" role="status" style="color:var(--green);font-weight:bold;margin-top:8px"></div>
-    </div>
-
-    <!-- الإدخال اليدوي / اللصق السريع -->
-    <div class="placeholder">
-      <h3 style="margin:0 0 8px;color:var(--navy);font-size:16px">✍ التعديل اليدوي أو اللصق المباشر لفصل محدد</h3>
-      <div class="form">
-        <label>اختر الفصل<select id="ncls"></select></label>
-      </div>
-      <p style="font-size:13px;margin:6px 0">اكتب أسماء الطلاب أو الصقها من Excel (كل طالب في سطر مستقل):</p>
-      <textarea id="nlist" rows="10" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1" placeholder="اكتب اسم كل طالب في سطر جديد..."></textarea>
-      <button class="btn gold" id="nsave" style="margin-top:10px;width:100%">حفظ أسماء الفصل</button>
-      <div id="nmsg" role="status" style="color:var(--green);font-weight:bold;margin-top:8px"></div>
-    </div>
-  </section>
-
-  <!-- توزيع المواد والمعلمين -->
-  <section class="content-page" id="assign">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>المعلمين وتوزيع المواد</h2><p>إضافة معلم وإسناد المواد والفصول له، وإدارة رموز الدخول.</p></div></div>
-    <div class="placeholder">
-      <div class="form">
-        <label>اسم المعلم<input id="an" placeholder="أدخل اسم المعلم ثلاثياً"></label>
-        <div class="note">رمز المعلم الافتراضي <b>1111</b>، ويُطلب منه تغييره عند أول دخول.</div>
-        <b>المواد المسندة:</b><div class="checks" id="asubs"></div>
-        <b>الفصول المسندة:</b><div class="checks" id="acls"></div>
-        <button class="btn gold" id="asave">حفظ المعلم</button>
-        <div id="amsg" role="status" style="color:var(--green);font-weight:bold"></div>
-      </div>
-      <div id="tlist" style="margin:20px 0"></div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-      <h4 style="color:var(--navy);margin:0 0 10px">إعدادات رموز الأمان</h4>
-      <div class="form">
-        <button class="btn light" id="chadmin">تغيير رمز مسؤول البرنامج (الافتراضي 0000)</button>
-        <button class="btn light" id="resetadmin">إعادة رمز مسؤول البرنامج إلى 0000</button>
-        <div id="cmsg" role="status" style="color:var(--green);font-weight:bold"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- إعدادات الرصد -->
-  <section class="content-page" id="grading">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>إعدادات الرصد</h2><p>اختيار طريقة إدخال الدرجات المناسبة لجهازك.</p></div></div>
-    <div class="sections">
-      <div class="section-card" onclick="pickPad(true)"><div class="bigico">☷</div><h4>لوحة اللمس الرقمية (موصى به للموبايل)</h4><p>إظهار لوحة أرقام كبيرة أسفل شاشة الهاتف لسرعة الرصد بيد واحدة.</p></div>
-      <div class="section-card" onclick="pickPad(false)"><div class="bigico">⌨</div><h4>لوحة مفاتيح الهاتف / الكمبيوتر</h4><p>الاعتماد على لوحة المفاتيح الافتراضية للجهاز.</p></div>
-    </div>
-    <div id="gsetmsg" class="note"></div>
-  </section>
-
-  <!-- التقارير والتصدير -->
-  <section class="content-page" id="reports">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>التقارير والتصدير</h2><p>تصدير كشوف الرصد الفردية أو الشيت المجمع بصيغة Excel.</p></div></div>
-    <div class="placeholder">
-      <div class="form">
-        <label>الفصل<select id="xc"></select></label>
-        <label>المادة<select id="xs"></select></label>
-        <button class="btn gold" id="xgo">⬇ تحميل كشف المادة المحددة (Excel)</button>
-        <button class="btn" id="xall">⬇ تحميل الشيت المجمع لكل مواد الفصل (Excel)</button>
-        <div id="xmsg" role="status" style="color:var(--green);font-weight:bold"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- سجل العمليات -->
-  <section class="content-page" id="logs">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>سجل العمليات</h2><p>توثيق الاعتمادات وإعادة فتح الكشوف.</p></div></div>
-    <div id="logbox"></div>
-  </section>
-
-  <!-- النسخة الاحتياطية -->
-  <section class="content-page" id="backup">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
-    <div class="page-title"><div><h2>النسخة الاحتياطية وإدارة البيانات</h2><p>حفظ بيانات المدرسة الحالية واستعادتها أو تصفيرها للبدء من جديد.</p></div></div>
-    <div class="placeholder">
-      <div class="form">
-        <button class="btn gold" id="bsave">⬇ تنزيل نسخة احتياطية كاملة للمدرسة (JSON)</button>
-        <div id="bmsg" role="status" style="color:var(--green);font-weight:bold"></div>
-        <label style="margin-top:14px">استعادة نسخة محفوظة من الجهاز<input type="file" id="bfile" accept=".json,application/json"></label>
-        <div id="binfo" role="status"></div>
-        <button class="btn" id="bgo" hidden>نعم، استبدل بيانات المدرسة الحالية بهذه النسخة</button>
-        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-        <button class="btn danger" id="resetSchoolBtn">🗑 إفراغ بيانات المدرسة الحالية (تصفير كامل)</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- شاشة رصد الدرجات -->
-  <section class="content-page" id="rasd">
-    <h3 id="hello" style="margin:0 0 10px;color:var(--navy)"></h3>
-    <button class="btn light" id="noNames" style="width:100%;margin-bottom:10px" onclick="openNames()">＋ إضافة / تعديل أسماء طلاب هذا الفصل</button>
-    <div class="pick">
-      <label>الفصل<select id="cls"></select></label>
-      <label>المادة<select id="sub"></select></label>
-    </div>
+  <section class="content-page" id="teachers"><div class="page-title"><div><h2>بوابة المعلمين</h2><p>الدخول لعرض فصول المعلم وموادّه وطلابها فقط.</p></div></div><div class="placeholder"><div class="form"><label>اسم المعلم<select id="who"></select></label><label>الرمز السري<input id="tpin" type="password" inputmode="numeric" autocomplete="off"></label><button class="btn gold" id="tlogin">دخول</button><div id="tmsg" role="status"></div></div></div></section>
+  <section class="content-page" id="manager"><div class="page-title"><div><h2>متابعة مدير المدرسة</h2><p>كل أعمال الرصد في صفحة واحدة، للعرض فقط.</p></div></div><div id="mbody"></div></section>
+  <section class="content-page" id="classes"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>الفصول الدراسية</h2><p>هيكل الفصول المعتمد في البرنامج.</p></div></div><div class="placeholder">الفصول: 1/1، 2/1، 3/1، 4/1، 5/1، 6/1، 7/1.</div></section>
+  <section class="content-page" id="subjects"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>المواد الدراسية</h2><p>إعداد المواد وأنظمة الرصد المرتبطة بها.</p></div></div><table><thead><tr><th>المجموعة</th><th>عدد المواد</th><th>نظام الرصد</th></tr></thead><tbody><tr><td>المواد الأساسية</td><td>9</td><td>تقييم 15 + كراسة 15 + سلوك 10 + اختبار 30 = 70</td></tr><tr><td>التربية الرياضية</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr><tr><td>النشاط الاختياري</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr></tbody></table><div class="note">المواد الأساسية: اللغة العربية، اللغة الإنجليزية، الرياضيات، العلوم المتكاملة، التاريخ، الفلسفة، اللغة الثانية، تربية دينية، البرمجة والذكاء.</div></section>
+  <section class="content-page" id="students"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>إدارة الطلاب</h2><p>إضافة أسماء الطلاب يدويًا أو من ملف PDF أو ملف نصي.</p></div></div><div class="placeholder"><label>الفصل <select id="ncls"></select></label>
+  <p>أدخل الأسماء يدويًا أو استوردها من أحد الأزرار التالية:</p>
+  <div class="form-row">
+    <button type="button" class="btn" id="openPdfNames">📄 استيراد PDF</button>
+    <button type="button" class="btn" id="openTextNames">📝 استيراد Text</button>
+    <button type="button" class="btn light" id="openDriveNames">☁️ Google Drive</button>
+    <input type="file" id="pdfNamesFile" accept=".pdf,application/pdf" hidden>
+    <input type="file" id="textNamesFile" accept=".txt,.csv,text/plain,text/csv" hidden>
+  </div>
+  <textarea id="nlist" rows="12" style="width:100%;font:15px Tahoma;padding:10px" placeholder="اكتب اسم كل طالب في سطر مستقل..."></textarea>
+<button class="btn gold" id="nsave">حفظ الأسماء</button><div id="nmsg" role="status" style="color:var(--ink)"></div>
+<p style="font-size:12px">الأسماء تُحفظ في هذا الجهاز فقط.</p></div></section>
+  <section class="content-page" id="assign"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>توزيع المواد على المعلمين</h2><p>إسناد المواد حسب الفصل والمعلم.</p></div></div><div class="placeholder"><div class="form"><label>اسم المعلم<input id="an"></label><div class="note">رمز المعلم الافتراضي 1111، ويغيّره المعلم عند أول دخول.</div>
+<b>المواد</b><div class="checks" id="asubs"></div><b>الفصول</b><div class="checks" id="acls"></div><button class="btn gold" id="asave">حفظ المعلم</button><div id="amsg" role="status"></div></div>
+<div id="tlist"></div>
+<div class="form"><button class="btn light" id="chadmin">تغيير رمز مسؤول البرنامج</button><button class="btn light" id="rmgr">إعادة رمز المدير إلى الافتراضي</button><div id="cmsg" role="status"></div></div></div></section>
+  <section class="content-page" id="grading"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>إعدادات الرصد</h2><p>اختيار طريقة إدخال الدرجات.</p></div></div><div class="sections"><div class="section-card" onclick="pick('pad')"><div class="bigico">☷</div><h4>لوحة اللمس الرقمية</h4><p>إدخال الدرجات من لوحة أرقام ظاهرة على الشاشة.</p></div><div class="section-card" onclick="pick('kb')"><div class="bigico">⌨</div><h4>لوحة مفاتيح الكمبيوتر</h4><p>إدخال سريع باستخدام لوحة المفاتيح.</p></div><div class="section-card"><div class="bigico">🎙</div><h4>الرصد بالصوت</h4><p>إدخال الدرجات صوتيًا مع مراجعة القيمة قبل اعتمادها.</p></div></div><div class="note">الطرق الثلاث متاحة في التصميم، مع الانتقال التلقائي بين خانات الدرجة ثم إلى الطالب التالي، وحساب المجموع تلقائيًا. سيتم تنفيذ وظائف الإدخال والحفظ في المرحلة التالية.</div></section>
+  <section class="content-page" id="reports"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>التقارير والتصدير</h2><p>اختيار المعلم والفصل والمادة لعرض كشفه الخاص فقط.</p></div></div><div class="form"><label>المعلم<select id="xteacher"></select></label><label>الفصل<select id="xc"></select></label><label>المادة<select id="xs"></select></label><button class="btn gold" id="xgo">⬇ تصدير كشف المعلم (Excel)</button><div id="xmsg" role="status"></div></div></section>
+  <section class="content-page" id="logs"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>سجل العمليات</h2><p>توثيق التعديلات والاعتمادات وإعادة فتح الكشوف.</p></div></div><div id="logbox"></div></section>
+  <section class="content-page" id="gate"><div class="page-title"><div><h2>إدارة البرنامج</h2><p>اكتب رمز المسؤول للمتابعة.</p></div></div><div class="form"><input id="gpin" type="password" inputmode="numeric" aria-label="رمز المسؤول"><button class="btn gold" id="gok">دخول</button><div id="gmsg" role="status"></div></div></section>
+  <section class="content-page" id="chg"><div class="page-title"><div><h2>غيّر الرمز السري</h2><p>هذه أول مرة تدخل فيها. اختر رمزاً جديداً من 4 أرقام على الأقل.</p></div></div><div class="form"><label>الرمز الجديد<input id="n1" type="password" inputmode="numeric" autocomplete="new-password"></label><label>أعد كتابته<input id="n2" type="password" inputmode="numeric" autocomplete="new-password"></label><button class="btn gold" id="nok">حفظ ومتابعة</button><div id="nmsg2" role="status"></div></div></section>
+  <section class="content-page" id="backup"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>النسخة الاحتياطية</h2><p>تشمل الدرجات والأسماء والمعلمين وبيانات المدرسة.</p></div></div>
+<div class="form"><div id="blast"></div><button class="btn gold" id="bsave">⬇ حفظ نسخة احتياطية</button><div id="bmsg" role="status"></div>
+<label>استعادة نسخة محفوظة<input type="file" id="bfile" accept=".json,application/json"></label><div id="binfo" role="status"></div><button class="btn" id="bgo" hidden>نعم، استبدل البيانات الحالية بهذه النسخة</button></div>
+<div class="note">الرموز السرية لا تُحفظ داخل النسخة. احفظ الملف في مكان آمن لأنه يحتوي على أسماء الطلاب ودرجاتهم.</div></section>
+  <section class="content-page" id="rasd"><h3 id="hello"></h3>
+    <button class="btn light" id="noNames" onclick="openNames()">＋ أضف أسماء طلاب هذا الفصل</button><div class="pick"><label>الفصل<select id="cls"></select></label><label>المادة<select id="sub"></select></label></div>
+    <div class="mode" id="mode"></div><div class="chips" id="chips"></div>
     <div class="status"><span id="count"></span><span id="state"></span></div>
-    <progress id="prog" max="1" value="0"></progress>
+    <progress id="prog" max="1" value="0" aria-label="نسبة الإنجاز"></progress>
     <div id="list"></div>
     <div id="msg" role="status"></div>
-    <div id="actions"></div>
-    <button class="btn light" id="xone">⬇ تصدير هذا الكشف (Excel)</button>
-    <details>
-      <summary style="cursor:pointer;font-weight:bold;color:var(--navy)">⚙ خيارات الرصد ولوحة الأرقام</summary>
-      <label class="chk"><input type="checkbox" id="usepad"> تفعيل لوحة الأرقام اللمسية الكبيرة أسفل الشاشة</label>
-      <label class="chk"><input type="checkbox" id="auto" checked> الانتقال التلقائي للخانة التالية عند اكتمال الرقم</label>
+    <div id="actions"></div><button class="btn light" id="xone">⬇ تصدير هذا الكشف (Excel)</button><div id="xmsg1" role="status"></div>
+    <details><summary>خيارات</summary>
+      <label class="chk"><input type="checkbox" id="usepad"> أزرار الأرقام الكبيرة</label>
+      <label class="chk"><input type="checkbox" id="auto" checked> الانتقال التلقائي للطالب التالي</label>
+      <button class="btn light" id="copyBtn">نسخ الكشف إلى Excel</button>
+      <p>أسماء الخانات ودرجاتها العظمى لهذه المادة:</p><div id="cfg"></div>
     </details>
   </section>
-
-  <div class="footer">
-    <div class="credit">
-      <b>فكرة وتصميم السيد/ سالم حسين</b>
-      <span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span>
-      <span dir="ltr">01014435114</span>
-    </div>
-    إهداء مدرسة السادات الثانوية
-  </div>
+  <div class="footer"><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية</div>
 </main>
 </div>
 <div id="keys" hidden></div>
 </div>
-
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-/* الشعار الرسمي للبرنامج بصيغة متجهة عالية الدقة مدمجة للعمل أونلاين وأوفلاين */
-const APP_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="شعار برنامج الرصد الذكي">
-  <defs>
-    <radialGradient id="bgG" cx="50%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#1e88e5"/>
-      <stop offset="55%" stop-color="#0d47a1"/>
-      <stop offset="100%" stop-color="#061730"/>
-    </radialGradient>
-    <linearGradient id="goldG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fff0a6"/>
-      <stop offset="45%" stop-color="#e2b842"/>
-      <stop offset="100%" stop-color="#9e6f14"/>
-    </linearGradient>
-    <linearGradient id="ribbonG" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1959b8"/>
-      <stop offset="100%" stop-color="#082352"/>
-    </linearGradient>
-  </defs>
-  <!-- الخلفية الدائرية -->
-  <circle cx="200" cy="200" r="192" fill="#050d1a"/>
-  <circle cx="200" cy="195" r="168" fill="url(#bgG)" stroke="url(#goldG)" stroke-width="11"/>
-  <!-- مسارات إلكترونية ذكية -->
-  <g stroke="#4fc3f7" stroke-width="3.5" fill="none" opacity="0.75" stroke-linecap="round">
-    <path d="M46 170 H85 L100 155"/>
-    <path d="M42 200 H92"/>
-    <path d="M52 230 H88 L104 246"/>
-    <path d="M354 165 H315 L298 148"/>
-    <path d="M358 198 H308"/>
-    <path d="M350 232 H312 L296 248"/>
-  </g>
-  <g fill="#81d4fa">
-    <circle cx="46" cy="170" r="4.5"/><circle cx="42" cy="200" r="4.5"/><circle cx="52" cy="230" r="4.5"/>
-    <circle cx="354" cy="165" r="4.5"/><circle cx="358" cy="198" r="4.5"/><circle cx="350" cy="232" r="4.5"/>
-  </g>
-  <!-- قبعة التخرج أعلى اليمين -->
-  <g transform="translate(215, 22) rotate(16)">
-    <polygon points="85,12 165,45 85,78 5,45" fill="#1e293b" stroke="url(#goldG)" stroke-width="4"/>
-    <path d="M38,60 V86 C38,98 132,98 132,86 V60" fill="#0f172a" stroke="url(#goldG)" stroke-width="3.5"/>
-    <line x1="145" y1="53" x2="152" y2="108" stroke="url(#goldG)" stroke-width="4"/>
-    <polygon points="146,106 158,106 162,128 142,128" fill="url(#goldG)"/>
-  </g>
-  <!-- لوح الرصد والكشوف -->
-  <g transform="translate(92, 74) rotate(-8)">
-    <rect x="0" y="18" width="152" height="196" rx="16" fill="#1565c0" stroke="#90caf9" stroke-width="3"/>
-    <rect x="12" y="30" width="128" height="172" rx="10" fill="#f8fafc"/>
-    <rect x="46" y="4" width="60" height="26" rx="9" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
-    <circle cx="76" cy="15" r="5" fill="#0d47a1"/>
-    <!-- مربعات التحقق والسطور -->
-    <rect x="26" y="52" width="24" height="24" rx="5" fill="#1565c0"/>
-    <path d="M31 64 L36 69 L45 58" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="60" y1="59" x2="124" y2="59" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
-    <line x1="60" y1="70" x2="108" y2="70" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-
-    <rect x="26" y="92" width="24" height="24" rx="5" fill="#1565c0"/>
-    <path d="M31 104 L36 109 L45 98" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="60" y1="99" x2="124" y2="99" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
-    <line x1="60" y1="110" x2="105" y2="110" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-
-    <rect x="26" y="132" width="24" height="24" rx="5" fill="#1565c0"/>
-    <path d="M31 144 L36 149 L45 138" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="60" y1="139" x2="120" y2="139" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
-    <line x1="60" y1="150" x2="98" y2="150" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
-  </g>
-  <!-- العدسة المكبرة والمؤشر البياني -->
-  <g transform="translate(232, 195)">
-    <circle cx="0" cy="0" r="66" fill="#0b3b75" stroke="url(#goldG)" stroke-width="9"/>
-    <circle cx="0" cy="0" r="56" fill="#e0f2fe" opacity="0.92"/>
-    <!-- أعمدة الرسم البياني -->
-    <rect x="-34" y="14" width="12" height="22" rx="2" fill="#0284c7"/>
-    <rect x="-17" y="4" width="12" height="32" rx="2" fill="#0369a1"/>
-    <rect x="0" y="-8" width="12" height="44" rx="2" fill="#0284c7"/>
-    <rect x="17" y="-20" width="12" height="56" rx="2" fill="#0d47a1"/>
-    <!-- السهم الذهبي الصاعد -->
-    <path d="M-36 8 Q-4 4 24 -28" stroke="url(#goldG)" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <polygon points="31,-35 12,-31 25,-17" fill="url(#goldG)"/>
-    <!-- مقبض العدسة -->
-    <g transform="rotate(42)">
-      <rect x="64" y="-8" width="16" height="16" fill="url(#goldG)"/>
-      <rect x="78" y="-11" width="52" height="22" rx="7" fill="#0f172a" stroke="url(#goldG)" stroke-width="3.5"/>
-    </g>
-  </g>
-  <!-- الشريط الذهبي السفلي وعنوان الرصد الذكي -->
-  <g transform="translate(0, 268)">
-    <path d="M16,22 L54,14 L54,78 L16,86 L32,54 Z" fill="#0b2e6b" stroke="url(#goldG)" stroke-width="4"/>
-    <path d="M384,22 L346,14 L346,78 L384,86 L368,54 Z" fill="#0b2e6b" stroke="url(#goldG)" stroke-width="4"/>
-    <path d="M44,8 Q200,-12 356,8 L356,74 Q200,54 44,74 Z" fill="url(#ribbonG)" stroke="url(#goldG)" stroke-width="5"/>
-    <text x="200" y="48" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-weight="bold" font-size="37" fill="#ffffff">
-      <tspan fill="#ffffff">الرصد </tspan><tspan fill="#ffd54f">الذكي</tspan>
-    </text>
-    <!-- نجمة وزخرفة سفلية -->
-    <line x1="125" y1="84" x2="182" y2="84" stroke="url(#goldG)" stroke-width="3" stroke-linecap="round"/>
-    <line x1="218" y1="84" x2="275" y2="84" stroke="url(#goldG)" stroke-width="3" stroke-linecap="round"/>
-    <polygon points="200,74 203,81 211,81 205,86 207,93 200,89 193,93 195,86 189,81 197,81" fill="url(#goldG)"/>
-  </g>
-</svg>`;
-
-function injectAppBranding(){
-  const startLogo = document.getElementById("startLogo");
-  const sideLogo = document.getElementById("sideLogo");
-  if(startLogo) startLogo.innerHTML = APP_LOGO_SVG;
-  if(sideLogo) sideLogo.innerHTML = APP_LOGO_SVG;
-
-  const svgUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(APP_LOGO_SVG);
-  const fav = document.getElementById("appFavicon");
-  const apple = document.getElementById("appleIcon");
-  if(fav) fav.href = svgUri;
-  if(apple) apple.href = svgUri;
+ function showPage(id){
+ document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id); if(page) page.classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const labels={dashboard:'الرئيسية',admin:'إدارة البرنامج',teachers:'المعلمين',manager:'متابعة مدير المدرسة',classes:'الفصول الدراسية',subjects:'المواد الدراسية',students:'الطلاب',assign:'توزيع المواد',grading:'إعدادات الرصد',reports:'التقارير والتصدير',logs:'سجل العمليات',rasd:'رصد الدرجات'};
+ document.getElementById('crumb').textContent=labels[id]||'الرئيسية';
+ closeMenu(); keys.hidden=true; document.body.classList.remove('pad');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-injectAppBranding();
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
-const STORAGE_PREFIX = "rasd_smart_online_v3";
-const ACTIVE_SCHOOL_KEY = `${STORAGE_PREFIX}:active_school`;
-
-const DEFAULT_CLASSES = ["1/1","2/1","3/1","4/1","5/1","6/1","7/1"];
-const SUBJECTS = [
-  {id:"ar", name:"اللغة العربية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"en", name:"اللغة الإنجليزية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"math", name:"الرياضيات", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"sci", name:"العلوم المتكاملة", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"hist", name:"التاريخ", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"phil", name:"الفلسفة", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"fr", name:"اللغة الثانية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"rel", name:"تربية دينية", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"prog", name:"البرمجة والذكاء", cols:[{n:"تقييم",m:15},{n:"كراسة",m:15},{n:"سلوك",m:10},{n:"اختبار",m:30}]},
-  {id:"pe", name:"التربية الرياضية", cols:[{n:"أعمال سنة",m:70},{n:"امتحان عملي",m:30}]},
-  {id:"act", name:"النشاط الاختياري", cols:[{n:"أعمال سنة",m:70},{n:"امتحان عملي",m:30}]}
-];
-
-/* توليد مُعرّف فريد لكل مدرسة لعزل البيانات تماماً */
-function buildSchoolId(school){
-  const parts = [school?.dir, school?.adm, school?.sch]
-    .map(s => (s || "").trim().toLowerCase().replace(/\s+/g, "_"))
-    .filter(Boolean);
-  return parts.length ? parts.join("__") : "empty_school_default";
+const $=id=>document.getElementById(id);
+const side=document.querySelector('.sidebar'),keys=$('keys');
+function closeMenu(){side.classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
+$('menu').onclick=()=>$('menu').setAttribute('aria-expanded',side.classList.toggle('open'));
+const subs=['اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم المتكاملة','التاريخ','الفلسفة','اللغة الثانية','تربية دينية','البرمجة والذكاء','التربية الرياضية','النشاط الاختياري'];
+for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
+subs.forEach((s,i)=>$('sub').add(new Option(s,i)));
+let db={};try{db=JSON.parse(localStorage.getItem('rasd1'))||{}}catch(e){}
+if(!Array.isArray(db.teachers))db.teachers=[];
+db.teachers.forEach((t,i)=>{if(!t.id)t.id='t_'+(i+1)+'_'+Date.now()});
+try{localStorage.setItem('rasd1',JSON.stringify(db))}catch(e){}
+db.apin='121212';
+if(db.ver!==2){Object.keys(db).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete db[k]});db.ver=2}
+Object.keys(db).forEach(k=>{const m=k.match(/^\d+-(\d+)$/),s=db[k];if(!m||!s.a)return;const n=db['c'+m[1]]?.length||(+m[1]>8?2:4);Object.keys(s.a).forEach(i=>{if(s.a[i])s.g[i]=Array(n).fill('غ')});s.a={}});
+try{localStorage.setItem('rasd1',JSON.stringify(db))}catch(e){}
+const save=()=>{try{localStorage.setItem('rasd1',JSON.stringify(db))}catch(e){}};
+const baseCols=s=>db['c'+s]||(s>8?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
+const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s).reduce((a,x)=>a+x[1],0)]]:baseCols(+s);
+const cols=()=>colsFor($('cls').value,$('sub').value);
+const teacherKey=()=>role?.t?(role.t.id||encodeURIComponent(role.t.n.trim().toLowerCase().replace(/\s+/g,'_'))):'';
+const teacherKeyByName=t=>(t?.id||encodeURIComponent((t?.n||'').trim().toLowerCase().replace(/\s+/g,'_')));
+const classNamesKey=(cls,teacher)=>teacher?(teacherKeyByName(teacher)?`n${cls}-t-${teacherKeyByName(teacher)}`:`n${cls}`):(teacherKey()?`n${cls}-t-${teacherKey()}`:`n${cls}`);
+const sheetKey=(cls,s,teacher)=>teacher?(teacherKeyByName(teacher)?`${cls}-${s}-t-${teacherKeyByName(teacher)}`:`${cls}-${s}`):(teacherKey()?`${cls}-${s}-t-${teacherKey()}`:`${cls}-${s}`);
+const sheet=()=>db[sheetKey($('cls').value,$('sub').value)]??={g:{},a:{},sent:false,log:[]};
+const num=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').trim();
+const valid=(v,max)=>v===''||v==='غ'||(/^\d+(\.5?0?)?$/.test(v)&&+v<=max);
+let N=0,cur=null,col=-1,timer;
+$('usepad').checked=matchMedia('(pointer:coarse)').matches;
+const val=(i,j)=>(sheet().g[i]||[])[j]||'';
+const names=()=>db[classNamesKey($('cls').value)];
+const nm=i=>names()?.[i]||'';
+function info(i){const c=cols();if(sheet().a[i])return{done:true,t:'غائب'};
+ const v=c.map((x,j)=>val(i,j));const ok=v.every((x,j)=>valid(x,c[j][1]));
+ return{done:ok&&v.every(x=>x!==''),t:v.some(x=>x!=='')?'المجموع '+Math.round(v.reduce((a,x)=>a+(+x||0),0)*100)/100:''}}
+const allAbs=i=>cols().every((x,j)=>val(i,j)==='غ');
+const fmax=()=>cols().reduce((a,x)=>a+x[1],0);
+const total=i=>{if(allAbs(i))return 'غ';const v=cols().map((x,j)=>val(i,j));return v.some(x=>x!=='')?String(Math.round(v.reduce((a,x)=>a+(+x||0),0)*100)/100):'—'};
+function gradeFor(total,max){
+ if(total==='غ'||total==='—'||total===undefined||total==='')return '—';
+ const pct=(Number(total)/Number(max||100))*100;
+ if(pct>=85)return 'ممتاز';
+ if(pct>=75)return 'جيد جدًا';
+ if(pct>=65)return 'جيد';
+ if(pct>=50)return 'مقبول';
+ return 'ضعيف';
 }
+function summary(){let d=0,all=0;const c=cols();for(let i=0;i<N;i++){const r=info(i);if(r.done)all++;
+  if(col<0?r.done:sheet().a[i]||(val(i,col)!==''&&valid(val(i,col),c[col][1])))d++;if($('t'+i))$('t'+i).textContent=allAbs(i)?'غائب':'';if($('s'+i))$('s'+i).textContent=total(i)}
+ $('count').textContent=(col<0?'اكتمل ':c[col][0]+': ')+d+' من '+N;$('prog').value=d/N;
+ $('state').textContent=sheet().sent?'مُرسل للاعتماد (مقفل)':'يُحفظ تلقائياً';return all}
+var role=null;
+function render(){N=names()?.length||0;let s=sheet();let c=cols();
+ if(role?.t){
+  const cls=$('cls'), sub=$('sub');
+  if(!role.t.c.includes(+cls.value) && role.t.c.length) cls.value=role.t.c[0];
+  if(!role.t.s.includes(+sub.value) && role.t.s.length) sub.value=role.t.s[0];
+ }
+ c=cols();
+ s=sheet();
+ const enforcedNames=()=>db[classNamesKey($('cls').value)];
+ N=enforcedNames()?.length||0;
+ const enforcedSheet=sheet();
+ $('noNames').hidden=role?.t ? false : !!enforcedNames();clearTimeout(timer);if(col>=c.length)col=0;cur=null;keys.hidden=true;document.body.classList.remove('pad');$('msg').textContent='';
+ if(!N){$('count').textContent='عدد الطلاب: 0';$('prog').max=1;$('prog').value=0;$('state').textContent='لم تُضف أسماء طلاب';$('list').innerHTML='<div class="note">لا توجد أسماء طلاب لهذا الفصل. أضف الأسماء من إدارة البرنامج ← الطلاب.</div>';$('actions').textContent='';return}
+ const chips=$('chips');chips.textContent='';
+ [...c.map((x,j)=>[x[0]+' ('+x[1]+')',j]),['كل الخانات',-1]].forEach(([t,j])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',j===col);b.onclick=()=>{col=j;render()};chips.append(b)});
+ const list=$('list');list.textContent='';
+ for(let i=0;i<N;i++){const row=document.createElement('div');row.className='row'+(col<0?' all':'');
+  row.innerHTML=`<b><span></span><small id="t${i}"></small></b><button class="abs" aria-pressed="${allAbs(i)}">غائب</button>`;
+  row.querySelector('b span').textContent=(i+1)+'. '+nm(i);const ab=row.querySelector('.abs');ab.disabled=s.sent;ab.onclick=()=>{s.g[i]=c.map(()=>allAbs(i)?'':'غ');save();render()};
+  const box=col<0?document.createElement('div'):row;  if(col<0){box.className='cells';box.style.setProperty('--n',c.length+(s.tot?1:2));row.append(box)}
+  (col<0?c.map((x,j)=>j):[col]).forEach(j=>{const inp=document.createElement('input'),max=c[j][1];
+   inp.id=`g${i}_${j}`;inp.autocomplete='off';inp.inputMode=$('usepad').checked?'none':'text';inp.placeholder='—';
+   inp.setAttribute('aria-label','طالب '+(i+1)+' '+c[j][0]);inp.value=val(i,j);inp.disabled=s.sent||!!s.a[i];inp.classList.toggle('bad',!valid(inp.value,max));
+   inp.oninput=()=>set(inp,i,j,max);
+   inp.onfocus=()=>{clearTimeout(timer);cur=inp;inp.select();if($('usepad').checked){keys.hidden=false;document.body.classList.add('pad');inp.dataset.fresh=1}};
+   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next(inp)}};if(col<0){const l=document.createElement('label');l.append(el('span','',c[j][0]+' '+max),inp);box.append(l)}else box.append(inp)});
+  if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
+  if(col<0){const sumValue=total(i);const g=el('div','grade');g.append(el('small','','التقدير'),el('b','',gradeFor(sumValue,fmax())));box.append(g)}
+  list.append(row)}
+ drawMode();actions();config();summary()}
+function set(inp,i,j,max){clearTimeout(timer);const s=sheet(),v=num(inp.value);inp.value=v;(s.g[i]??=[])[j]=v;save();const ok=valid(v,max);
+ inp.classList.toggle('bad',!ok);$('msg').textContent=ok?'':'الدرجة يجب أن تكون من 0 إلى '+max;summary();
+ if(ok&&$('auto').checked&&v!==''&&!v.endsWith('.')&&(+v*10>max||v.includes('.')||v==='0'||v==='غ'))timer=setTimeout(()=>next(inp),700)}
+function next(inp){clearTimeout(timer);if(inp.classList.contains('bad'))return;const all=[...$('list').querySelectorAll('input:not(:disabled)')];
+ const n=all[all.indexOf(inp)+1];if(n){n.focus();n.scrollIntoView({block:'center',behavior:'smooth'})}
+ else{inp.blur();keys.hidden=true;document.body.classList.remove('pad');$('actions').scrollIntoView({block:'center'})}}
+function btn(text,cls,fn){const b=document.createElement('button');b.className='btn '+cls;b.textContent=text;b.onclick=fn;$('actions').append(b)}
+function drawMode(){const box=$('mode'),sh=sheet();box.textContent='';
+ [[false,'رصد تفصيلي ('+baseCols(+$('sub').value).length+' درجات)'],[true,'رصد المجموع فقط']].forEach(([t,text])=>{const b=el('button','',text);b.setAttribute('aria-pressed',!!sh.tot===t);
+  b.onclick=()=>{if(!!sh.tot===t)return;if(sh.sent){$('msg').textContent='الكشف مقفل. لا يمكن تغيير طريقة الرصد.';return}const other=sh.alt||{};sh.alt=sh.g;sh.g=other;sh.tot=t;save();render()};box.append(b)});
+ if(Object.values(sh.alt||{}).some(r=>r?.some(x=>x)))box.append(el('small','','توجد درجات محفوظة بالطريقة الأخرى، ولا تدخل في الكشف الحالي.'))}
+function actions(){const s=sheet(),c=cols();$('actions').textContent='';
+ if(s.sent&&role?.t){$('actions').textContent='الكشف مُرسل للاعتماد. إعادة فتحه من إدارة البرنامج.';return}
+ if(s.sent){const t=document.createElement('input');t.id='why';t.placeholder='سبب إعادة الفتح';$('actions').append(t);
+  btn('إعادة فتح الكشف','light',()=>{if(!t.value.trim()){$('msg').textContent='اكتب سبب إعادة الفتح أولاً.';return}s.log.push([new Date().toISOString(),'أُعيد فتحه: '+t.value]);s.sent=false;save();render()});return}
+ if(col>=0&&col<c.length-1)btn('التالي: '+c[col+1][0]+' ←','gold',()=>{col++;render();window.scrollTo({top:0})});
+ btn('إرسال للاعتماد','',()=>{if(summary()<N){$('msg').textContent='لم يكتمل الكشف: أكمل كل الخانات أو حدد الغائبين.';return}s.sent=true;(s.log??=[]).push([new Date().toISOString(),'أُرسل للاعتماد'+(role?.t?' — '+role.t.n:' — الإدارة')]);save();render()})}
+function config(){const box=$('cfg');box.hidden=box.previousElementSibling.hidden=!!role?.t||!!sheet().tot;box.textContent='';const c=cols().map(x=>[...x]);
+ c.forEach((x,j)=>{const d=document.createElement('div');[0,1].forEach(k=>{const e=document.createElement('input');e.id=`c${j}_${k}`;e.value=x[k];e.setAttribute('aria-label',k?'الدرجة العظمى':'اسم الخانة');
+  e.onchange=()=>{const v=k?+num(e.value):e.value.trim();if(!v){e.value=x[k];return}c[j][k]=v;db['c'+$('sub').value]=c;save();render()};d.append(e)});box.append(d)})}
+[['1'],['2'],['3'],['⌫'],['4'],['5'],['6'],['.'],['7'],['8'],['9'],['التالي','go'],['0','zero'],['غ']].forEach(([k,cls])=>{const b=document.createElement('button');b.textContent=k;if(cls)b.className=cls;
+ b.onpointerdown=e=>e.preventDefault();
+ b.onclick=()=>{if(!cur||cur.disabled)return;if(k==='التالي')return next(cur);
+  const fresh=cur.dataset.fresh;delete cur.dataset.fresh;
+  cur.value=k==='⌫'?cur.value.slice(0,-1):((fresh&&k!=='.')||cur.value==='غ'||k==='غ'?'':cur.value)+k;cur.dispatchEvent(new Event('input'))};keys.append(b)});
+$('usepad').onchange=render;
+function pick(m){$('usepad').checked=m==='pad';render();showPage('admin')}
+$('copyBtn').onclick=()=>{const c=cols();const rows=[['م','الطالب',...c.map(x=>x[0]),'المجموع','التقدير']];
+ for(let i=0;i<N;i++){const sum=info(i).t.replace('المجموع ','');rows.push([i+1,nm(i),...c.map((x,j)=>sheet().a[i]?'غ':val(i,j)),sum,gradeFor(sum,fmax())])}
+ const fail=()=>{$('msg').textContent='تعذر النسخ على هذا الجهاز.'};
+ try{navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n')).then(()=>{$('msg').textContent='تم النسخ. الصقه في Excel.'},fail)}catch(e){fail()}};
+$('cls').onchange=$('sub').onchange=()=>render();
+for(let i=1;i<=7;i++)$('ncls').add(new Option('فصل '+i+'/1',i));
+const loadNames=()=>{$('nlist').value=(db[classNamesKey($('ncls').value)]||[]).join('\n');$('nmsg').textContent=''};
+$('ncls').onchange=loadNames;
+function openNames(){$('ncls').value=$('cls').value;loadNames();showPage('students')}
 
-function getSchoolStorageKey(schoolId){
-  return `${STORAGE_PREFIX}:school:${encodeURIComponent(schoolId)}`;
-}
-
-/* إنشاء قاعدة بيانات فارغة تماماً بدون أي أسماء أو درجات تجريبية */
-function createEmptyDB(schoolMeta = {}){
-  const students = {};
-  DEFAULT_CLASSES.forEach(c => students[c] = []);
-  return {
-    school: {
-      dir: (schoolMeta.dir || "").trim(),
-      adm: (schoolMeta.adm || "").trim(),
-      sch: (schoolMeta.sch || "").trim(),
-      head: (schoolMeta.head || "").trim(),
-      locked: Boolean(schoolMeta.locked)
-    },
-    adminPin: "0000",
-    adminFirst: true,
-    usePad: window.innerWidth <= 768,
-    classes: [...DEFAULT_CLASSES],
-    students,
-    teachers: [],
-    grades: {},
-    approved: {},
-    logs: []
-  };
-}
-
-function loadDB(){
-  try{
-    const activeId = localStorage.getItem(ACTIVE_SCHOOL_KEY);
-    if(!activeId) return createEmptyDB();
-    const raw = localStorage.getItem(getSchoolStorageKey(activeId));
-    if(!raw) return createEmptyDB();
-    const parsed = JSON.parse(raw);
-    const base = createEmptyDB(parsed.school || {});
-    return {
-      ...base,
-      ...parsed,
-      adminFirst: typeof parsed.adminFirst === "boolean" ? parsed.adminFirst : (parsed.adminPin === "0000"),
-      school: { ...base.school, ...(parsed.school || {}) },
-      classes: Array.isArray(parsed.classes) && parsed.classes.length ? parsed.classes : [...DEFAULT_CLASSES],
-      students: parsed.students || base.students,
-      teachers: Array.isArray(parsed.teachers) ? parsed.teachers : [],
-      grades: parsed.grades || {},
-      approved: parsed.approved || {},
-      logs: Array.isArray(parsed.logs) ? parsed.logs : []
-    };
-  }catch(e){
-    return createEmptyDB();
-  }
-}
-
-function saveDB(){
-  try{
-    const schoolId = buildSchoolId(db.school);
-    localStorage.setItem(ACTIVE_SCHOOL_KEY, schoolId);
-    localStorage.setItem(getSchoolStorageKey(schoolId), JSON.stringify(db));
-    updateSchoolHeaderUI();
-  }catch(e){}
-}
-
-let db = loadDB();
-let adminUnlocked = false;
-let currentTeacher = null;
-let activeInput = null;
-
-function addLog(txt){
-  db.logs.unshift({t: new Date().toLocaleString("ar-EG"), txt});
-  if(db.logs.length > 150) db.logs.pop();
-  saveDB();
-}
-
-function updateSchoolHeaderUI(){
-  const sName = db.school.sch || "لم يتم تحديد اسم المدرسة";
-  document.getElementById("sideSchoolName").textContent = sName;
-  document.getElementById("schoolBadge").textContent = "● " + sName;
-  document.getElementById("dashSub").textContent = db.school.sch
-    ? `${db.school.sch} — ${db.school.adm || ""} (${db.school.dir || ""})`
-    : "منصة موحدة لإدارة أعمال الرصد والمتابعة المدرسية.";
-}
-
-/* شاشة البداية وعزل المدارس */
-const sFields = ["s_dir","s_adm","s_sch","s_head"];
-function initStart(){
-  document.getElementById("s_dir").value = db.school.dir || "";
-  document.getElementById("s_adm").value = db.school.adm || "";
-  document.getElementById("s_sch").value = db.school.sch || "";
-  document.getElementById("s_head").value = db.school.head || "";
-  setSchoolLock(db.school.locked);
-  updateSchoolHeaderUI();
-}
-
-function setSchoolLock(locked){
-  sFields.forEach(id => document.getElementById(id).readOnly = locked);
-  document.getElementById("ssave").hidden = locked;
-  document.getElementById("sedit").hidden = !locked;
-  document.getElementById("snew").hidden = !locked;
-}
-
-function openStartScreen(){
-  document.getElementById("smsg").textContent = "";
-  initStart();
-  document.getElementById("start").style.display = "flex";
-}
-
-document.getElementById("ssave").onclick = () => {
-  const newMeta = {
-    dir: document.getElementById("s_dir").value.trim(),
-    adm: document.getElementById("s_adm").value.trim(),
-    sch: document.getElementById("s_sch").value.trim(),
-    head: document.getElementById("s_head").value.trim(),
-    locked: true
-  };
-  const newSchoolId = buildSchoolId(newMeta);
-  const existingRaw = localStorage.getItem(getSchoolStorageKey(newSchoolId));
-
-  if(existingRaw){
-    localStorage.setItem(ACTIVE_SCHOOL_KEY, newSchoolId);
-    db = loadDB();
-    db.school = { ...db.school, ...newMeta };
-    saveDB();
-    document.getElementById("smsg").textContent = "✔ تم فتح ملف المدرسة المحفوظ بنجاح";
-  } else {
-    db = createEmptyDB(newMeta);
-    saveDB();
-    document.getElementById("smsg").textContent = "✔ تم إنشاء ملف جديد مستقل للمدرسة (بيانات فارغة)";
-  }
-  setSchoolLock(true);
-};
-
-document.getElementById("sedit").onclick = () => {
-  setSchoolLock(false);
-  document.getElementById("smsg").textContent = "";
-};
-
-document.getElementById("snew").onclick = () => {
-  localStorage.removeItem(ACTIVE_SCHOOL_KEY);
-  db = createEmptyDB();
-  adminUnlocked = false;
-  currentTeacher = null;
-  initStart();
-  setSchoolLock(false);
-  document.getElementById("smsg").textContent = "تم تجهيز نموذج فارغ لإدخال بيانات مدرسة جديدة.";
-};
-
-document.getElementById("enter").onclick = () => {
-  if(!db.school.locked){
-    db.school.dir = document.getElementById("s_dir").value.trim();
-    db.school.adm = document.getElementById("s_adm").value.trim();
-    db.school.sch = document.getElementById("s_sch").value.trim();
-    db.school.head = document.getElementById("s_head").value.trim();
-    saveDB();
-  }
-  document.getElementById("start").style.display = "none";
-  showPage("dashboard");
-};
-
-/* قائمة الموبايل والتنقل */
-const menuBtn = document.getElementById("menu");
-const sidebar = document.getElementById("sidebar");
-menuBtn.onclick = () => {
-  const open = sidebar.classList.toggle("open");
-  menuBtn.setAttribute("aria-expanded", open);
-};
-
-document.querySelectorAll("#mainNav button").forEach(btn => {
-  btn.onclick = () => {
-    sidebar.classList.remove("open");
-    showPage(btn.dataset.page);
-  };
-});
-
-const PAGE_NAMES = {
-  dashboard:"الرئيسية", admin:"إدارة البرنامج", gate:"دخول الإدارة",
-  teachers:"بوابة المعلمين", manager:"متابعة مدير المدرسة", rasd:"رصد الدرجات",
-  students:"إدارة الطلاب", assign:"توزيع المواد", classes:"الفصول الدراسية",
-  subjects:"المواد الدراسية", grading:"إعدادات الرصد", reports:"التقارير",
-  backup:"النسخة الاحتياطية", logs:"سجل العمليات", chg:"تغيير الرمز", chg_admin:"تغيير رمز الإدارة"
-};
-
-function showPage(id){
-  if(id === "admin" && !adminUnlocked){
-    id = "gate";
-    document.getElementById("gpin").value = "";
-    document.getElementById("gmsg").textContent = "";
-  }
-  document.querySelectorAll(".content-page").forEach(p => p.classList.remove("active"));
-  const target = document.getElementById(id);
-  if(target) target.classList.add("active");
-
-  document.querySelectorAll("#mainNav button").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === id || (id==="gate" && b.dataset.page==="admin"));
+function extractNames(text){
+ if(!text)return [];
+ const lines=text.replace(/\r/g,'').split('\n');
+ const names=[];
+ const headers=/^(م|مسلسل|الرقم|اسم الطالب|الاسم|اسم|طالب|name|student|id|no)$/i;
+ lines.forEach(line=>{
+  const parts=line.split('\t').concat(line.split(/[|،]/));
+  parts.forEach(part=>{
+   let name=part.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g,'')
+    .replace(/^[\d٠-٩]+\s*[-.)]\s*/,'')
+    .replace(/^[\d٠-٩]+[\s:/_-]+/,'')
+    .replace(/\s+/g,' ')
+    .trim();
+   if(!name||/^\d+$/.test(name)||headers.test(name)||names.includes(name))return;
+   if(name.length>=3)names.push(name);
   });
-  document.getElementById("crumb").textContent = PAGE_NAMES[id] || id;
-  sidebar.classList.remove("open");
-  window.scrollTo(0,0);
-
-  if(id !== "rasd") toggleKeypad(false);
-  if(id === "teachers") renderTeacherLogin();
-  if(id === "manager") renderManager();
-  if(id === "students") renderStudentsAdmin();
-  if(id === "classes") renderClassesAdmin();
-  if(id === "assign") renderAssignAdmin();
-  if(id === "reports") renderReports();
-  if(id === "logs") renderLogs();
-  if(id === "grading") document.getElementById("gsetmsg").textContent = "الوضع الحالي: " + (db.usePad ? "لوحة اللمس الرقمية مفعلة" : "لوحة مفاتيح الجهاز");
+ });
+ return names;
 }
 
-/* التحقق من رمز الإدارة: دخول بالافتراضي 0000 ثم تغيير الباسورد */
-document.getElementById("gok").onclick = () => {
-  const val = document.getElementById("gpin").value.trim();
-  if(val === db.adminPin){
-    adminUnlocked = true;
-    if(db.adminFirst || val === "0000"){
-      document.getElementById("ap1").value = "";
-      document.getElementById("ap2").value = "";
-      document.getElementById("apmsg").textContent = "";
-      document.getElementById("chgAdminSub").textContent = "تم دخولك بالرمز الافتراضي (0000). يُفضل الآن تعيين كلمة مرور جديدة لمسؤول البرنامج.";
-      showPage("chg_admin");
-    } else {
-      showPage("admin");
-    }
-  } else {
-    document.getElementById("gmsg").textContent = "الرمز غير صحيح! الرمز الافتراضي هو 0000";
+$('openPdfNames').onclick=()=>{$('pdfNamesFile').click()};
+$('openTextNames').onclick=()=>{$('textNamesFile').click()};
+$('openDriveNames').onclick=()=>{
+ window.open('https://drive.google.com/drive/my-drive','_blank','noopener');
+ $('nmsg').textContent='افتح Google Drive، نزّل ملف الأسماء على جهازك، ثم استخدم زر استيراد PDF أو Text.';
+};
+
+$('textNamesFile').onchange=async()=>{
+ const file=$('textNamesFile').files[0];
+ if(!file)return;
+ try{
+  const text=await file.text();
+  const names=extractNames(text);
+  if(!names.length){$('nmsg').textContent='لم يتم العثور على أسماء صالحة في الملف النصي.';return}
+  $('nlist').value=names.join('\n');
+  $('nmsg').textContent='تم قراءة '+names.length+' اسمًا. راجعها ثم اضغط حفظ الأسماء.';
+ }catch(e){$('nmsg').textContent='تعذر قراءة الملف النصي.'}
+};
+
+$('pdfNamesFile').onchange=async()=>{
+ const file=$('pdfNamesFile').files[0];
+ if(!file)return;
+ if(!window.pdfjsLib){$('nmsg').textContent='تعذر تحميل قارئ PDF. اتصل بالإنترنت وحاول مرة أخرى.';return}
+ try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const data=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  let text='';
+  for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
+   const page=await pdf.getPage(pageNumber);
+   const content=await page.getTextContent();
+   let pageText='';
+   content.items.forEach(item=>{pageText+=(item.str||'')+(item.hasEOL?'\n':' ')});
+   text+=pageText+'\n';
   }
+  const names=extractNames(text);
+  if(!names.length){$('nmsg').textContent='لم يتم استخراج أسماء من PDF. تأكد أن الملف يحتوي نصًا قابلاً للقراءة وليس صورة.';return}
+  $('nlist').value=names.join('\n');
+  $('nmsg').textContent='تم قراءة '+names.length+' اسمًا من PDF. راجعها ثم اضغط حفظ الأسماء.';
+ }catch(e){$('nmsg').textContent='تعذر قراءة ملف PDF.'}
 };
 
-document.getElementById("apok").onclick = () => {
-  const p1 = document.getElementById("ap1").value.trim();
-  const p2 = document.getElementById("ap2").value.trim();
-  const msg = document.getElementById("apmsg");
-  if(p1.length < 4){ msg.textContent = "يجب أن يكون الرمز 4 أرقام على الأقل."; return; }
-  if(p1 !== p2){ msg.textContent = "الرمزان غير متطابقين."; return; }
-  if(p1 === "0000"){ msg.textContent = "اختر رمزًا مختلفًا عن الرمز الافتراضي 0000."; return; }
-  db.adminPin = p1;
-  db.adminFirst = false;
-  saveDB();
-  addLog("تغيير رمز مسؤول البرنامج بعد الدخول");
-  showPage("admin");
-};
-document.getElementById("gpin").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("gok").click(); });
+$('nsave').onclick=()=>{const k=$('ncls').value,ownerKey=classNamesKey(k),old=db[ownerKey]||[];
+ const list=$('nlist').value.split('\n').map(l=>l.split('\t').map(x=>x.trim()).find(x=>x&&!/^[\d٠-٩.\-]+$/.test(x))||'').map(x=>x.replace(/^[\d٠-٩]+\s*[-.)]\s*/,'')).filter(x=>x&&!/^(م|الاسم|اسم الطالب)$/.test(x));
+ const say=t=>{$('nmsg').textContent=t};
+ if(!list.length)return say('الصق الأسماء أولاً.');
+ const sheets=Object.keys(db).filter(x=>{
+  if(!x.startsWith(k+'-'))return false;
+  return role?.t ? x.includes('-t-'+teacherKey()) : !x.includes('-t-');
+ });
+ if(sheets.some(x=>db[x].sent))return say('يوجد كشف مُرسل لهذا الفصل. أعد فتحه قبل تعديل الأسماء.');
+ sheets.forEach(x=>{const s=db[x],g={},a={},alt={},used=new Set();list.forEach((n,j)=>{const i=old.findIndex((o,i)=>o===n&&!used.has(i));if(i<0)return;used.add(i);if(s.g[i])g[j]=s.g[i];if(s.alt?.[i])alt[j]=s.alt[i];if(s.a[i])a[j]=true});s.g=g;s.a=a;s.alt=alt});
+ db[ownerKey]=list;save();$('nlist').value=list.join('\n');$('cls').value=k;render();
+ say('تم حفظ '+list.length+' طالب في الفصل.')};
+render();
 
-function lockAdmin(){
-  adminUnlocked = false;
-  showPage("dashboard");
+const q=document.createElement('div');q.id='quick';q.hidden=true;q.setAttribute('dir','rtl');document.body.append(q);
+let at=0,half=false;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+const b2=(text,cls,fn)=>{const b=el('button',cls,text);b.onclick=fn;return b};
+let tc=0;
+const firstOpen=()=>{for(let i=0;i<N;i++)if(!info(i).done)return i;return 0};
+const firstCol=i=>{const k=cols().findIndex((x,j)=>val(i,j)==='');return k<0?0:k};
+function put(i,j,v){const s=sheet();if(v==='غ*')s.g[i]=cols().map(()=>'غ');else(s.g[i]??=[])[j]=v;save()}
+function closeQ(){q.hidden=true;render()}
+function head(box){const top=el('div','qtop');let d=0;for(let i=0;i<N;i++)if(info(i).done)d++;
+ top.append(el('b','',$('cls').selectedOptions[0].text+' · '+$('sub').selectedOptions[0].text),el('span','',d+' من '+N),b2('إغلاق ✕','btn light',closeQ));box.append(top)}
+function tap(){const c=cols();q.textContent='';const box=el('div','q');q.append(box);head(box);
+ if(at>=N){box.append(el('div','qname','انتهى طلاب الفصل ✓'));box.append(b2('مراجعة الكشف','btn gold',closeQ));return}
+ const max=c[tc][1],absent=sheet().a[at];
+ const who=el('div','who');who.append(el('small','','طالب '+(at+1)+' من '+N),el('div','qname',nm(at)),el('small','',at+1<N?'التالي: '+nm(at+1):'آخر طالب'));
+ const cells=el('div','qcells');cells.style.setProperty('--n',c.length+(sheet().tot?0:1));
+ c.forEach((x,j)=>{const b=b2('',j===tc?'on':'',()=>{tc=j;tap()});b.append(el('small','',x[0]),el('b','',absent?'غ':val(at,j)||'—'));cells.append(b)});
+ const tb=el('div','qsum');tb.append(el('small','','المجموع '+fmax()),el('b','',total(at)));if(!sheet().tot)cells.append(tb);
+ const gradeBox=el('div','grade');gradeBox.append(el('small','','التقدير'),el('b','',gradeFor(total(at),fmax())));cells.append(gradeBox);
+ box.append(who,cells,el('div','qsub',absent?'مسجل غائب':'اضغط درجة '+c[tc][0]+' من '+max));
+ let g;if(sheet().tot){let typed='';g=el('div');const shown=el('div','qtyped','—');const pad=el('div','grid');pad.style.setProperty('--c',3);pad.dir='ltr';
+  const go=()=>{if(typed===''||!valid(typed,max)){shown.textContent='من 0 إلى '+max;typed='';return}put(at,tc,typed);at++;tc=0;tap()};
+  ['7','8','9','4','5','6','1','2','3','.','0','⌫'].forEach(k=>pad.append(b2(k,'',()=>{typed=k==='⌫'?typed.slice(0,-1):typed+k;shown.textContent=typed||'—'})));
+  const ok=b2('تم ✓','btn gold qok',go);g.append(shown,pad,ok)}else{
+ g=el('div','grid'+(max>20?' many':''));g.style.setProperty('--c',max>20?6:4);
+ for(let n=Math.floor(max);n>=0;n--){const v=String(half&&n+.5<=max?n+.5:n);
+  g.append(b2(v,val(at,tc)===v&&!absent?'sel':'',()=>{put(at,tc,v);half=false;if(++tc>=c.length){tc=0;at++}tap()}))}}
+ const f=el('div','qfoot');
+ const back=b2('→ السابق','btn light',()=>{if(--tc<0){at--;tc=c.length-1}tap()});back.disabled=at===0&&tc===0;
+ const hb=b2('½ نصف درجة',half?'btn gold':'btn light',()=>{half=!half;tap()});hb.disabled=!!sheet().tot;
+ f.append(back,hb,b2('غ في هذه الخانة','btn',()=>{put(at,tc,'غ');half=false;if(++tc>=c.length){tc=0;at++}tap()}),b2('غائب في الكل','btn light',()=>{put(at,0,'غ*');half=false;at++;tc=0;tap()}));
+ box.append(f,g);q.scrollTop=0}
+const words={'صفر':0,'واحد':1,'واحده':1,'اتنين':2,'اثنين':2,'اثنان':2,'تلاته':3,'ثلاثه':3,'اربعه':4,'خمسه':5,'سته':6,'سبعه':7,'تمانيه':8,'ثمانيه':8,'تسعه':9,'عشره':10,'حداشر':11,'احدعشر':11,'اتناشر':12,'اثناعشر':12,'تلتاشر':13,'اربعتاشر':14,'خمستاشر':15,'ستاشر':16,'سبعتاشر':17,'تمنتاشر':18,'تسعتاشر':19,'عشرين':20,'تلاتين':30,'ثلاثين':30,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'عشرون':20,'ثلاثون':30,'اربعون':40,'خمسون':50,'ستون':60,'سبعون':70};
+function parse(text){const t=num(text.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/(احد|اثنا|اتنا|تلت|ثلاثه|اربعه|خمسه|سته|سبعه|ثمانيه|تسعه) عشر(?![ينو])/g,(m,a)=>({'احد':'11','اثنا':'12','اتنا':'12','تلت':'13','ثلاثه':'13','اربعه':'14','خمسه':'15','سته':'16','سبعه':'17','ثمانيه':'18','تسعه':'19'})[a])).replace(/[،؛\n]/g,' ').replace(/\.(?!\d)/g,' ').split(/\s+/).filter(Boolean);
+ const out=[];const n=w=>/^\d+(\.\d+)?$/.test(w)?+w:words[w];
+ for(let k=0;k<t.length;k++){const w=t[k];
+  if(/^(غ|غايب|غائب|غياب)$/.test(w)){if(/^(الكل|كلي|كله)$/.test(t[k+1])){out.push('غ*');k++}else out.push('غ');continue}
+  if(/^(ونص|ونصف)$/.test(w)||(w==='و'&&/^(نص|نصف)$/.test(t[k+1]))){if(typeof out.at(-1)==='number')out[out.length-1]+=.5;if(w==='و')k++;continue}
+  let v=n(w);if(v===undefined){out.push('؟'+w);continue}
+  if(v<10){let nx=t[k+1],skip=1;if(nx==='و'){nx=t[k+2];skip=2}else if(nx&&nx[0]==='و')nx=nx.slice(1);else nx=undefined;
+   const tens=nx&&words[nx];if(tens>=20){v+=tens;k+=skip}}
+  out.push(v)}
+ return out}
+function dictate(){const c=cols(),start=at;q.textContent='';const box=el('div','q');q.append(box);head(box);
+ box.append(el('p','','اضغط على المربع، ثم على ميكروفون لوحة المفاتيح. اقرأ درجات كل طالب متتالية ('+c.map(x=>x[0]).join('، ')+') ثم درجات الطالب التالي. قل «غائب» للخانة الغائبة، أو «غائب الكل» إذا غاب عن المادة كلها.'),el('b','','تبدأ من: '+(start+1)+'. '+nm(start)));
+ const t=el('textarea');t.id='say';t.setAttribute('aria-label','الدرجات');const pv=el('div'),ok=b2('اعتماد الدرجات','btn gold',()=>{});ok.disabled=true;
+ t.oninput=()=>{const list=parse(t.value);pv.textContent='';const rows=[];let good=list.length>0,cur=null,i=start;
+  list.forEach(v=>{if(!cur){cur={i:i++,v:[],bad:false};rows.push(cur)}
+   if(v==='غ*'&&!cur.v.length){cur.absent=true;cur=null;return}
+   const j=cur.v.length;if(!(v==='غ'||(typeof v==='number'&&v<=c[j][1]&&v*2%1===0)))cur.bad=true;cur.v.push(v);if(cur.v.length===c.length)cur=null});
+  rows.forEach(r=>{const bad=r.bad||r.i>=N;if(bad)good=false;const d=el('div','pv'+(bad?' no':''));
+   d.append(el('span','',r.i<N?(r.i+1)+'. '+nm(r.i):'زيادة عن عدد الطلاب'),el('b','',r.absent?'غائب':r.v.map(v=>v==='غ*'?'غائب الكل؟':String(v).replace('؟','غير مفهوم: ')).join(' ، ')));pv.append(d)});
+  ok.disabled=!good;ok.onclick=()=>{rows.forEach(r=>{if(r.absent)put(r.i,0,'غ*');else r.v.forEach((v,j)=>put(r.i,j,String(v)))});closeQ()}};
+ box.append(t,ok,pv);t.focus()}
+const fast=el('div','fast');
+const open=fn=>()=>{if(sheet().sent){$('msg').textContent='الكشف مقفل. أعد فتحه أولاً.';$('msg').scrollIntoView({block:'center'});return}render();q.hidden=false;half=false;at=firstOpen();tc=firstCol(at);fn()};
+fast.append(b2('👆 رصد بلمسة','btn gold',open(tap)),b2('🎙 رصد بالإملاء','btn',open(dictate)));
+$('list').before(fast);
+
+let adminOK=false,want='admin';
+const teachers=()=>db.teachers||[];
+function options(subIds,clsIds){const c=$('cls'),s=$('sub');c.length=0;s.length=0;
+ clsIds.forEach(i=>c.add(new Option('فصل '+i+'/1',i)));
+ subIds.forEach(i=>s.add(new Option(subs[i],i)));
+ c.onchange=()=>{if(role?.t&&!role.t.c.includes(+c.value)){c.value=role.t.c[0];return}render()};
+ s.onchange=()=>{if(role?.t&&!role.t.s.includes(+s.value)){s.value=role.t.s[0];return}render()};
 }
-
-/* بوابة المعلمين */
-function renderTeacherLogin(){
-  const sel = document.getElementById("who");
-  const note = document.getElementById("noTeachersNote");
-  const form = document.getElementById("teacherLoginForm");
-  document.getElementById("tpin").value = "";
-  document.getElementById("tmsg").textContent = "";
-
-  if(!db.teachers.length){
-    note.hidden = false;
-    form.hidden = true;
-    return;
-  }
-  note.hidden = true;
-  form.hidden = false;
-  sel.innerHTML = db.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+const allSubs=subs.map((x,i)=>i),allCls=[1,2,3,4,5,6,7];
+const basePage=showPage;
+showPage=function(id){
+ if(id==='rasd'&&!role?.t){id=role?'rasd':'admin-rasd'}
+ const guarded=['admin','assign','classes','subjects','grading','reports','logs','backup','admin-rasd'].includes(id)||(id==='students'&&!role?.t)||(id==='rasd'&&role?.admin);
+ if(['dashboard','teachers','manager'].includes(id))adminOK=false;
+ if(id!=='manager')mgrOK=false;
+ if(guarded&&!adminOK)return ask('admin',id);
+ if(id==='manager'&&!mgrOK)return ask('mgr',id);
+ if(id==='admin-rasd'){role={admin:true};options(allSubs,allCls);$('hello').textContent='رصد الإدارة: جميع المواد';render();id='rasd'}
+ if(id!=='rasd'&&id!=='students')role=null;
+ if(id==='teachers'){role=null;try{sessionStorage.removeItem('activeTeacherId')}catch(e){}adminOK=false;const w=$('who');w.length=0;teachers().forEach((t,i)=>w.add(new Option(t.n,i)));$('tpin').value='';$('tmsg').textContent=teachers().length?'':'لم يُضف معلمون بعد. يضيفهم المسؤول من إدارة البرنامج ← إدارة المعلمين.'}
+ if(id==='assign')drawTeachers();
+ if(id==='students')loadNames();
+ if(id==='reports')refreshTeacherReport();
+ if(id==='backup')drawBackup();
+ if(id==='manager')drawManager();
+ if(id==='logs')drawLog($('logbox'));
+ basePage(id);
+ const home=id==='rasd'?(role?.t?'teachers':'admin'):['assign','students','classes','subjects','grading','reports','logs','backup'].includes(id)?'admin':id;
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===home))};
+const DEF={admin:'121212',mgr:'2345',teacher:'1111'};
+let mgrOK=false,gateKind='admin',after=null;
+const code=k=>k==='admin'?db.apin||DEF.admin:db.mpin||DEF.mgr;
+function ask(kind,id){gateKind=kind;want=id;$('gpin').value='';$('gmsg').textContent='';const g=$('gate');g.querySelector('h2').textContent=kind==='admin'?'إدارة البرنامج':'متابعة مدير المدرسة';g.querySelector('p').textContent=kind==='admin'?'اكتب رمز مسؤول البرنامج.':'اكتب رمز مدير المدرسة.';basePage('gate')}
+function forceChange(save1,then){after={save1,then};$('n1').value=$('n2').value='';$('nmsg2').textContent='';basePage('chg')}
+$('nok').onclick=()=>{const a=num($('n1').value),b=num($('n2').value);
+ if(!/^\d{4,}$/.test(a))return void($('nmsg2').textContent='الرمز 4 أرقام على الأقل.');
+ if(a!==b)return void($('nmsg2').textContent='الرمزان غير متطابقين.');
+ if(Object.values(DEF).includes(a))return void($('nmsg2').textContent='اختر رمزاً غير الرموز الافتراضية.');
+ const x=after;after=null;if(!x)return;x.save1(a);save();x.then()};
+$('gok').onclick=()=>{const kind=gateKind;if(num($('gpin').value)!==code(kind)){$('gmsg').textContent='الرمز غير صحيح.';return}
+ const go=()=>{if(kind==='admin')adminOK=true;else mgrOK=true;showPage(want)};
+ go()};
+$('tlogin').onclick=()=>{const t=teachers()[$('who').value],pin=num($('tpin').value);if(!t||pin!==(t.ch===false?t.p:DEF.teacher)){$('tmsg').textContent='الاسم أو الرمز غير صحيح.';return}
+ const go=()=>{role={t:t};try{sessionStorage.setItem('activeTeacherId',t.id)}catch(e){}options(t.s,t.c);$('hello').textContent='أهلاً '+t.n+' — الفصول والطلاب المسندة إليك فقط';render();showPage('rasd')};
+ if(t.ch===false)go();else forceChange(v=>{t.p=v;t.ch=false},go)};
+$('chadmin').onclick=()=>forceChange(v=>db.apin=v,()=>showPage('assign'));
+$('rmgr').onclick=()=>{delete db.mpin;save();$('cmsg').textContent='عاد رمز المدير إلى الافتراضي، وسيُطلب تغييره عند دخوله.'};
+function checks(box,items){items.forEach(([v,text])=>{const l=el('label'),i=el('input');i.type='checkbox';i.value=v;l.append(i,el('span','',text));$(box).append(l)})}
+checks('asubs',allSubs.map(i=>[i,subs[i]]));checks('acls',allCls.map(i=>[i,i+'/1']));
+const picked=id=>[...$(id).querySelectorAll('input:checked')].map(i=>+i.value);
+function openTeacherPreview(t){
+ role={t:t};
+ options(t.s,t.c);
+ $('hello').textContent='مساحة المعلم: '+t.n+' — الفصول والمواد المسندة فقط';
+ showPage('rasd');
 }
+function drawTeachers(){const box=$('tlist');box.textContent='';teachers().forEach((t,k)=>{const r=el('div','row');const b=el('b','',t.n);b.style.cursor='pointer';b.title='فتح طلاب وفصول المعلم ورصد الدرجات';b.onclick=()=>openTeacherPreview(t);b.append(el('small','',t.s.map(i=>subs[i]).join('، ')+' — '+t.c.map(i=>i+'/1').join('، ')));
+ const z=el('button','abs','إعادة الرمز');z.onclick=()=>{t.ch=true;delete t.p;save();z.textContent='عاد إلى 1111'};
+ const d=el('button','abs','حذف');d.onclick=()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='تأكيد الحذف';return}db.teachers.splice(k,1);save();drawTeachers()};const ed=el('button','abs','تعديل / إضافة فصل');ed.onclick=()=>editTeacher(t);r.append(b,ed,z,d);box.append(r)})}
+let editing=null;
+const tick=(id,list)=>$(id).querySelectorAll('input').forEach(i=>i.checked=list.includes(+i.value));
+function editTeacher(t){editing=t.n;$('an').value=t.n;tick('asubs',t.s);tick('acls',t.c);$('asave').textContent='حفظ التعديل';$('amsg').textContent='تعدّل الآن: '+t.n+'. حدد الفصل الجديد ثم احفظ.';$('an').scrollIntoView({block:'center'})}
+function newTeacher(){editing=null;$('an').value='';tick('asubs',[]);tick('acls',[]);$('asave').textContent='حفظ المعلم';$('amsg').textContent=''}
+$('asave').onclick=()=>{const n=$('an').value.trim(),s=picked('asubs'),c=picked('acls');
+ if(!n||!s.length||!c.length){$('amsg').textContent='اكتب الاسم، واختر مادة وفصلاً على الأقل.';return}
+ const list=teachers().slice();let k=list.findIndex(t=>t.n===(editing||n));
+ if(editing&&n!==editing&&list.some(t=>t.n===n)){$('amsg').textContent='يوجد معلم آخر بهذا الاسم.';return}
+ const old=list[k],t={n,s,c,p:old?.p,ch:old?old.ch:true,id:old?.id||'t_'+Date.now()};if(k<0)list.push(t);else list[k]=t;db.teachers=list;save();editing=n;$('asave').textContent='حفظ التعديل';
+ $('amsg').textContent='تم حفظ '+n+'. لإضافة فصل آخر حدده واحفظ، أو اضغط «معلم جديد».';drawTeachers()};
+const nb=el('button','btn light','＋ معلم جديد');nb.onclick=newTeacher;$('asave').after(nb);
 
-document.getElementById("tlogin").onclick = () => {
-  const tid = document.getElementById("who").value;
-  const pin = document.getElementById("tpin").value.trim();
-  const t = db.teachers.find(x => x.id === tid);
-  if(!t){
-    document.getElementById("tmsg").textContent = "اختر اسم المعلم أولاً.";
-    return;
-  }
-  if(pin !== t.pin){
-    document.getElementById("tmsg").textContent = "الرمز السري غير صحيح! (الافتراضي: 1111)";
-    return;
-  }
-  currentTeacher = t;
-  if(t.first || pin === "1111"){
-    document.getElementById("n1").value = "";
-    document.getElementById("n2").value = "";
-    document.getElementById("nmsg2").textContent = "";
-    showPage("chg");
-  } else {
-    openTeacherRasd(t);
-  }
-};
 
-document.getElementById("tpin").addEventListener("keydown", e => { if(e.key==="Enter") document.getElementById("tlogin").click(); });
-
-document.getElementById("nok").onclick = () => {
-  const p1 = document.getElementById("n1").value.trim();
-  const p2 = document.getElementById("n2").value.trim();
-  const msg = document.getElementById("nmsg2");
-  if(p1.length < 4){ msg.textContent = "يجب أن يكون الرمز 4 أرقام على الأقل."; return; }
-  if(p1 !== p2){ msg.textContent = "الرمزان غير متطابقين."; return; }
-  currentTeacher.pin = p1;
-  currentTeacher.first = false;
-  saveDB();
-  addLog(`تغيير الرمز السري للمعلم: ${currentTeacher.name}`);
-  openTeacherRasd(currentTeacher);
-};
-
-/* شاشة الرصد */
-function gKey(cls, subId){
-  return `${cls}__${subId}`;
+const ST=['لم يبدأ','جارٍ الرصد','مكتمل لم يُرسل','مُرسل للاعتماد'];
+function stat(c,s,teacher){const sh=db[sheetKey(c,s,teacher)],names=teacher?db[classNamesKey(c,teacher)]:db['n'+c],n=names?.length||0,k=colsFor(c,s,teacher);let done=0,any=false;
+ for(let i=0;i<n;i++){const v=k.map((x,j)=>sh?.g?.[i]?.[j]||'');if(v.some(x=>x!==''))any=true;if(v.every((x,j)=>x!==''&&valid(x,k[j][1])))done++}
+ return{n,done,pct:n?Math.round(done*100/n):0,st:sh?.sent?3:n&&done===n?2:any?1:0}}
+function sumOf(list,teacher){let n=0,d=0,sent=0;list.forEach(([c,s])=>{const x=stat(c,s,teacher);n+=x.n;d+=x.done;if(x.st===3)sent++});return{pct:n?Math.round(d*100/n):0,sent,total:list.length}}
+function statAdmin(c,s){
+ const assigned=teachers().filter(t=>t.c.includes(c)&&t.s.includes(s));
+ if(!assigned.length)return stat(c,s);
+ let n=0,done=0,any=false,sent=false;
+ assigned.forEach(t=>{const x=stat(c,s,t);n+=x.n;done+=x.done;if(x.st===1||x.st===2||x.st===3)any=true;if(x.st===3)sent=true});
+ return{n,done,pct:n?Math.round(done*100/n):0,st:sent&&assigned.every(t=>stat(c,s,t).st===3)?3:done===n&&n>0?2:any?1:0};
 }
-
-function openAdminRasd(){
-  currentTeacher = null;
-  document.getElementById("hello").textContent = "رصد ومراجعة الدرجات (صلاحية الإدارة)";
-  populateRasdSelectors(db.classes, SUBJECTS.map(s => s.id));
-  showPage("rasd");
-  renderRasdRows();
+function sumAdmin(list){
+ let n=0,done=0,sent=0;
+ list.forEach(([c,s])=>{const x=statAdmin(c,s);n+=x.n;done+=x.done;if(x.st===3)sent++});
+ return{pct:n?Math.round(done*100/n):0,sent,total:list.length};
 }
+function drawLog(box){box.textContent='';const all=[];Object.keys(db).forEach(k=>{const m=k.match(/^(\d+)-(\d+)$/);if(m)(db[k].log||[]).forEach(([t,x])=>all.push([t,'فصل '+m[1]+'/1 · '+subs[m[2]]+' · '+x]))});
+ all.sort((a,b)=>b[0].localeCompare(a[0]));if(!all.length)box.append(el('div','line','لا توجد عمليات إرسال أو إعادة فتح بعد.'));
+ all.slice(0,30).forEach(([t,x])=>{const d=el('div','line');d.append(el('div','',x),el('small','',new Date(t).toLocaleString('ar-EG')));box.append(d)})}
+const head2=(box,t)=>box.append(el('div','section-head',t));
+function drawManager(){const box=$('mbody');box.textContent='';const pairs=[];allCls.forEach(c=>allSubs.forEach(s=>pairs.push([c,s])));
+ const count=[0,0,0,0];pairs.forEach(([c,s])=>count[statAdmin(c,s).st]++);
+ const tiles=el('div','tiles');[['نسبة الإنجاز',sumAdmin(pairs).pct+'%','c-mgr'],['كشوف مُرسلة',count[3],'c-teach'],['قيد الرصد أو لم تُرسل',count[1]+count[2],'c-admin'],['لم تبدأ',count[0],'']].forEach(([t,v,c])=>{const d=el('div','tile '+c);if(!c)d.style.background='#5b6778';d.append(el('b','',v),el('span','',t));tiles.append(d)});box.append(tiles);
+ head2(box,'حالة كل مادة في كل فصل (اضغط على أي خانة للتفاصيل)');
+ const lg=el('div','legend');ST.forEach((t,i)=>lg.append(el('span','st'+i,t)));box.append(lg);
+ const wrap=el('div','scroll'),tb=el('table'),hr=el('tr');hr.append(el('th','','المادة'));allCls.forEach(c=>hr.append(el('th','',c+'/1')));tb.append(hr);
+ const det=el('div');
+ allSubs.forEach(s=>{const tr=el('tr');tr.append(el('td','',subs[s]));allCls.forEach(c=>{const x=statAdmin(c,s),td=el('td'),b=b2(x.st===3?'✓':x.pct+'%','st'+x.st,()=>detail(det,c,s));b.setAttribute('aria-label',subs[s]+' '+c+'/1 '+ST[x.st]);td.append(b);tr.append(td)});tb.append(tr)});
+ wrap.append(tb);box.append(wrap,det);
+ head2(box,'إنجاز المعلمين');if(!teachers().length)box.append(el('div','line','لم يُضف معلمون بعد.'));
+ teachers().forEach(t=>{const list=[];t.c.forEach(c=>t.s.forEach(s=>list.push([c,s])));const m=sumOf(list,t),d=el('div','line'),p=el('progress');p.max=100;p.value=m.pct;d.append(el('b','',t.n+' — '+m.pct+'% · مُرسل '+m.sent+' من '+m.total),p);box.append(d)});
+ head2(box,'طلاب كل معلم بصورة منفصلة');
+ if(!teachers().length)box.append(el('div','line','لم يُضف معلمون بعد.'));
+ teachers().forEach(t=>{
+  const details=t.c.map(c=>{
+   const names=db[classNamesKey(c,t)]||[];
+   return 'فصل '+c+'/1: '+(names.length?names.length+' طالب':'لا توجد أسماء');
+  }).join(' | ');
+  box.append(el('div','line',t.n+' — '+details));
+ });
+ head2(box,'آخر العمليات');const l=el('div');box.append(l);drawLog(l)}
+function detail(box,c,s){box.textContent='';
+ head2(box,subs[s]+' · فصل '+c+'/1');
+ const assigned=teachers().filter(t=>t.c.includes(c)&&t.s.includes(s));
+ if(!assigned.length){box.append(el('div','line','لا يوجد معلم مسند لهذه المادة والفصل.'));return}
+ assigned.forEach(t=>{
+  const x=stat(c,s,t),k=colsFor(c,s,t),sh=db[sheetKey(c,s,t)],names=db[classNamesKey(c,t)]||[];
+  head2(box,'المعلم: '+t.n+' — '+ST[x.st]+' ('+x.done+' من '+x.n+')');
+  const w=el('div','scroll'),tb=el('table'),hr=el('tr');
+  ['الطالب',...k.map(a=>a[0]),'المجموع','التقدير'].forEach(text=>hr.append(el('th','',text)));tb.append(hr);
+  names.forEach((name,i)=>{const v=k.map((a,j)=>sh?.g?.[i]?.[j]||''),tr=el('tr');
+   const tot=v.every(a=>a==='غ')?'غ':v.some(a=>a!=='')?v.reduce((a,b)=>a+(+b||0),0):'—';
+   [name,...v.map(a=>a||'—'),tot,gradeFor(tot,k.reduce((a,b)=>a+b[1],0))].forEach(text=>tr.append(el('td','',text)));tb.append(tr)});
+  w.append(tb);box.append(w);
+ });
+ box.scrollIntoView({block:'nearest'})}
+$('enter').onclick=()=>{if(!db.school){$('smsg').textContent='اكتب بيانات المدرسة واحفظها أولاً.';$('smsg').scrollIntoView({block:'center'});return}$('start').hidden=true;showPage('dashboard')};
 
-function openTeacherRasd(t){
-  document.getElementById("hello").textContent = `مرحبًا: ${t.name}`;
-  const allowedCls = (t.cls && t.cls.length) ? t.cls.filter(c => db.classes.includes(c)) : db.classes;
-  const allowedSubs = (t.subs && t.subs.length) ? t.subs : SUBJECTS.map(s => s.id);
-  populateRasdSelectors(allowedCls.length ? allowedCls : db.classes, allowedSubs);
-  showPage("rasd");
-  renderRasdRows();
+const SF=['dir','adm','sch','head'];
+function showSchool(edit){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.readOnly=!edit});$('ssave').hidden=!edit;$('sedit').hidden=edit;$('smsg').textContent='';
+ document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم'}
+$('ssave').onclick=()=>{const d={};SF.forEach(k=>d[k]=$('s_'+k).value.trim());if(SF.some(k=>!d[k])){$('smsg').textContent='أكمل البيانات الأربعة ثم احفظ.';return}db.school=d;save();showSchool(false)};
+$('sedit').onclick=()=>showSchool(true);
+showSchool(!db.school);
+
+function dirTitle(v){let x=v.trim().replace(/^(ال)?مديرية\s*/,'');const full=/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/.test(x);x=x.replace(/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/,'');x=x.replace(full?/^ب\s*ـ?\s*/:/^ب(ـ|\s+|(?=ال))\s*/,'');return 'مديرية التربية والتعليم ب'+x}
+function admTitle(v){return 'إدارة '+v.trim().replace(/^(ال)?[إا]دارة\s*/,'').replace(/\s*(ال)?تعليمية$/,'')+' التعليمية'}
+async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(out).textContent=t};say('جارٍ تجهيز الملف...');
+ try{const wb=new ExcelJS.Workbook(),school=db.school||{};
+ for(const [c,s] of pairs){const k=colsFor(c,s,selectedTeacher),sh=db[sheetKey(c,s,selectedTeacher)],tot=!!sh?.tot,N2=db[classNamesKey(c,selectedTeacher)]?.length||0;
+  const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')','التقدير'],n=heads.length;
+  const ws=wb.addWorksheet((c+'-1 '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
+  ws.columns=heads.map((h,i)=>({width:i===0?5:tot?[0,44,18,22][i]:i===1?30:n>6?11.5:15}));
+  const thin={style:'thin'},box={top:thin,left:thin,bottom:thin,right:thin},mid={horizontal:'center',vertical:'middle',wrapText:true,readingOrder:'rtl'};
+  const line=(text,size,bold)=>{const r=ws.addRow([text]);ws.mergeCells(r.number,1,r.number,n);const x=r.getCell(1);x.font={size,bold};x.alignment=mid;r.height=size*1.7};
+  line('وزارة التربية والتعليم والتعليم الفني',13,true);if(school.dir)line(dirTitle(school.dir),11,true);if(school.adm)line(admTitle(school.adm),11,true);line(school.sch||'',12,true);
+  line('كشف رصد درجات مادة '+subs[s]+' — فصل '+c+'/1',14,true);line('حالة الكشف: '+(sh?.sent?'مُرسل للاعتماد':'مسودة'),10,false);
+  const hr=ws.addRow(heads);hr.height=30;hr.eachCell(x=>{x.font={bold:true};x.alignment=mid;x.border=box;x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}}});
+  ws.pageSetup.printTitlesRow=hr.number+':'+hr.number;
+  for(let i=0;i<N2;i++){const v=k.map((x,j)=>{const a=sh?.g?.[i]?.[j]||'';return a===''?null:a==='غ'?'غ':Number(a)});
+   const r=ws.addRow([i+1,db[classNamesKey(c,selectedTeacher)]?.[i]||'',...v]);r.height=18;
+   if(!tot){const rg=ws.getCell(r.number,3).address+':'+ws.getCell(r.number,2+k.length).address;
+    const res=v.every(a=>a===null)?'':v.every(a=>a==='غ')?'غ':v.reduce((a,b)=>a+(typeof b==='number'?b:0),0);
+    r.getCell(n).value={formula:`IF(COUNTA(${rg})=0,"",IF(COUNTIF(${rg},"غ")=${k.length},"غ",SUM(${rg})))`,result:res};r.getCell(n).font={bold:true}}
+   for(let j=1;j<=n;j++){const x=r.getCell(j);x.border=box;x.alignment=j===2?{horizontal:'right',vertical:'middle',readingOrder:'rtl'}:mid}}
+  const who=selectedTeacher?.n||(role?.t?role.t.n:'');
+  const signs=[['المعلم',who],['رئيس لجنة النظام والمراقبة',''],['وكيلة المدرسة',''],['مدير المدرسة','']];
+  const groups=n>=7?[[[1,2],[3,4],[5,6],[7,n]]]:n===5?[[[1,2],[3,3],[4,4],[5,5]]]:[[[1,2],[3,n]],[[1,2],[3,n]]];
+  let q=0;ws.addRow([]);
+  for(const g of groups){const rows=[ws.addRow([]),ws.addRow([]),ws.addRow([])];rows[0].height=32;rows[1].height=22;rows[2].height=30;
+   for(const [from,to] of g){const [title,name]=signs[q++];[title,name,'........................'].forEach((t,m)=>{const r=rows[m].number;if(to>from)ws.mergeCells(r,from,r,to);const x=ws.getCell(r,from);x.value=t;x.alignment=mid;x.font={bold:m===0}})}
+   ws.addRow([])}
+  ws.pageSetup.printArea='A1:'+ws.getColumn(n).letter+ws.rowCount;ws.headerFooter.oddFooter='&C&P / &N'}
+ const data=new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ if(window.claude?.use){const d=await claude.use('downloads');if(!d)return say('التنزيل غير متاح هنا. افتح ملف البرنامج المحفوظ على جهازك وصدّر منه.');await d.save({filename,data})}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}
+ say('تم تجهيز الملف.')}catch(e){say(e?.code==='declined'?'أُلغي التنزيل.':'تعذر التصدير. حاول مرة أخرى.')}}
+$('xc').add(new Option('كل الفصول','all'));allCls.forEach(c=>$('xc').add(new Option('فصل '+c+'/1',c)));
+$('xs').add(new Option('كل المواد','all'));allSubs.forEach(s=>$('xs').add(new Option(subs[s],s)));$('xc').value=1;
+function refreshTeacherReport(){
+ const previous=$('xteacher')?.value||'';
+ $('xteacher').innerHTML='<option value="">اختر المعلم</option>'+teachers().map((t,i)=>`<option value="${i}">${t.n}</option>`).join('');
+ if(previous!=='' && teachers()[+previous]) $('xteacher').value=previous;
 }
+refreshTeacherReport();
+$('xgo').onclick=()=>{const cs=$('xc').value==='all'?allCls:[+$('xc').value],ss=$('xs').value==='all'?allSubs:[+$('xs').value],pairs=[];cs.forEach(c=>ss.forEach(s=>pairs.push([c,s])));
+ const selectedIndex=$('xteacher').value,selectedTeacher=selectedIndex===''?null:teachers()[+selectedIndex];
+ if(!selectedTeacher){$('xmsg').textContent='اختر المعلم أولاً.';return}
+ exportSheets(pairs,'كشف المعلم '+selectedTeacher.n+' - '+($('xc').value==='all'?'كل الفصول':'فصل '+cs[0]+'-1')+' - '+($('xs').value==='all'?'كل المواد':subs[ss[0]])+'.xlsx','xmsg',selectedTeacher)};
+$('xone').onclick=()=>{const c=+$('cls').value,s=+$('sub').value;exportSheets([[c,s]],'كشف رصد - فصل '+c+'-1 - '+subs[s]+'.xlsx','xmsg1',role?.t||null)};
+
+let pending=null;
+const when=t=>new Date(t).toLocaleString('ar-EG');
+function drawBackup(){$('blast').textContent=db.lastBackup?'آخر نسخة حُفظت: '+when(db.lastBackup):'لم تُحفظ أي نسخة بعد.';$('bmsg').textContent=$('binfo').textContent='';$('bfile').value='';$('bgo').hidden=true;pending=null}
+$('bsave').onclick=async()=>{const say=t=>{$('bmsg').textContent=t};
+ const copy=JSON.parse(JSON.stringify(db));delete copy.apin;delete copy.mpin;(copy.teachers||[]).forEach(t=>{delete t.p;t.ch=true});
+ const now=new Date(),d=now.toLocaleDateString('en-CA'),hm=now.toTimeString().slice(0,5).replace(':','-');
+ const filename='نسخة الرصد الذكي '+d+' '+hm+'.json',data=new Blob([JSON.stringify({app:'rasd',at:now.toISOString(),db:copy})],{type:'application/json'});
+ try{if(window.claude?.use){const x=await claude.use('downloads');if(!x)return say('التنزيل غير متاح هنا. استخدم ملف البرنامج المحفوظ على جهازك.');await x.save({filename,data})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}
+  db.lastBackup=now.toISOString();save();drawBackup();say('تم تجهيز النسخة. تأكد من وجود الملف في التنزيلات.')}catch(e){say(e?.code==='declined'?'أُلغي التنزيل.':'تعذر حفظ النسخة. حاول مرة أخرى.')}};
+$('bfile').onchange=async()=>{pending=null;$('bgo').hidden=true;const f=$('bfile').files[0];if(!f)return;
+ try{const x=JSON.parse(await f.text());if(x.app!=='rasd'||!x.db||Array.isArray(x.db))throw 0;pending=x.db;
+  const sheets=Object.keys(x.db).filter(k=>/^\d+-\d+$/.test(k)).length;
+  $('binfo').textContent='نسخة بتاريخ '+when(x.at)+' — '+(x.db.school?.sch||'بدون اسم مدرسة')+' — '+sheets+' كشف. ستُستبدل بها كل البيانات الحالية.';$('bgo').hidden=false}
+ catch(e){$('binfo').textContent='هذا الملف ليس نسخة احتياطية من برنامج الرصد الذكي.'}};
+$('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
+ if(old.apin)next.apin=old.apin;if(old.mpin)next.mpin=old.mpin;
+ next.teachers=(next.teachers||[]).map(t=>{const o=old.teachers?.find(y=>y.n===t.n);return{...t,p:o?.p,ch:o?o.ch:true}});
+ db=next;save();showSchool(!db.school);drawBackup();$('bmsg').textContent='تمت الاستعادة.'};
 
-function populateRasdSelectors(clsList, subIds){
-  const clsSel = document.getElementById("cls");
-  const subSel = document.getElementById("sub");
-  clsSel.innerHTML = clsList.map(c => `<option value="${c}">${c}</option>`).join("");
-  const subObjs = SUBJECTS.filter(s => subIds.includes(s.id));
-  subSel.innerHTML = subObjs.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
-  clsSel.onchange = renderRasdRows;
-  subSel.onchange = renderRasdRows;
-}
-
-function openNames(){
-  const curCls = document.getElementById("cls").value || db.classes[0];
-  if(!adminUnlocked){
-    alert("لإضافة أو تعديل أسماء الطلاب، يرجى الدخول أولاً إلى (إدارة البرنامج) برمز المسؤول.");
-    showPage("gate");
-    return;
-  }
-  showPage("students");
-  renderStudentsAdmin(curCls);
-}
-
-function renderRasdRows(){
-  const cls = document.getElementById("cls").value;
-  const subId = document.getElementById("sub").value;
-  const sub = SUBJECTS.find(s => s.id === subId) || SUBJECTS[0];
-  const students = db.students[cls] || [];
-  const key = gKey(cls, sub.id);
-  const gMap = db.grades[key] || {};
-  const isApproved = Boolean(db.approved[key]);
-  const canEdit = !isApproved || adminUnlocked;
-
-  const list = document.getElementById("list");
-  const actions = document.getElementById("actions");
-  const msg = document.getElementById("msg");
-  msg.textContent = "";
-
-  document.getElementById("noNames").style.display = students.length ? "none" : "block";
-  document.getElementById("count").textContent = `عدد الطلاب: ${students.length}`;
-  document.getElementById("state").innerHTML = isApproved
-    ? `<span class="st3">معتمد</span>`
-    : `<span class="st1">قيد الرصد</span>`;
-
-  const prog = document.getElementById("prog");
-  prog.max = Math.max(students.length, 1);
-
-  if(!students.length){
-    list.innerHTML = `<div class="note">لا توجد أسماء طلاب مسجلة في الفصل <b>${cls}</b> بعد. أضف أسماء الطلاب من إدارة البرنامج ← الطلاب.</div>`;
-    actions.innerHTML = "";
-    prog.value = 0;
-    return;
-  }
-
-  let completedCount = 0;
-  list.innerHTML = students.map((stuName, idx) => {
-    const stuGrades = gMap[idx] || [];
-    const inputsHtml = sub.cols.map((col, cIdx) => {
-      const val = stuGrades[cIdx] ?? "";
-      return `<label>${col.n} (${col.m})<input type="text" inputmode="decimal" data-s="${idx}" data-c="${cIdx}" data-max="${col.m}" value="${val}" ${canEdit ? "" : "disabled"}></label>`;
-    }).join("");
-    const total = sub.cols.reduce((acc, _, cIdx) => acc + (parseFloat(stuGrades[cIdx]) || 0), 0);
-    const hasAny = sub.cols.some((_, cIdx) => stuGrades[cIdx] !== "" && stuGrades[cIdx] !== undefined);
-    if(hasAny) completedCount++;
-    return `<div class="row"><b>${idx + 1}. ${stuName}</b><div class="cells" style="--n:${sub.cols.length + 1}">${inputsHtml}<div class="sum"><span>المجموع</span><b>${total}</b></div></div></div>`;
-  }).join("");
-
-  prog.value = completedCount;
-
-  list.querySelectorAll("input").forEach(inp => {
-    inp.addEventListener("focus", () => {
-      activeInput = inp;
-      if(db.usePad) toggleKeypad(true);
-    });
-    inp.addEventListener("input", () => validateAndRecalc(inp, sub));
-  });
-
-  actions.innerHTML = `
-    <button class="btn" id="saveGradesBtn" ${canEdit ? "" : "disabled"}>💾 حفظ الدرجات</button>
-    ${!isApproved ? `<button class="btn gold" id="approveBtn">✔ اعتماد الكشف</button>` : (adminUnlocked ? `<button class="btn light" id="reopenBtn">🔓 إعادة فتح الكشف</button>` : "")}
-  `;
-
-  const saveBtn = document.getElementById("saveGradesBtn");
-  if(saveBtn) saveBtn.onclick = () => collectGrades(cls, sub, false);
-
-  const appBtn = document.getElementById("approveBtn");
-  if(appBtn) appBtn.onclick = () => {
-    if(collectGrades(cls, sub, true)){
-      db.approved[key] = true;
-      saveDB();
-      const actor = currentTeacher ? currentTeacher.name : "مسؤول البرنامج";
-      addLog(`اعتماد كشف ${sub.name} للفصل ${cls} بواسطة (${actor})`);
-      renderRasdRows();
-    }
-  };
-
-  const reBtn = document.getElementById("reopenBtn");
-  if(reBtn) reBtn.onclick = () => {
-    db.approved[key] = false;
-    saveDB();
-    addLog(`إعادة فتح كشف ${sub.name} للفصل ${cls}`);
-    renderRasdRows();
-  };
-}
-
-function validateAndRecalc(inp, sub){
-  const max = parseFloat(inp.dataset.max);
-  const raw = inp.value.trim();
-  const num = parseFloat(raw);
-  const msg = document.getElementById("msg");
-
-  if(raw !== "" && (isNaN(num) || num < 0 || num > max)){
-    inp.classList.add("bad");
-    msg.textContent = `الدرجة يجب أن تكون بين 0 و ${max}`;
-  } else {
-    inp.classList.remove("bad");
-    if(!document.querySelector("#list input.bad")) msg.textContent = "";
-  }
-
-  const row = inp.closest(".row");
-  if(row){
-    const vals = [...row.querySelectorAll("input")].map(x => parseFloat(x.value) || 0);
-    const sumEl = row.querySelector(".sum b");
-    if(sumEl) sumEl.textContent = vals.reduce((a,b) => a + b, 0);
-  }
-
-  if(document.getElementById("auto")?.checked && raw !== "" && !raw.endsWith(".") && raw.length >= String(max).length && !inp.classList.contains("bad")){
-    const all = [...document.querySelectorAll("#list input:not([disabled])")];
-    const i = all.indexOf(inp);
-    if(i > -1 && i < all.length - 1) all[i + 1].focus();
-  }
-}
-
-function collectGrades(cls, sub, strictApprove){
-  const msg = document.getElementById("msg");
-  const badInputs = [...document.querySelectorAll("#list input.bad")];
-  if(badInputs.length){
-    msg.textContent = "يوجد درجات تتجاوز الحد الأقصى المسموح.";
-    return false;
-  }
-  const key = gKey(cls, sub.id);
-  const gMap = {};
-  const rows = [...document.querySelectorAll("#list .row")];
-  for(const row of rows){
-    const inputs = [...row.querySelectorAll("input")];
-    const sIdx = inputs[0]?.dataset.s;
-    if(sIdx === undefined) continue;
-    const arr = inputs.map(x => x.value.trim() === "" ? "" : Number(x.value.trim()));
-    if(strictApprove && arr.some(v => v === "")){
-      msg.textContent = "لا يمكن اعتماد الكشف قبل استكمال جميع خانات الدرجات.";
-      return false;
-    }
-    gMap[sIdx] = arr;
-  }
-  db.grades[key] = gMap;
-  saveDB();
-  msg.style.color = "#18865b";
-  msg.textContent = "✔ تم حفظ الدرجات بنجاح.";
-  setTimeout(() => { msg.style.color = "#b3261e"; }, 2200);
-  return true;
-}
-
-/* لوحة اللمس الرقمية */
-const keysEl = document.getElementById("keys");
-const KEY_LAYOUT = ["7","8","9","⌫","4","5","6","→","1","2","3","تالي","0","."];
-keysEl.innerHTML = KEY_LAYOUT.map(k => {
-  const cls = k === "تالي" ? "go" : (k === "0" ? "zero" : "");
-  return `<button type="button" class="${cls}" data-k="${k}">${k}</button>`;
-}).join("");
-
-keysEl.addEventListener("click", e => {
-  const btn = e.target.closest("button");
-  if(!btn || !activeInput || activeInput.disabled) return;
-  const k = btn.dataset.k;
-  const subId = document.getElementById("sub").value;
-  const sub = SUBJECTS.find(s => s.id === subId) || SUBJECTS[0];
-
-  if(k === "⌫"){
-    activeInput.value = activeInput.value.slice(0, -1);
-  } else if(k === "→" || k === "تالي"){
-    const all = [...document.querySelectorAll("#list input:not([disabled])")];
-    const i = all.indexOf(activeInput);
-    if(i > -1 && i < all.length - 1){
-      activeInput = all[i + 1];
-      activeInput.focus();
-    } else {
-      toggleKeypad(false);
-    }
-    return;
-  } else {
-    if(k === "." && activeInput.value.includes(".")) return;
-    activeInput.value += k;
-  }
-  validateAndRecalc(activeInput, sub);
-});
-
-function toggleKeypad(show){
-  keysEl.hidden = !show;
-  document.body.classList.toggle("pad", Boolean(show));
-}
-
-document.getElementById("usepad").onchange = e => {
-  db.usePad = e.target.checked;
-  saveDB();
-  toggleKeypad(db.usePad && document.getElementById("rasd").classList.contains("active"));
-};
-
-function pickPad(enabled){
-  db.usePad = enabled;
-  document.getElementById("usepad").checked = enabled;
-  saveDB();
-  document.getElementById("gsetmsg").textContent = "تم حفظ الإعداد: " + (enabled ? "لوحة اللمس الرقمية مفعلة" : "لوحة مفاتيح الجهاز");
-}
-
-/* إدارة الفصول */
-function renderClassesAdmin(){
-  const box = document.getElementById("clsPills");
-  box.innerHTML = db.classes.map((c, i) =>
-    `<span class="pill"><b>${c}</b> (${(db.students[c]||[]).length} طالب) <button type="button" title="حذف الفصل" onclick="removeClass(${i})">×</button></span>`
-  ).join("");
-}
-
-document.getElementById("addClsBtn").onclick = () => {
-  const val = document.getElementById("newClsInput").value.trim();
-  const msg = document.getElementById("clsMsg");
-  if(!val){ msg.textContent = "اكتب اسم الفصل أولاً."; return; }
-  if(db.classes.includes(val)){ msg.textContent = "هذا الفصل موجود بالفعل."; return; }
-  db.classes.push(val);
-  if(!db.students[val]) db.students[val] = [];
-  saveDB();
-  addLog(`إضافة فصل جديد: ${val}`);
-  document.getElementById("newClsInput").value = "";
-  msg.textContent = `✔ تمت إضافة الفصل ${val}`;
-  renderClassesAdmin();
-};
-
-function removeClass(idx){
-  if(db.classes.length <= 1){
-    alert("يجب أن يحتوي البرنامج على فصل واحد على الأقل.");
-    return;
-  }
-  const clsName = db.classes[idx];
-  if(!confirm(`هل تريد حذف الفصل ${clsName}؟`)) return;
-  db.classes.splice(idx, 1);
-  delete db.students[clsName];
-  saveDB();
-  addLog(`حذف الفصل: ${clsName}`);
-  renderClassesAdmin();
-}
-
-/* إدارة الطلاب */
-function renderStudentsAdmin(preselectedCls){
-  const sel = document.getElementById("ncls");
-  sel.innerHTML = db.classes.map(c => `<option value="${c}">${c}</option>`).join("");
-  if(preselectedCls && db.classes.includes(preselectedCls)) sel.value = preselectedCls;
-  const loadArea = () => {
-    document.getElementById("nlist").value = (db.students[sel.value] || []).join("\n");
-    document.getElementById("nmsg").textContent = "";
-  };
-  sel.onchange = loadArea;
-  loadArea();
-}
-
-document.getElementById("nsave").onclick = () => {
-  const cls = document.getElementById("ncls").value;
-  const lines = document.getElementById("nlist").value
-    .split(/\r?\n/)
-    .map(s => s.trim())
-    .filter(Boolean);
-  db.students[cls] = lines;
-  saveDB();
-  addLog(`تحديث قائمة طلاب الفصل ${cls} (${lines.length} طالب)`);
-  document.getElementById("nmsg").textContent = `✔ تم حفظ ${lines.length} طالب في الفصل ${cls}`;
-};
-
-
-/* =========================================================
-   استيراد الطلاب من ملف Excel (.xlsx / .xls / .csv)
-   ========================================================= */
-let parsedExcelResult = null;
-
-function normalizeClassLabel(raw){
-  if(raw === null || raw === undefined) return "";
-  let s = String(raw).trim();
-  const arNums = "٠١٢٣٤٥٦٧٨٩";
-  s = s.replace(/[٠-٩]/g, d => arNums.indexOf(d));
-  s = s.replace(/\\/g, "/").replace(/\s+/g, "");
-  return s;
-}
-
-function isHeaderWord(txt){
-  const t = String(txt || "").trim().toLowerCase();
-  const headers = ["م", "مسلسل", "الرقم", "اسم الطالب", "الاسم", "اسم", "طالب", "طلاب", "الفصل", "فصل", "الصف", "الشعبة", "name", "student", "class", "id", "no"];
-  return headers.includes(t);
-}
-
-function cleanStudentName(raw){
-  if(raw === null || raw === undefined) return "";
-  let s = String(raw).trim().replace(/\s+/g, " ");
-  if(!s || /^\d+$/.test(s) || isHeaderWord(s)) return "";
-  return s;
-}
-
-function parseRowsToClassMap(rows, fallbackClass){
-  const map = {};
-  if(!rows || !rows.length) return map;
-
-  let headerRowIdx = -1;
-  let nameCol = -1;
-  let classCol = -1;
-
-  for(let r = 0; r < Math.min(5, rows.length); r++){
-    const row = rows[r] || [];
-    for(let c = 0; c < row.length; c++){
-      const cell = String(row[c] || "").trim().toLowerCase();
-      if(["اسم الطالب", "الاسم", "اسم", "student", "name", "student name"].includes(cell)) nameCol = c;
-      if(["الفصل", "فصل", "الشعبة", "class", "classroom"].includes(cell)) classCol = c;
-    }
-    if(nameCol !== -1 || classCol !== -1){
-      headerRowIdx = r;
-      break;
-    }
-  }
-
-  const startRow = headerRowIdx !== -1 ? headerRowIdx + 1 : 0;
-
-  for(let r = startRow; r < rows.length; r++){
-    const row = rows[r] || [];
-    if(!row.some(cell => String(cell ?? "").trim() !== "")) continue;
-
-    let stuName = "";
-    let clsName = "";
-
-    if(nameCol !== -1){
-      stuName = cleanStudentName(row[nameCol]);
-      if(classCol !== -1) clsName = normalizeClassLabel(row[classCol]);
-    } else {
-      const nonEmpty = row.map((v, idx) => ({v: String(v ?? "").trim(), idx})).filter(x => x.v !== "");
-      for(const item of nonEmpty){
-        if(/^\d+[\/\-]\d+$/.test(normalizeClassLabel(item.v))){
-          clsName = normalizeClassLabel(item.v).replace("-", "/");
-        } else if(!/^\d+$/.test(item.v) && !isHeaderWord(item.v) && item.v.length >= 2 && !stuName){
-          stuName = cleanStudentName(item.v);
-        }
-      }
-    }
-
-    if(!stuName) continue;
-    const targetCls = clsName || fallbackClass;
-    if(!map[targetCls]) map[targetCls] = [];
-    if(!map[targetCls].includes(stuName)) map[targetCls].push(stuName);
-  }
-  return map;
-}
-
-function parseCSVText(text){
-  const lines = text.split(/\r?\n/).filter(l => l.trim() !== "");
-  return lines.map(line => {
-    const out = [];
-    let cur = "", inQ = false;
-    for(let i = 0; i < line.length; i++){
-      const ch = line[i];
-      if(ch === '"'){
-        if(inQ && line[i+1] === '"'){ cur += '"'; i++; }
-        else inQ = !inQ;
-      } else if((ch === "," || ch === ";" || ch === "\t") && !inQ){
-        out.push(cur.trim()); cur = "";
-      } else {
-        cur += ch;
-      }
-    }
-    out.push(cur.trim());
-    return out;
-  });
-}
-
-document.getElementById("dlStuTemplate").onclick = () => {
-  const sampleCls1 = db.classes[0] || "1/1";
-  const sampleCls2 = db.classes[1] || "2/1";
-  const rows = [
-    ["م", "اسم الطالب", "الفصل"],
-    [1, "أحمد محمد محمود علي", sampleCls1],
-    [2, "سارة إبراهيم حسن السيد", sampleCls1],
-    [3, "يوسف خالد عبد الرحمن", sampleCls2],
-    [4, "مريم طارق مصطفى أحمد", sampleCls2]
-  ];
-  if(typeof XLSX !== "undefined"){
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.aoa_to_sheet(rows);
-    ws["!cols"] = [{wch:6},{wch:32},{wch:12}];
-    XLSX.utils.book_append_sheet(wb, ws, "الطلاب");
-    XLSX.writeFile(wb, "نموذج_استيراد_الطلاب.xlsx");
-  } else {
-    downloadCSV("نموذج_استيراد_الطلاب.csv", rows);
-  }
-};
-
-document.getElementById("excelStuFile").onchange = e => {
-  const file = e.target.files[0];
-  const msgEl = document.getElementById("excelMsg");
-  const prevBox = document.getElementById("excelPreviewBox");
-  msgEl.textContent = "";
-  prevBox.hidden = true;
-  parsedExcelResult = null;
-  if(!file) return;
-
-  const selectedCls = document.getElementById("ncls").value || db.classes[0] || "1/1";
-  const importMode = document.getElementById("excelImportMode").value;
-  const isCSV = file.name.toLowerCase().endsWith(".csv");
-
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try{
-      const combinedMap = {};
-      if(isCSV || typeof XLSX === "undefined"){
-        const text = new TextDecoder("utf-8").decode(ev.target.result);
-        const rows = parseCSVText(text);
-        const part = parseRowsToClassMap(rows, selectedCls);
-        Object.entries(part).forEach(([c, list]) => {
-          const target = importMode === "selected" ? selectedCls : c;
-          if(!combinedMap[target]) combinedMap[target] = [];
-          list.forEach(n => { if(!combinedMap[target].includes(n)) combinedMap[target].push(n); });
-        });
-      } else {
-        const data = new Uint8Array(ev.target.result);
-        const wb = XLSX.read(data, {type: "array"});
-        wb.SheetNames.forEach(sheetName => {
-          const ws = wb.Sheets[sheetName];
-          const rows = XLSX.utils.sheet_to_json(ws, {header: 1, defval: ""});
-          const normSheet = normalizeClassLabel(sheetName).replace("-", "/");
-          const sheetFallback = (/^\d+\/\d+$/.test(normSheet) && importMode === "auto") ? normSheet : selectedCls;
-          const part = parseRowsToClassMap(rows, sheetFallback);
-          Object.entries(part).forEach(([c, list]) => {
-            const target = importMode === "selected" ? selectedCls : c;
-            if(!combinedMap[target]) combinedMap[target] = [];
-            list.forEach(n => { if(!combinedMap[target].includes(n)) combinedMap[target].push(n); });
-          });
-        });
-      }
-
-      const classKeys = Object.keys(combinedMap);
-      const totalStudents = classKeys.reduce((acc, k) => acc + combinedMap[k].length, 0);
-
-      if(!totalStudents){
-        msgEl.style.color = "#b3261e";
-        msgEl.textContent = "لم يتم العثور على أسماء طلاب صالحة داخل الملف. تأكد من وجود عمود لأسماء الطلاب.";
-        return;
-      }
-
-      parsedExcelResult = combinedMap;
-      document.getElementById("excelSummary").textContent = `تمت قراءة ${totalStudents} طالب موزعين على ${classKeys.length} فصل:`;
-      document.getElementById("excelPreviewTable").innerHTML = `<table><thead><tr><th>الفصل</th><th>عدد الطلاب</th><th>أمثلة من الأسماء</th></tr></thead><tbody>` +
-        classKeys.map(c => {
-          const isNew = !db.classes.includes(c);
-          const sample = combinedMap[c].slice(0, 3).join("، ") + (combinedMap[c].length > 3 ? " ..." : "");
-          return `<tr><td><b>${c}</b> ${isNew ? '<span class="st1">فصل جديد</span>' : ''}</td><td>${combinedMap[c].length}</td><td>${sample}</td></tr>`;
-        }).join("") + `</tbody></table>`;
-      prevBox.hidden = false;
-    } catch(err){
-      msgEl.style.color = "#b3261e";
-      msgEl.textContent = "حدث خطأ أثناء قراءة الملف. تأكد أنه ملف Excel أو CSV سليم.";
-    }
-  };
-  reader.readAsArrayBuffer(file);
-};
-
-document.getElementById("excelImportMode").onchange = () => {
-  const fileInput = document.getElementById("excelStuFile");
-  if(fileInput.files && fileInput.files[0]) fileInput.onchange({target: fileInput});
-};
-
-document.getElementById("confirmExcelImport").onclick = () => {
-  if(!parsedExcelResult) return;
-  const mergeMode = document.getElementById("excelMergeMode").value;
-  let totalImported = 0;
-  const importedClasses = [];
-
-  Object.entries(parsedExcelResult).forEach(([cls, newNames]) => {
-    if(!db.classes.includes(cls)){
-      db.classes.push(cls);
-      db.students[cls] = [];
-    }
-    if(mergeMode === "replace"){
-      db.students[cls] = [...newNames];
-    } else {
-      const existing = db.students[cls] || [];
-      newNames.forEach(n => { if(!existing.includes(n)) existing.push(n); });
-      db.students[cls] = existing;
-    }
-    totalImported += newNames.length;
-    importedClasses.push(cls);
-  });
-
-  saveDB();
-  addLog(`استيراد ${totalImported} طالب من ملف Excel إلى الفصول: (${importedClasses.join("، ")})`);
-  renderStudentsAdmin(importedClasses[0]);
-  document.getElementById("excelPreviewBox").hidden = true;
-  document.getElementById("excelStuFile").value = "";
-  parsedExcelResult = null;
-  const msgEl = document.getElementById("excelMsg");
-  msgEl.style.color = "var(--green)";
-  msgEl.textContent = `✔ تم استيراد وحفظ ${totalImported} طالب بنجاح في الفصول (${importedClasses.join("، ")})!`;
-};
-
-/* توزيع المواد والمعلمين والرموز */
-function renderAssignAdmin(){
-  document.getElementById("asubs").innerHTML = SUBJECTS.map(s =>
-    `<label><input type="checkbox" value="${s.id}"> ${s.name}</label>`
-  ).join("");
-  document.getElementById("acls").innerHTML = db.classes.map(c =>
-    `<label><input type="checkbox" value="${c}"> ${c}</label>`
-  ).join("");
-  renderTeachersList();
-}
-
-function renderTeachersList(){
-  const box = document.getElementById("tlist");
-  if(!db.teachers.length){
-    box.innerHTML = `<div class="note">لا يوجد معلمون مضافون لهذه المدرسة بعد.</div>`;
-    return;
-  }
-  box.innerHTML = `<div class="scroll"><table><thead><tr><th>المعلم</th><th>المواد</th><th>الفصول</th><th>إجراء</th></tr></thead><tbody>` +
-    db.teachers.map((t, idx) => {
-      const sNames = (t.subs || []).map(id => SUBJECTS.find(x => x.id === id)?.name || id).join("، ");
-      const cNames = (t.cls || []).join("، ");
-      return `<tr><td><b>${t.name}</b></td><td>${sNames || "-"}</td><td>${cNames || "-"}</td><td><button class="btn light" onclick="resetTeacherPin(${idx})">تصفير الرمز</button> <button class="btn danger" onclick="deleteTeacher(${idx})">حذف</button></td></tr>`;
-    }).join("") + `</tbody></table></div>`;
-}
-
-function resetTeacherPin(idx){
-  if(!db.teachers[idx]) return;
-  db.teachers[idx].pin = "1111";
-  db.teachers[idx].first = true;
-  saveDB();
-  addLog(`إعادة ضبط رمز المعلم: ${db.teachers[idx].name} إلى 1111`);
-  alert(`تمت إعادة رمز (${db.teachers[idx].name}) إلى 1111`);
-}
-
-function deleteTeacher(idx){
-  const removed = db.teachers[idx]?.name || "";
-  if(!confirm(`هل تريد حذف حساب المعلم (${removed})؟`)) return;
-  db.teachers.splice(idx, 1);
-  saveDB();
-  addLog(`حذف حساب المعلم: ${removed}`);
-  renderTeachersList();
-}
-
-document.getElementById("asave").onclick = () => {
-  const name = document.getElementById("an").value.trim();
-  const subs = [...document.querySelectorAll("#asubs input:checked")].map(i => i.value);
-  const cls = [...document.querySelectorAll("#acls input:checked")].map(i => i.value);
-  if(!name){
-    document.getElementById("amsg").textContent = "يرجى إدخال اسم المعلم.";
-    return;
-  }
-  db.teachers.push({
-    id: "t_" + Date.now(),
-    name,
-    pin: "1111",
-    first: true,
-    subs,
-    cls
-  });
-  saveDB();
-  addLog(`إضافة المعلم: ${name}`);
-  document.getElementById("an").value = "";
-  document.querySelectorAll("#asubs input, #acls input").forEach(i => i.checked = false);
-  document.getElementById("amsg").textContent = "✔ تم حفظ حساب المعلم بنجاح.";
-  renderTeachersList();
-};
-
-document.getElementById("chadmin").onclick = () => {
-  document.getElementById("ap1").value = "";
-  document.getElementById("ap2").value = "";
-  document.getElementById("apmsg").textContent = "";
-  document.getElementById("chgAdminSub").textContent = "أدخل الرمز الجديد لمسؤول البرنامج (4 أرقام على الأقل).";
-  showPage("chg_admin");
-};
-
-document.getElementById("resetadmin").onclick = () => {
-  db.adminPin = "0000";
-  db.adminFirst = true;
-  saveDB();
-  addLog("إعادة رمز مسؤول البرنامج إلى 0000");
-  document.getElementById("cmsg").textContent = "✔ تمت إعادة الرمز إلى 0000.";
-};
-
-/* متابعة مدير المدرسة */
-function renderManager(){
-  const totalPairs = db.classes.length * SUBJECTS.length;
-  let approvedCount = 0;
-  let startedCount = 0;
-
-  db.classes.forEach(c => SUBJECTS.forEach(s => {
-    const k = gKey(c, s.id);
-    if(db.approved[k]) approvedCount++;
-    if(db.grades[k] && Object.keys(db.grades[k]).length) startedCount++;
-  }));
-
-  const pct = totalPairs ? Math.round((approvedCount / totalPairs) * 100) : 0;
-  document.getElementById("mbody").innerHTML = `
-    <div class="tiles">
-      <div class="tile c-admin">إجمالي الفصول<b>${db.classes.length}</b></div>
-      <div class="tile c-teach">كشوف بدأ رصدها<b>${startedCount}</b></div>
-      <div class="tile c-mgr">كشوف معتمدة<b>${approvedCount}</b></div>
-      <div class="tile" style="background:#b7791f">نسبة الاعتماد<b>${pct}%</b></div>
-    </div>
-    <div class="scroll"><table><thead><tr><th>الفصل</th><th>عدد الطلاب</th><th>الكشوف المعتمدة</th><th>الحالة</th></tr></thead><tbody>` +
-    db.classes.map(c => {
-      const stCount = (db.students[c] || []).length;
-      const appSubs = SUBJECTS.filter(s => db.approved[gKey(c, s.id)]).length;
-      const badge = appSubs === SUBJECTS.length ? `<span class="st3">مكتمل</span>` : (appSubs > 0 ? `<span class="st1">جارٍ الرصد</span>` : `<span class="st0">لم يبدأ</span>`);
-      return `<tr><td><b>${c}</b></td><td>${stCount}</td><td>${appSubs} / ${SUBJECTS.length}</td><td>${badge}</td></tr>`;
-    }).join("") + `</tbody></table></div>`;
-}
-
-/* التصدير والنسخة الاحتياطية والسجل */
-function renderReports(){
-  document.getElementById("xc").innerHTML = db.classes.map(c => `<option value="${c}">${c}</option>`).join("");
-  document.getElementById("xs").innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
-}
-
-function downloadCSV(filename, rows){
-  const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-  const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function exportSheetCSV(cls, subId){
-  const sub = SUBJECTS.find(s => s.id === subId) || SUBJECTS[0];
-  const students = db.students[cls] || [];
-  const gMap = db.grades[gKey(cls, sub.id)] || {};
-  const headers = ["م", "اسم الطالب", ...sub.cols.map(c => `${c.n} (${c.m})`), "المجموع"];
-  const rows = students.map((name, i) => {
-    const vals = gMap[i] || [];
-    const nums = sub.cols.map((_, idx) => vals[idx] ?? "");
-    const total = nums.reduce((a, b) => a + (parseFloat(b) || 0), 0);
-    return [i + 1, name, ...nums, total];
-  });
-  downloadCSV(`كشف_${sub.name}_${cls.replace("/","-")}.csv`, [headers, ...rows]);
-}
-
-function exportAllClassCSV(cls){
-  const students = db.students[cls] || [];
-  const headers = ["م", "اسم الطالب", ...SUBJECTS.map(s => s.name)];
-  const rows = students.map((name, i) => {
-    const totals = SUBJECTS.map(s => {
-      const vals = (db.grades[gKey(cls, s.id)] || {})[i] || [];
-      const hasVal = vals.some(v => v !== "" && v !== undefined);
-      if(!hasVal) return "";
-      return vals.reduce((a, b) => a + (parseFloat(b) || 0), 0);
-    });
-    return [i + 1, name, ...totals];
-  });
-  downloadCSV(`الشيت_المجمع_فصل_${cls.replace("/","-")}.csv`, [headers, ...rows]);
-}
-
-document.getElementById("xgo").onclick = () => {
-  exportSheetCSV(document.getElementById("xc").value, document.getElementById("xs").value);
-  document.getElementById("xmsg").textContent = "✔ تم تنزيل كشف المادة.";
-};
-
-document.getElementById("xall").onclick = () => {
-  exportAllClassCSV(document.getElementById("xc").value);
-  document.getElementById("xmsg").textContent = "✔ تم تنزيل الشيت المجمع للفصل.";
-};
-
-document.getElementById("xone").onclick = () => {
-  exportSheetCSV(document.getElementById("cls").value, document.getElementById("sub").value);
-};
-
-document.getElementById("bsave").onclick = () => {
-  const blob = new Blob([JSON.stringify(db, null, 2)], {type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `نسخة_احتياطية_${buildSchoolId(db.school)}_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-  document.getElementById("bmsg").textContent = "✔ تم تنزيل النسخة الاحتياطية للمدرسة.";
-};
-
-let pendingBackup = null;
-document.getElementById("bfile").onchange = e => {
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try{
-      pendingBackup = JSON.parse(ev.target.result);
-      document.getElementById("binfo").textContent = `الملف جاهز: ${file.name}`;
-      document.getElementById("bgo").hidden = false;
-    } catch(err){
-      document.getElementById("binfo").textContent = "ملف غير صالح.";
-    }
-  };
-  reader.readAsText(file);
-};
-
-document.getElementById("bgo").onclick = () => {
-  if(!pendingBackup) return;
-  const base = createEmptyDB(pendingBackup.school || db.school);
-  db = {
-    ...base,
-    ...pendingBackup,
-    school: { ...base.school, ...(pendingBackup.school || {}) }
-  };
-  saveDB();
-  initStart();
-  addLog("استعادة نسخة احتياطية للمدرسة");
-  document.getElementById("bmsg").textContent = "✔ تمت استعادة البيانات بنجاح.";
-  document.getElementById("bgo").hidden = true;
-};
-
-document.getElementById("resetSchoolBtn").onclick = () => {
-  if(!confirm("تحذير: سيتم مسح جميع الطلاب والمعلمين والدرجات المسجلة لهذه المدرسة فقط والبدء من الصفر. هل أنت متأكد؟")) return;
-  const keepSchool = { ...db.school };
-  db = createEmptyDB(keepSchool);
-  saveDB();
-  addLog("تصفير بيانات المدرسة والبدء من جديد");
-  alert("تم إفراغ بيانات المدرسة بنجاح.");
-  showPage("admin");
-};
-
-function renderLogs(){
-  const box = document.getElementById("logbox");
-  if(!db.logs.length){
-    box.innerHTML = `<div class="placeholder">لا توجد عمليات مسجلة بعد.</div>`;
-    return;
-  }
-  box.innerHTML = `<div class="scroll"><table><thead><tr><th>الوقت</th><th>البيان</th></tr></thead><tbody>` +
-    db.logs.map(l => `<tr><td>${l.t}</td><td>${l.txt}</td></tr>`).join("") +
-    `</tbody></table></div>`;
-}
-
-/* التشغيل الأولي ببيانات فارغة لكل مدرسة */
-initStart();
-document.getElementById("usepad").checked = Boolean(db.usePad);
 </script>
-</body>
-</html>
-```[cite: 2]
 
-### خطوات الحفظ السريعة:
-1. انسخ الكود بالكامل من الأعلى.
-2. افتح برنامج **المفكرة (Notepad)** أو **Visual Studio Code**.
-3. الصق الكود بداخله ثم اختر **حفظ باسم (Save As)** واكتب اسم الملف `index.html` (وتأكد من اختيار ترميز `UTF-8` إذا كنت تستخدم المفكرة).
+</body></html>
