@@ -140,6 +140,7 @@ body.pad .main{padding-bottom:280px}
     <button class="active" data-page="dashboard"><span class="ico">⌂</span>الرئيسية</button>
     <button data-page="admin"><span class="ico">⚙</span>إدارة البرنامج</button>
     <button data-page="teachers"><span class="ico">♙</span>المعلمين</button>
+    <button data-page="studentPortal"><span class="ico">♧</span>بوابة الطلاب</button>
     <button data-page="manager"><span class="ico">▥</span>متابعة مدير المدرسة</button>
   </nav>
   <div class="side-foot">نسخة تجريبية أولية<br>إهداء مدرسة السادات الثانوية</div>
@@ -155,6 +156,7 @@ body.pad .main{padding-bottom:280px}
       <div class="section-card home c-admin" onclick="showPage('admin')"><div class="bigico">⚙</div><h4>إدارة البرنامج</h4><p>إعداد بيانات المدرسة والفصول والمواد والطلاب والمعلمين، والتحكم الكامل في إعدادات الرصد والتقارير.</p><div class="arrow"><span>فتح الإدارة</span><span>←</span></div></div>
       <div class="section-card home c-teach" onclick="showPage('teachers')"><div class="bigico">♙</div><h4>المعلمين</h4><p>مساحة عمل المعلم للاطلاع على الفصول والمواد المسندة إليه، ورصد الدرجات واعتماد الكشوف.</p><div class="arrow"><span>دخول المعلمين</span><span>←</span></div></div>
       <div class="section-card home c-mgr" onclick="showPage('manager')"><div class="bigico">▥</div><h4>متابعة مدير المدرسة</h4><p>متابعة نسب الإنجاز وحالة الرصد والاعتماد، وعرض المؤشرات والتقارير على مستوى المدرسة.</p><div class="arrow"><span>فتح المتابعة</span><span>←</span></div></div>
+      <div class="section-card home c-teach" onclick="showPage('studentPortal')"><div class="bigico">♧</div><h4>بوابة الطلاب</h4><p>اختيار المدرسة والاسم لعرض الدرجات المرسلة للاعتماد والمعتمدة.</p><div class="arrow"><span>عرض الدرجات</span><span>←</span></div></div>
     </div>
     </section>
 
@@ -164,6 +166,7 @@ body.pad .main{padding-bottom:280px}
   </section>
 
   <section class="content-page" id="teachers"><div class="page-title"><div><h2>بوابة المعلمين</h2><p>الدخول لعرض فصول المعلم وموادّه وطلابها فقط.</p></div></div><div class="placeholder"><div class="form"><label>اسم المعلم<select id="who"></select></label><label>الرمز السري<input id="tpin" type="password" inputmode="numeric" autocomplete="off"></label><button class="btn gold" id="tlogin">دخول</button><div id="tmsg" role="status"></div></div></div></section>
+  <section class="content-page" id="studentPortal"><div class="page-title"><div><h2>بوابة الطلاب</h2><p>اختر المدرسة واسمك لعرض درجات المواد المرسلة.</p></div></div><div class="placeholder"><div class="form"><label>المدرسة<select id="studentSchool"></select></label><label>الصف<select id="studentClass"></select></label><label>اسم الطالب<select id="studentName"></select></label><button class="btn gold" id="studentView">عرض الدرجات</button><div id="studentMsg" role="status"></div></div><div id="studentGrades"></div></div></section>
   <section class="content-page" id="manager"><div class="page-title"><div><h2>متابعة مدير المدرسة</h2><p>كل أعمال الرصد في صفحة واحدة، للعرض فقط.</p></div></div><div id="mbody"></div></section>
   <section class="content-page" id="classes"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>الفصول الدراسية</h2><p>هيكل الفصول المعتمد في البرنامج.</p></div></div><div class="placeholder">الفصول: 1/1، 2/1، 3/1، 4/1، 5/1، 6/1، 7/1.</div></section>
   <section class="content-page" id="subjects"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>المواد الدراسية</h2><p>إعداد المواد وأنظمة الرصد المرتبطة بها.</p></div></div><table><thead><tr><th>المجموعة</th><th>عدد المواد</th><th>نظام الرصد</th></tr></thead><tbody><tr><td>المواد الأساسية</td><td>9</td><td>تقييم 15 + كراسة 15 + سلوك 10 + اختبار 30 = 70</td></tr><tr><td>التربية الرياضية</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr><tr><td>النشاط الاختياري</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr></tbody></table><div class="note">المواد الأساسية: اللغة العربية، اللغة الإنجليزية، الرياضيات، العلوم المتكاملة، التاريخ، الفلسفة، اللغة الثانية، تربية دينية، البرمجة والذكاء.</div></section>
@@ -218,7 +221,7 @@ body.pad .main{padding-bottom:280px}
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
  const page=document.getElementById(id); if(page) page.classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- const labels={dashboard:'الرئيسية',admin:'إدارة البرنامج',teachers:'المعلمين',manager:'متابعة مدير المدرسة',classes:'الفصول الدراسية',subjects:'المواد الدراسية',students:'الطلاب',assign:'توزيع المواد',grading:'إعدادات الرصد',reports:'التقارير والتصدير',logs:'سجل العمليات',rasd:'رصد الدرجات'};
+ const labels={dashboard:'الرئيسية',admin:'إدارة البرنامج',teachers:'المعلمين',studentPortal:'بوابة الطلاب',manager:'متابعة مدير المدرسة',classes:'الفصول الدراسية',subjects:'المواد الدراسية',students:'الطلاب',assign:'توزيع المواد',grading:'إعدادات الرصد',reports:'التقارير والتصدير',logs:'سجل العمليات',rasd:'رصد الدرجات'};
  document.getElementById('crumb').textContent=labels[id]||'الرئيسية';
  closeMenu(); keys.hidden=true; document.body.classList.remove('pad');
  window.scrollTo({top:0,behavior:'smooth'});
@@ -234,6 +237,17 @@ for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
 subs.forEach((s,i)=>$('sub').add(new Option(s,i)));
 const SCHOOL_REGISTRY_KEY='rasd1:schools';
 const ACTIVE_SCHOOL_KEY='rasd1:activeSchool';
+async function apiSchools(){
+ try{const r=await fetch('/api/schools',{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+ return [];
+}
+async function apiSchool(id){
+ try{const r=await fetch('/api/school/'+encodeURIComponent(id),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+ return null;
+}
+async function apiSaveSchool(id,data){
+ try{const r=await fetch('/api/school/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});return r.ok}catch(e){return false}
+}
 const schoolKey=d=>[d?.dir,d?.adm,d?.sch].map(x=>String(x||'').trim().toLowerCase().replace(/\s+/g,'_')).filter(Boolean).join('__')||'school_default';
 const schoolStorageKey=id=>`rasd1:school:${encodeURIComponent(id)}`;
 function normalizeSchoolDb(raw){
@@ -270,6 +284,7 @@ const save=()=>{
   if(!registry.some(x=>x.id===id))registry.push({id,...db.school});
   else registry=registry.map(x=>x.id===id?{id,...db.school}:x);
   localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry));
+  apiSaveSchool(id,db);
  }catch(e){}
 };
 const baseCols=s=>db['c'+s]||(s>8?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
@@ -532,6 +547,7 @@ showPage=function(id){
  if(id==='assign')drawTeachers();
  if(id==='students')loadNames();
  if(id==='reports')refreshTeacherReport();
+ if(id==='studentPortal')refreshStudentPortal();
  if(id==='backup')drawBackup();
  if(id==='manager')drawManager();
  if(id==='logs')drawLog($('logbox'));
@@ -643,29 +659,87 @@ $('enter').onclick=()=>{if(!db.school){$('smsg').textContent='اكتب بيان�
 const SF=['dir','adm','sch','head'];
 function showSchool(edit){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.readOnly=!edit});$('ssave').hidden=!edit;$('sedit').hidden=edit;$('smsg').textContent='';
  document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم'}
-function refreshSchoolSelect(){
+async function refreshSchoolSelect(){
  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
+ const serverRegistry=await apiSchools();
+ if(serverRegistry.length)registry=serverRegistry;
+ try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
  $('schoolSelect').innerHTML='<option value="">مدرسة جديدة</option>'+registry.map(s=>`<option value="${s.id}">${s.sch||'مدرسة'} — ${s.adm||''}</option>`).join('');
  const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(active) $('schoolSelect').value=active;
 }
-$('schoolSelect').onchange=()=>{
+$('schoolSelect').onchange=async ()=>{
  const id=$('schoolSelect').value;
  if(!id){
   db=normalizeSchoolDb({});SF.forEach(k=>$('s_'+k).value='');showSchool(true);return;
  }
- const raw=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
+ let raw=await apiSchool(id);
+ if(!raw)raw=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
  if(!raw)return;
  db=normalizeSchoolDb(raw);
  localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
  role=null;sessionStorage.removeItem('activeTeacherId');
  showSchool(false);
 };
-$('ssave').onclick=()=>{
+let publicSchoolDb=null;
+async function refreshStudentPortal(){
+ const schools=await apiSchools();
+ $('studentSchool').innerHTML='<option value="">اختر المدرسة</option>'+schools.map(s=>`<option value="${s.id}">${s.sch||'مدرسة'} — ${s.adm||''}</option>`).join('');
+ if(schoolKey(db.school||{}))$('studentSchool').value=schoolKey(db.school||{});
+ $('studentClass').innerHTML='<option value="">اختر الصف</option>';
+ $('studentName').innerHTML='<option value="">اختر اسم الطالب</option>';
+ $('studentGrades').textContent='';
+}
+$('studentSchool').onchange=async ()=>{
+ const id=$('studentSchool').value;
+ if(!id){publicSchoolDb=null;$('studentClass').innerHTML='<option value="">اختر الصف</option>';return}
+ publicSchoolDb=await apiSchool(id)||normalizeSchoolDb({});
+ const classes=[];
+ publicSchoolDb.teachers?.forEach(t=>{
+  (t.c||[]).forEach(c=>{if(!classes.includes(c))classes.push(c)});
+ });
+ allCls.forEach(c=>{if(!classes.includes(c)&&Object.keys(publicSchoolDb).some(k=>k.startsWith(`n${c}-t-`)))classes.push(c)});
+ $('studentClass').innerHTML='<option value="">اختر الصف</option>'+classes.map(c=>`<option value="${c}">فصل ${c}/1</option>`).join('');
+ refreshStudentNames();
+};
+$('studentClass').onchange=()=>refreshStudentNames();
+function refreshStudentNames(){
+ const cls=+$('studentClass').value;
+ if(!publicSchoolDb||!cls){$('studentName').innerHTML='<option value="">اختر اسم الطالب</option>';return}
+ const names=[];
+ Object.keys(publicSchoolDb).forEach(k=>{
+  const m=k.match(new RegExp(`^n${cls}-t-(.+)$`));
+  if(m) (publicSchoolDb[k]||[]).forEach(name=>{if(name&&!names.includes(name))names.push(name)});
+ });
+ $('studentName').innerHTML='<option value="">اختر اسم الطالب</option>'+names.map(name=>`<option value="${name}">${name}</option>`).join('');
+}
+$('studentView').onclick=()=>{
+ const name=$('studentName').value,cls=+$('studentClass').value;
+ if(!publicSchoolDb||!name||!cls){$('studentMsg').textContent='اختر المدرسة والصف واسم الطالب.';return}
+ const rows=[];
+ publicSchoolDb.teachers?.forEach(t=>{
+  if(!(t.c||[]).includes(cls))return;
+  const names=publicSchoolDb[`n${cls}-t-${t.id}`]||[];
+  const index=names.indexOf(name);if(index<0)return;
+  (t.s||[]).forEach(s=>{
+   const sheet=publicSchoolDb[`${cls}-${s}-t-${t.id}`];
+   if(!sheet?.sent)return;
+   const k=sheet?.tot?[['المجموع', (publicSchoolDb['c'+s]||((s>8)?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]])).reduce((a,x)=>a+x[1],0)]]:(publicSchoolDb['c'+s]||((s>8)?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]));
+   const vals=(sheet.g?.[index]||[]);
+   const sum=vals.reduce((a,v)=>a+(Number(v)||0),0);
+   rows.push([subs[s],vals.map((v,i)=>`${k[i]?.[0]||''}: ${v||'—'}`).join(' | ')||'لم تسجل درجات',sum,gradeFor(sum,k.reduce((a,x)=>a+x[1],0))]);
+  });
+ });
+ if(!rows.length){$('studentGrades').innerHTML='<div class="note">لا توجد درجات مرسلة لهذا الطالب بعد.</div>';return}
+ $('studentMsg').textContent='تم العثور على الدرجات المرسلة.';
+ $('studentGrades').innerHTML='<div class="scroll"><table><thead><tr><th>المادة</th><th>تفاصيل الدرجات</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')+'</tbody></table></div>';
+};
+$('ssave').onclick=async ()=>{
  const d={};SF.forEach(k=>d[k]=$('s_'+k).value.trim());
  if(SF.some(k=>!d[k])){$('smsg').textContent='أكمل البيانات الأربعة ثم احفظ.';return}
  const id=schoolKey(d);
- const existing=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
+ let existing=await apiSchool(id);
+ if(!existing)existing=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
  if(existing){db=normalizeSchoolDb(existing);db.school=d}else db=normalizeSchoolDb({school:d});
  db.school=d;
  save();role=null;refreshSchoolSelect();$('schoolSelect').value=id;showSchool(false);
@@ -674,6 +748,26 @@ $('ssave').onclick=()=>{
 $('sedit').onclick=()=>showSchool(true);
 refreshSchoolSelect();
 showSchool(!db.school);
+async function syncActiveSchool(){
+ const id=localStorage.getItem(ACTIVE_SCHOOL_KEY);
+ if(!id)return;
+ const serverDb=await apiSchool(id);
+ if(serverDb){db=normalizeSchoolDb(serverDb);save();showSchool(!db.school)}
+}
+syncActiveSchool();
+setInterval(async ()=>{
+ const id=localStorage.getItem(ACTIVE_SCHOOL_KEY);
+ if(!id||document.getElementById('studentPortal')?.classList.contains('active'))return;
+ const serverDb=await apiSchool(id);
+ if(serverDb){
+  const serverJson=JSON.stringify(serverDb);
+  if(serverJson!==JSON.stringify(db)){
+   db=normalizeSchoolDb(serverDb);
+   if(document.getElementById('rasd')?.classList.contains('active'))render();
+   if(document.getElementById('assign')?.classList.contains('active'))drawTeachers();
+  }
+ }
+},5000);
 
 function dirTitle(v){let x=v.trim().replace(/^(ال)?مديرية\s*/,'');const full=/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/.test(x);x=x.replace(/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/,'');x=x.replace(full?/^ب\s*ـ?\s*/:/^ب(ـ|\s+|(?=ال))\s*/,'');return 'مديرية التربية والتعليم ب'+x}
 function admTitle(v){return 'إدارة '+v.trim().replace(/^(ال)?[إا]دارة\s*/,'').replace(/\s*(ال)?تعليمية$/,'')+' التعليمية'}
