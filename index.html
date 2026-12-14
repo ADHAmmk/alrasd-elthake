@@ -129,7 +129,7 @@ body.pad .main{padding-bottom:280px}
 #xone{width:100%;margin-top:8px}.row{flex-wrap:wrap}
 
 </style>
-<div id="start" dir="rtl"><div class="st-in"><p class="st-min">وزارة التربية والتعليم والتعليم الفني</p><div class="logo">ر</div><h1>برنامج الرصد الذكي</h1><p class="st-sub">منظومة إدارة ورصد درجات الطلاب</p><div class="st-card"><h2>بيانات المؤسسة التعليمية</h2><label>المديرية التعليمية<input id="s_dir" autocomplete="off"></label><label>الإدارة التعليمية<input id="s_adm" autocomplete="off"></label><label>اسم المدرسة<input id="s_sch" autocomplete="off"></label><label>مدير المدرسة<input id="s_head" autocomplete="off"></label><button id="ssave">حفظ البيانات</button><button id="sedit">تعديل البيانات</button><div id="smsg" role="status"></div></div><button id="enter">دخول إلى البرنامج</button><p class="st-hint">الانتقال إلى بوابة تسجيل الدخول</p><footer><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية<small>تصميم تجريبي قابل للتعديل</small></footer></div></div>
+<div id="start" dir="rtl"><div class="st-in"><p class="st-min">وزارة التربية والتعليم والتعليم الفني</p><div class="logo">ر</div><h1>برنامج الرصد الذكي</h1><p class="st-sub">منظومة إدارة ورصد درجات الطلاب</p><div class="st-card"><h2>بيانات المؤسسة التعليمية</h2><label>فتح مدرسة محفوظة<select id="schoolSelect"><option value="">مدرسة جديدة</option></select></label><label>المديرية التعليمية<input id="s_dir" autocomplete="off"></label><label>الإدارة التعليمية<input id="s_adm" autocomplete="off"></label><label>اسم المدرسة<input id="s_sch" autocomplete="off"></label><label>مدير المدرسة<input id="s_head" autocomplete="off"></label><button id="ssave">حفظ وفتح بيانات المدرسة</button><button id="sedit">تعديل بيانات المدرسة</button><div id="smsg" role="status"></div></div><button id="enter">دخول إلى البرنامج</button><p class="st-hint">كل مدرسة تستعمل بياناتها الخاصة فقط</p><footer><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية<small>تصميم تجريبي قابل للتعديل</small></footer></div></div>
 <div dir="rtl" lang="ar" style="text-align:right">
 <div class="app">
 <aside class="sidebar">
@@ -232,15 +232,46 @@ $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',side.classList.togg
 const subs=['اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم المتكاملة','التاريخ','الفلسفة','اللغة الثانية','تربية دينية','البرمجة والذكاء','التربية الرياضية','النشاط الاختياري'];
 for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
 subs.forEach((s,i)=>$('sub').add(new Option(s,i)));
-let db={};try{db=JSON.parse(localStorage.getItem('rasd1'))||{}}catch(e){}
-if(!Array.isArray(db.teachers))db.teachers=[];
-db.teachers.forEach((t,i)=>{if(!t.id)t.id='t_'+(i+1)+'_'+Date.now()});
-try{localStorage.setItem('rasd1',JSON.stringify(db))}catch(e){}
-db.apin='121212';
+const SCHOOL_REGISTRY_KEY='rasd1:schools';
+const ACTIVE_SCHOOL_KEY='rasd1:activeSchool';
+const schoolKey=d=>[d?.dir,d?.adm,d?.sch].map(x=>String(x||'').trim().toLowerCase().replace(/\s+/g,'_')).filter(Boolean).join('__')||'school_default';
+const schoolStorageKey=id=>`rasd1:school:${encodeURIComponent(id)}`;
+function normalizeSchoolDb(raw){
+ raw=raw||{};
+ if(!Array.isArray(raw.teachers))raw.teachers=[];
+ raw.teachers.forEach((t,i)=>{if(!t.id)t.id='t_'+(i+1)+'_'+Date.now()});
+ raw.apin='121212';
+ if(!raw.ver||raw.ver!==2){Object.keys(raw).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete raw[k]});raw.ver=2}
+ return raw;
+}
+let db={};
+try{
+ const legacy=JSON.parse(localStorage.getItem('rasd1'))||{};
+ const legacyId=legacy.school?schoolKey(legacy.school):'';
+ if(legacy.school&&legacyId&&!localStorage.getItem(schoolStorageKey(legacyId))){
+  localStorage.setItem(schoolStorageKey(legacyId),JSON.stringify(normalizeSchoolDb(legacy)));
+  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
+  if(!registry.some(x=>x.id===legacyId))registry.push({id:legacyId,...legacy.school});
+  localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry));
+ }
+ const active=localStorage.getItem(ACTIVE_SCHOOL_KEY)||legacyId;
+ db=normalizeSchoolDb(JSON.parse(localStorage.getItem(schoolStorageKey(active)))||legacy);
+ if(active)localStorage.setItem(ACTIVE_SCHOOL_KEY,active);
+}catch(e){db=normalizeSchoolDb({})}
 if(db.ver!==2){Object.keys(db).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete db[k]});db.ver=2}
 Object.keys(db).forEach(k=>{const m=k.match(/^\d+-(\d+)$/),s=db[k];if(!m||!s.a)return;const n=db['c'+m[1]]?.length||(+m[1]>8?2:4);Object.keys(s.a).forEach(i=>{if(s.a[i])s.g[i]=Array(n).fill('غ')});s.a={}});
-try{localStorage.setItem('rasd1',JSON.stringify(db))}catch(e){}
-const save=()=>{try{localStorage.setItem('rasd1',JSON.stringify(db))}catch(e){}};
+const save=()=>{
+ try{
+  if(!db.school)return;
+  const id=schoolKey(db.school);
+  localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
+  localStorage.setItem(schoolStorageKey(id),JSON.stringify(db));
+  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
+  if(!registry.some(x=>x.id===id))registry.push({id,...db.school});
+  else registry=registry.map(x=>x.id===id?{id,...db.school}:x);
+  localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry));
+ }catch(e){}
+};
 const baseCols=s=>db['c'+s]||(s>8?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
 const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s).reduce((a,x)=>a+x[1],0)]]:baseCols(+s);
 const cols=()=>colsFor($('cls').value,$('sub').value);
@@ -612,8 +643,36 @@ $('enter').onclick=()=>{if(!db.school){$('smsg').textContent='اكتب بيان�
 const SF=['dir','adm','sch','head'];
 function showSchool(edit){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.readOnly=!edit});$('ssave').hidden=!edit;$('sedit').hidden=edit;$('smsg').textContent='';
  document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم'}
-$('ssave').onclick=()=>{const d={};SF.forEach(k=>d[k]=$('s_'+k).value.trim());if(SF.some(k=>!d[k])){$('smsg').textContent='أكمل البيانات الأربعة ثم احفظ.';return}db.school=d;save();showSchool(false)};
+function refreshSchoolSelect(){
+ let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
+ $('schoolSelect').innerHTML='<option value="">مدرسة جديدة</option>'+registry.map(s=>`<option value="${s.id}">${s.sch||'مدرسة'} — ${s.adm||''}</option>`).join('');
+ const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);
+ if(active) $('schoolSelect').value=active;
+}
+$('schoolSelect').onchange=()=>{
+ const id=$('schoolSelect').value;
+ if(!id){
+  db=normalizeSchoolDb({});SF.forEach(k=>$('s_'+k).value='');showSchool(true);return;
+ }
+ const raw=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
+ if(!raw)return;
+ db=normalizeSchoolDb(raw);
+ localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
+ role=null;sessionStorage.removeItem('activeTeacherId');
+ showSchool(false);
+};
+$('ssave').onclick=()=>{
+ const d={};SF.forEach(k=>d[k]=$('s_'+k).value.trim());
+ if(SF.some(k=>!d[k])){$('smsg').textContent='أكمل البيانات الأربعة ثم احفظ.';return}
+ const id=schoolKey(d);
+ const existing=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
+ if(existing){db=normalizeSchoolDb(existing);db.school=d}else db=normalizeSchoolDb({school:d});
+ db.school=d;
+ save();role=null;refreshSchoolSelect();$('schoolSelect').value=id;showSchool(false);
+ $('smsg').textContent='تم حفظ بيانات المدرسة وفتح ملفها الخاص.';
+};
 $('sedit').onclick=()=>showSchool(true);
+refreshSchoolSelect();
 showSchool(!db.school);
 
 function dirTitle(v){let x=v.trim().replace(/^(ال)?مديرية\s*/,'');const full=/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/.test(x);x=x.replace(/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/,'');x=x.replace(full?/^ب\s*ـ?\s*/:/^ب(ـ|\s+|(?=ال))\s*/,'');return 'مديرية التربية والتعليم ب'+x}
