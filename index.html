@@ -20,7 +20,7 @@
 .main{margin-right:270px;width:calc(100% - 270px);padding:25px 30px 40px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}
 .breadcrumb{color:var(--muted);font-size:13px}.top-actions{display:flex;align-items:center;gap:10px}
-.demo{background:#fff7df;color:#87671c;border:1px solid #ead9a4;border-radius:30px;padding:8px 13px;font-size:12px}
+.server-badge{background:#fff7df;color:#87671c;border:1px solid #ead9a4;border-radius:30px;padding:8px 13px;font-size:12px}
 .profile{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:30px;font-size:12px}
 .avatar{width:29px;height:29px;background:#e8eef6;color:var(--navy);border-radius:50%;display:grid;place-items:center;font-weight:bold}
 .page-title{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 22px;gap:12px}
@@ -73,6 +73,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:13px 10px
 .row:focus-within{border-color:var(--gold);background:#fffdf5}
 .row b{flex:1;min-width:0;font-size:14px}.row b small{display:block;font-weight:normal;color:var(--muted);font-size:12px}
 .row input{width:72px;text-align:center;font-size:20px;padding:8px 2px}
+.grade-actions{display:flex;gap:4px}.grade-actions .abs{padding:7px 9px}
+#grading .section-card[aria-pressed="true"]{border:2px solid var(--gold);background:#fffdf7}
 .row.all{flex-wrap:wrap}.row.all b{flex-basis:60%}
 .cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:100%}.cells input{width:100%;min-width:0}
 input.bad{background:#fdecea;border-color:#b3261e;color:#b3261e}
@@ -130,14 +132,14 @@ body.pad .main{padding-bottom:280px}
  .manager-student-table td,.manager-student-table th{text-align:center}
  .manager-student-table td:first-child,.manager-student-table th:first-child{position:sticky;right:0;background:#fff}
  .manager-student-table td:nth-child(2),.manager-student-table th:nth-child(2){position:sticky;right:45px;background:#fff;text-align:right;min-width:170px}
-.credit{display:grid;gap:3px;text-align:center;margin:0 auto 10px;padding:10px;border:1px solid #c6a24a;border-radius:12px;font-size:12px;line-height:1.7}.credit b{font-size:14px}.footer .credit{background:#fff;color:#102b4e}#start footer .credit{color:#e2c879}
-#quick::after{content:"فكرة وتصميم السيد/ سالم حسين — أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين — 01014435114";display:block;max-width:520px;margin:18px auto 0;text-align:center;font-size:11px;line-height:1.8;color:#5d6b7e}
+.credit{display:grid;gap:3px;text-align:center;margin:0 auto 10px;padding:10px;border:1px solid #c6a24a;border-radius:12px;font-size:12px;line-height:1.7}.credit b{font-size:inherit;font-weight:normal;color:inherit}.footer .credit{background:#fff;color:#102b4e}#start footer .credit{color:#e2c879}
+#quick::after{content:"المصمم والمطور: الطالب/ أدهم محمد ابراهيم — فكرة وتصميم السيد/ سالم حسين — أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين — 01014435114\A01013984024";display:block;max-width:520px;margin:18px auto 0;text-align:center;font-size:11px;line-height:1.8;color:#5d6b7e;white-space:pre-line}
 .mode{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mode button{flex:1;font:bold 13px Tahoma;padding:11px 6px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}.mode button[aria-pressed="true"]{background:var(--navy);color:#fff}.mode small{width:100%;color:var(--muted)}
 .qtyped{font-size:40px;font-weight:bold;text-align:center;color:var(--navy);margin-top:8px}.qok{width:100%;font-size:20px;padding:14px;margin-bottom:10px}
 #xone{width:100%;margin-top:8px}.row{flex-wrap:wrap}
 
 </style>
-<div id="start" dir="rtl"><div class="st-in"><p class="st-min">وزارة التربية والتعليم والتعليم الفني</p><div class="logo"><img style="height: 70px; object-fit: cover; border-radius: 22px;" src="WhatsApp Image 2026-12-14 at 5.39.06 PM.jpeg" alt=""></div><h1>برنامج الرصد الذكي</h1><p class="st-sub">منظومة إدارة ورصد درجات الطلاب</p><div class="st-card"><h2>بيانات المؤسسة التعليمية</h2><label>فتح مدرسة محفوظة<select id="schoolSelect"><option value="">مدرسة جديدة</option></select></label><label>المديرية التعليمية<input id="s_dir" autocomplete="off"></label><label>الإدارة التعليمية<input id="s_adm" autocomplete="off"></label><label>اسم المدرسة<input id="s_sch" list="schoolDirectory" autocomplete="off"><datalist id="schoolDirectory"></datalist></label><label>المرحلة التعليمية<select id="s_level"><option value="">اختر المرحلة</option><option value="ابتدائي">ابتدائي</option><option value="إعدادي">إعدادي</option><option value="ثانوي">ثانوي</option></select></label><label>مدير المدرسة<input id="s_head" autocomplete="off"></label><button id="ssave">حفظ وفتح بيانات المدرسة</button><button id="sedit">تعديل بيانات المدرسة</button><div id="smsg" role="status"></div></div><button id="enter">دخول إلى البرنامج</button><p class="st-hint">بيانات كل مدرسة مشتركة بين مستخدمي رابط الخادم نفسه.</p><footer><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية<small>تصميم تجريبي قابل للتعديل</small></footer></div></div>
+<div id="start" dir="rtl"><div class="st-in"><p class="st-min">وزارة التربية والتعليم والتعليم الفني</p><div class="logo"><img style="height: 70px; object-fit: cover; border-radius: 22px;" src="WhatsApp Image 2026-12-14 at 5.39.06 PM.jpeg" alt=""></div><h1>برنامج الرصد الذكي</h1><p class="st-sub">منظومة إدارة ورصد درجات الطلاب</p><div class="st-card"><h2>بيانات المؤسسة التعليمية</h2><label>فتح مدرسة محفوظة<select id="schoolSelect"><option value="">مدرسة جديدة</option></select></label><label>المديرية التعليمية<input id="s_dir" autocomplete="off"></label><label>الإدارة التعليمية<input id="s_adm" autocomplete="off"></label><label>اسم المدرسة<input id="s_sch" list="schoolDirectory" autocomplete="off"><datalist id="schoolDirectory"></datalist></label><label>المرحلة التعليمية<select id="s_level"><option value="">اختر المرحلة</option><option value="ابتدائي">ابتدائي</option><option value="إعدادي">إعدادي</option><option value="ثانوي">ثانوي</option></select></label><label>مدير المدرسة<input id="s_head" autocomplete="off"></label><button id="ssave">حفظ وفتح بيانات المدرسة</button><button id="sedit">تعديل بيانات المدرسة</button><div id="smsg" role="status"></div></div><button id="enter">دخول إلى البرنامج</button><p class="st-hint">بيانات كل مدرسة مشتركة بين مستخدمي رابط الخادم نفسه.</p><footer><div class="credit"><b>المصمم والمطور: الطالب/ أدهم محمد ابراهيم</b><span>فكرة وتصميم السيد/ سالم حسين</span><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span><span dir="ltr">01013984024</span></div>إهداء مدرسة السادات الثانوية<small dir="ltr">Eng Server</small></footer></div></div>
 <div dir="rtl" lang="ar" style="text-align:right">
 <div class="app">
 <aside class="sidebar">
@@ -151,12 +153,12 @@ body.pad .main{padding-bottom:280px}
     <button data-page="studentPortal"><span class="ico">♧</span>بوابة الطلاب</button>
     <button data-page="manager"><span class="ico">▥</span>متابعة مدير المدرسة</button>
   </nav>
-  <div class="side-foot">نسخة تجريبية أولية<br>إهداء مدرسة السادات الثانوية</div>
+  <div class="side-foot"><span dir="ltr">Eng Server</span><br>إهداء مدرسة السادات الثانوية</div>
 </aside>
 <main class="main">
   <div class="topbar">
     <div class="breadcrumb">برنامج الرصد الذكي　/　<span id="crumb">الرئيسية</span></div>
-    <div class="top-actions"><span class="demo">● وضع تجريبي</span><div class="profile"><span class="avatar">م</span>مسؤول البرنامج</div></div>
+    <div class="top-actions"><span class="server-badge" dir="ltr">● Eng Server</span><div class="profile"><span class="avatar">م</span>مسؤول البرنامج</div></div>
   </div>
   <div id="syncStatus" class="sync-status" role="status">جارٍ الاتصال بالخادم...</div>
   <section class="content-page dashboard active" id="dashboard">
@@ -177,7 +179,7 @@ body.pad .main{padding-bottom:280px}
   <section class="content-page" id="teachers"><div class="page-title"><div><h2>بوابة المعلمين</h2><p>الدخول لعرض فصول المعلم وموادّه وطلابها فقط.</p></div></div><div class="placeholder"><div class="form"><label>اسم المعلم<select id="who"></select></label><label>الرمز السري<input id="tpin" type="password" inputmode="numeric" autocomplete="off"></label><button class="btn gold" id="tlogin">دخول</button><div id="tmsg" role="status"></div></div></div></section>
   <section class="content-page" id="studentPortal"><div class="page-title"><div><h2>بوابة الطلاب</h2><p>اختر المدرسة واسمك لعرض درجات المواد المرسلة.</p></div></div><div class="placeholder"><div class="form"><label>المدرسة<select id="studentSchool"></select></label><label>الصف<select id="studentClass"></select></label><label>اسم الطالب<select id="studentName"></select></label><button class="btn gold" id="studentView">عرض الدرجات</button><div id="studentMsg" role="status"></div></div><div id="studentGrades"></div></div></section>
   <section class="content-page" id="manager"><div class="page-title"><div><h2>متابعة مدير المدرسة</h2><p>كل أعمال الرصد في صفحة واحدة، للعرض فقط.</p></div></div><div id="mbody"></div></section>
-  <section class="content-page" id="classes"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>الفصول الدراسية</h2><p>هيكل الفصول المعتمد في البرنامج.</p></div></div><div class="placeholder">الفصول: 1/1، 2/1، 3/1، 4/1، 5/1، 6/1، 7/1.</div></section>
+  <section class="content-page" id="classes"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>الفصول الدراسية</h2><p>هيكل الفصول المعتمد في البرنامج.</p></div></div><div class="placeholder"><p>تفريغ الدرجات يمسح درجات جميع المواد والمعلمين في الفصل، ويفك اعتماد كشوفه، مع الاحتفاظ بأسماء الطلاب وتوزيعات المعلمين.</p><div id="classTools"></div><div id="classToolsMsg" role="status"></div></div></section>
   <section class="content-page" id="subjects"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>المواد الدراسية</h2><p>إعداد المواد وأنظمة الرصد المرتبطة بها.</p></div></div><table><thead><tr><th>المجموعة</th><th>عدد المواد</th><th>نظام الرصد</th></tr></thead><tbody><tr><td>المواد الأساسية</td><td>9</td><td>تقييم 15 + كراسة 15 + سلوك 10 + اختبار 30 = 70</td></tr><tr><td>التربية الرياضية</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr><tr><td>النشاط الاختياري</td><td>1</td><td>أعمال سنة 70 + امتحان عملي 30 = 100</td></tr></tbody></table><div class="note">المواد الأساسية: اللغة العربية، اللغة الإنجليزية، الرياضيات، العلوم المتكاملة، التاريخ، الفلسفة، اللغة الثانية، تربية دينية، البرمجة والذكاء.</div></section>
   <section class="content-page" id="students"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>إدارة الطلاب</h2><p>إضافة أسماء الطلاب يدويًا أو من ملف PDF أو ملف نصي.</p></div></div><div class="placeholder"><label>الفصل <select id="ncls"></select></label>
   <p>أدخل الأسماء يدويًا أو استوردها من أحد الأزرار التالية:</p>
@@ -194,8 +196,8 @@ body.pad .main{padding-bottom:280px}
   <section class="content-page" id="assign"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>توزيع المواد على المعلمين</h2><p>إسناد المواد حسب الفصل والمعلم.</p></div></div><div class="placeholder"><div class="form"><label>اسم المعلم<input id="an"></label><div class="note">رمز المعلم الافتراضي 1111، ويغيّره المعلم عند أول دخول.</div>
 <b>المواد</b><div class="checks" id="asubs"></div><b>الفصول</b><div class="checks" id="acls"></div><button class="btn gold" id="asave">حفظ المعلم</button><div id="amsg" role="status"></div></div>
 <div id="tlist"></div>
-<div class="form"><button class="btn light" id="chadmin">تغيير رمز مسؤول البرنامج</button><button class="btn light" id="rmgr">إعادة رمز المدير إلى 222222</button><div id="cmsg" role="status"></div></div></div></section>
-  <section class="content-page" id="grading"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>إعدادات الرصد</h2><p>اختيار طريقة إدخال الدرجات.</p></div></div><div class="sections"><div class="section-card" onclick="pick('pad')"><div class="bigico">☷</div><h4>لوحة اللمس الرقمية</h4><p>إدخال الدرجات من لوحة أرقام ظاهرة على الشاشة.</p></div><div class="section-card" onclick="pick('kb')"><div class="bigico">⌨</div><h4>لوحة مفاتيح الكمبيوتر</h4><p>إدخال سريع باستخدام لوحة المفاتيح.</p></div><div class="section-card"><div class="bigico">🎙</div><h4>الرصد بالصوت</h4><p>إدخال الدرجات صوتيًا مع مراجعة القيمة قبل اعتمادها.</p></div></div><div class="note">الطرق الثلاث متاحة في التصميم، مع الانتقال التلقائي بين خانات الدرجة ثم إلى الطالب التالي، وحساب المجموع تلقائيًا. سيتم تنفيذ وظائف الإدخال والحفظ في المرحلة التالية.</div></section>
+<div class="form"><button class="btn light" id="chadmin">تغيير رمز مسؤول البرنامج</button><button class="btn light" id="rmgr">إعادة رمز المدير إلى 55555</button><div id="cmsg" role="status"></div></div></div></section>
+  <section class="content-page" id="grading"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>إعدادات الرصد</h2><p>اختيار طريقة إدخال الدرجات الافتراضية لهذا الجهاز والمدرسة.</p></div></div><div class="sections"><div class="section-card" data-grading-mode="pad" role="button" tabindex="0" onclick="pick('pad')"><div class="bigico">☷</div><h4>لوحة اللمس الرقمية</h4><p>إدخال الدرجات من لوحة أرقام ظاهرة على الشاشة.</p></div><div class="section-card" data-grading-mode="kb" role="button" tabindex="0" onclick="pick('kb')"><div class="bigico">⌨</div><h4>لوحة مفاتيح الكمبيوتر</h4><p>إدخال سريع باستخدام لوحة المفاتيح.</p></div><div class="section-card" data-grading-mode="voice" role="button" tabindex="0" onclick="pick('voice')"><div class="bigico">🎙</div><h4>رصد بالصوت</h4><p>اضغط مربع الدرجة وانطق الرقم؛ يتطلب تعرّفًا صوتيًا محليًا في المتصفح.</p></div></div><div id="gradingMsg" role="status"></div><div class="note">اختيار الطريقة يُحفظ على هذا الجهاز لكل مدرسة. إذا لم يدعم المتصفح التعرّف الصوتي المحلي، استخدم ميكروفون لوحة المفاتيح داخل خانة الدرجة.</div></section>
   <section class="content-page" id="reports"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>التقارير والتصدير</h2><p>اختيار المعلم والفصل والمادة لعرض كشفه الخاص فقط.</p></div></div><div class="form"><label>المعلم<select id="xteacher"></select></label><label>الفصل<select id="xc"></select></label><label>المادة<select id="xs"></select></label><button class="btn gold" id="xgo">⬇ تصدير كشف المعلم (Excel)</button><div id="xmsg" role="status"></div></div></section>
   <section class="content-page" id="logs"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>سجل العمليات</h2><p>توثيق التعديلات والاعتمادات وإعادة فتح الكشوف.</p></div></div><div id="logbox"></div></section>
   <section class="content-page" id="gate"><div class="page-title"><div><h2>إدارة البرنامج</h2><p>اكتب رمز المسؤول للمتابعة.</p></div></div><div class="form"><input id="gpin" type="password" inputmode="numeric" aria-label="رمز المسؤول"><button class="btn gold" id="gok">دخول</button><div id="gmsg" role="status"></div></div></section>
@@ -219,12 +221,13 @@ body.pad .main{padding-bottom:280px}
       <p>أسماء الخانات ودرجاتها العظمى لهذه المادة:</p><div id="cfg"></div>
     </details>
   </section>
-  <div class="footer"><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية</div>
+  <div class="footer"><div class="credit"><b>المصمم والمطور: الطالب/ أدهم محمد ابراهيم</b><span>فكرة وتصميم السيد/ سالم حسين</span><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span><span dir="ltr">01013984024</span></div>إهداء مدرسة السادات الثانوية</div>
 </main>
 </div>
 <div id="keys" hidden></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
  function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
@@ -232,6 +235,7 @@ body.pad .main{padding-bottom:280px}
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  const labels={dashboard:'الرئيسية',admin:'إدارة البرنامج',teachers:'المعلمين',studentPortal:'بوابة الطلاب',manager:'متابعة مدير المدرسة',classes:'الفصول الدراسية',subjects:'المواد الدراسية',students:'الطلاب',assign:'توزيع المواد',grading:'إعدادات الرصد',reports:'التقارير والتصدير',logs:'سجل العمليات',rasd:'رصد الدرجات'};
  document.getElementById('crumb').textContent=labels[id]||'الرئيسية';
+ if(id==='classes')drawClassTools();
  closeMenu(); keys.hidden=true; document.body.classList.remove('pad');
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -358,9 +362,12 @@ function generalNames(cls){
 const sheetKey=(cls,s,teacher)=>teacher?(teacherKeyByName(teacher)?`${cls}-${s}-t-${teacherKeyByName(teacher)}`:`${cls}-${s}`):(teacherKey()?`${cls}-${s}-t-${teacherKey()}`:`${cls}-${s}`);
 const sheet=()=>db[sheetKey($('cls').value,$('sub').value)]??={g:{},a:{},sent:false,log:[]};
 const num=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').trim();
+const gradingModeKey=()=>`rasd1:gradingMode:${schoolKey(db.school)}`;
+function gradingMode(){try{const mode=localStorage.getItem(gradingModeKey());if(['pad','kb','voice'].includes(mode))return mode}catch(e){console.error('تعذر قراءة إعداد الرصد المحلي.',e)}return matchMedia('(pointer:coarse)').matches?'pad':'kb'}
+function saveGradingMode(mode){try{localStorage.setItem(gradingModeKey(),mode);return true}catch(e){$('gradingMsg').textContent='تعذر حفظ إعداد الرصد على هذا الجهاز.';return false}}
 const valid=(v,max)=>v===''||v==='غ'||(/^\d+(\.5?0?)?$/.test(v)&&+v<=max);
 let N=0,cur=null,col=-1,timer;
-$('usepad').checked=matchMedia('(pointer:coarse)').matches;
+$('usepad').checked=gradingMode()==='pad';
 const val=(i,j)=>(sheet().g[i]||[])[j]||'';
 const names=()=>generalNames($('cls').value);
 const nm=i=>names()?.[i]||'';
@@ -370,15 +377,6 @@ function info(i){const c=cols();if(sheet().a[i])return{done:true,t:'غائب'};
 const allAbs=i=>cols().every((x,j)=>val(i,j)==='غ');
 const fmax=()=>cols().reduce((a,x)=>a+x[1],0);
 const total=i=>{if(allAbs(i))return 'غ';const v=cols().map((x,j)=>val(i,j));return v.some(x=>x!=='')?String(Math.round(v.reduce((a,x)=>a+(+x||0),0)*100)/100):'—'};
-function gradeFor(total,max){
- if(total==='غ'||total==='—'||total===undefined||total==='')return '—';
- const pct=(Number(total)/Number(max||100))*100;
- if(pct>=85)return 'ممتاز';
- if(pct>=75)return 'جيد جدًا';
- if(pct>=65)return 'جيد';
- if(pct>=50)return 'مقبول';
- return 'ضعيف';
-}
 function summary(){let d=0,all=0;const c=cols();for(let i=0;i<N;i++){const r=info(i);if(r.done)all++;
   if(col<0?r.done:sheet().a[i]||(val(i,col)!==''&&valid(val(i,col),c[col][1])))d++;if($('t'+i))$('t'+i).textContent=allAbs(i)?'غائب':'';if($('s'+i))$('s'+i).textContent=total(i)}
  $('count').textContent=(col<0?'اكتمل ':c[col][0]+': ')+d+' من '+N;$('prog').value=d/N;
@@ -403,6 +401,13 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
  for(let i=0;i<N;i++){const row=document.createElement('div');row.className='row'+(col<0?' all':'');
   row.innerHTML=`<b><span></span><small id="t${i}"></small></b><button class="abs" aria-pressed="${allAbs(i)}">غائب</button>`;
   row.querySelector('b span').textContent=(i+1)+'. '+nm(i);const ab=row.querySelector('.abs');ab.disabled=s.sent;ab.onclick=()=>{s.g[i]=c.map(()=>allAbs(i)?'':'غ');save();render()};
+  const gradeActions=el('span','grade-actions'),editGrade=el('button','abs','تعديل'),deleteGrade=el('button','abs','حذف درجات المادة');
+  editGrade.type=deleteGrade.type='button';editGrade.disabled=deleteGrade.disabled=s.sent;
+  editGrade.title=deleteGrade.title=s.sent?'الكشف مُرسل ومقفل':'';
+  editGrade.onclick=()=>{if(s.sent)return;$('msg').textContent='';if(s.a?.[i]){delete s.a[i];save();render()}const target=$('g'+i+'_'+(col>=0?col:0));if(target&&!target.disabled){target.focus();target.scrollIntoView({block:'center',behavior:'smooth'})}};
+  deleteGrade.onclick=()=>{if(s.sent)return;if(!confirm('حذف جميع درجات الطالب '+nm(i)+' في مادة '+subs[+$('sub').value]+' للفصل '+$('cls').value+'/1؟'))return;
+   delete s.g[i];delete s.alt?.[i];delete s.a?.[i];(s.log??=[]).push([new Date().toISOString(),'حُذفت درجات '+nm(i)+' من '+subs[+$('sub').value]+' — فصل '+$('cls').value+'/1'+(role?.t?' — '+role.t.n:' — الإدارة')]);save();render()};
+  gradeActions.append(editGrade,deleteGrade);row.append(gradeActions);
   const box=col<0?document.createElement('div'):row;  if(col<0){box.className='cells';box.style.setProperty('--n',c.length+(s.tot?1:2));row.append(box)}
   (col<0?c.map((x,j)=>j):[col]).forEach(j=>{const inp=document.createElement('input'),max=c[j][1];
    inp.id=`g${i}_${j}`;inp.autocomplete='off';inp.inputMode=$('usepad').checked?'none':'text';inp.placeholder='—';
@@ -411,7 +416,6 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
    inp.onfocus=()=>{clearTimeout(timer);cur=inp;inp.select();if($('usepad').checked){keys.hidden=false;document.body.classList.add('pad');inp.dataset.fresh=1}};
    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next(inp)}};if(col<0){const l=document.createElement('label');l.append(el('span','',c[j][0]+' '+max),inp);box.append(l)}else box.append(inp)});
   if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
-  if(col<0){const sumValue=total(i);const g=el('div','grade');g.append(el('small','','التقدير'),el('b','',gradeFor(sumValue,fmax())));box.append(g)}
   list.append(row)}
  drawMode();actions();config();summary()}
 function set(inp,i,j,max){clearTimeout(timer);const s=sheet(),v=num(inp.value);inp.value=v;(s.g[i]??=[])[j]=v;save();const ok=valid(v,max);
@@ -439,10 +443,12 @@ function config(){const box=$('cfg');box.hidden=box.previousElementSibling.hidde
  b.onclick=()=>{if(!cur||cur.disabled)return;if(k==='التالي')return next(cur);
   const fresh=cur.dataset.fresh;delete cur.dataset.fresh;
   cur.value=k==='⌫'?cur.value.slice(0,-1):((fresh&&k!=='.')||cur.value==='غ'||k==='غ'?'':cur.value)+k;cur.dispatchEvent(new Event('input'))};keys.append(b)});
-$('usepad').onchange=render;
-function pick(m){$('usepad').checked=m==='pad';render();showPage('admin')}
-$('copyBtn').onclick=()=>{const c=cols();const rows=[['م','الطالب',...c.map(x=>x[0]),'المجموع','التقدير']];
- for(let i=0;i<N;i++){const sum=info(i).t.replace('المجموع ','');rows.push([i+1,nm(i),...c.map((x,j)=>sheet().a[i]?'غ':val(i,j)),sum,gradeFor(sum,fmax())])}
+$('usepad').onchange=()=>{const mode=$('usepad').checked?'pad':'kb';if(!saveGradingMode(mode)){$('usepad').checked=gradingMode()==='pad';return}drawFastModes();render()};
+function drawGradingSettings(){document.querySelectorAll('#grading [data-grading-mode]').forEach(card=>{card.setAttribute('aria-pressed',String(card.dataset.gradingMode===gradingMode()));
+ card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(card.dataset.gradingMode)}}})}
+function pick(mode){if(!saveGradingMode(mode))return;$('usepad').checked=mode==='pad';drawGradingSettings();drawFastModes();render();$('gradingMsg').textContent='تم حفظ إعداد الرصد: '+({pad:'لوحة اللمس الرقمية',kb:'لوحة المفاتيح',voice:'الرصد بالصوت'})[mode]+'.'}
+$('copyBtn').onclick=()=>{const c=cols();const rows=[['م','الطالب',...c.map(x=>x[0]),'المجموع']];
+ for(let i=0;i<N;i++){const sum=info(i).t.replace('المجموع ','');rows.push([i+1,nm(i),...c.map((x,j)=>sheet().a[i]?'غ':val(i,j)),sum])}
  const fail=()=>{$('msg').textContent='تعذر النسخ على هذا الجهاز.'};
  try{navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n')).then(()=>{$('msg').textContent='تم النسخ. الصقه في Excel.'},fail)}catch(e){fail()}};
 $('cls').onchange=$('sub').onchange=()=>render();
@@ -528,26 +534,27 @@ $('nsave').onclick=()=>{const k=$('ncls').value,ownerKey=classNamesKey(k),old=ge
 render();
 
 const q=document.createElement('div');q.id='quick';q.hidden=true;q.setAttribute('dir','rtl');document.body.append(q);
-let at=0,half=false;
+let at=0,half=false,activeRecognition=null;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 const b2=(text,cls,fn)=>{const b=el('button',cls,text);b.onclick=fn;return b};
 let tc=0;
 const firstOpen=()=>{for(let i=0;i<N;i++)if(!info(i).done)return i;return 0};
 const firstCol=i=>{const k=cols().findIndex((x,j)=>val(i,j)==='');return k<0?0:k};
 function put(i,j,v){const s=sheet();if(v==='غ*')s.g[i]=cols().map(()=>'غ');else(s.g[i]??=[])[j]=v;save()}
-function closeQ(){q.hidden=true;render()}
+function closeQ(){if(activeRecognition){const current=activeRecognition;activeRecognition=null;current.abort()}q.hidden=true;render()}
+function setVoiceBusy(busy){q.querySelectorAll('.qcells button,.qfoot button').forEach(button=>button.disabled=busy)}
 function head(box){const top=el('div','qtop');let d=0;for(let i=0;i<N;i++)if(info(i).done)d++;
  top.append(el('b','',$('cls').selectedOptions[0].text+' · '+$('sub').selectedOptions[0].text),el('span','',d+' من '+N),b2('إغلاق ✕','btn light',closeQ));box.append(top)}
-function tap(){const c=cols();q.textContent='';const box=el('div','q');q.append(box);head(box);
+function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q');q.append(box);head(box);
  if(at>=N){box.append(el('div','qname','انتهى طلاب الفصل ✓'));box.append(b2('مراجعة الكشف','btn gold',closeQ));return}
  const max=c[tc][1],absent=sheet().a[at];
  const who=el('div','who');who.append(el('small','','طالب '+(at+1)+' من '+N),el('div','qname',nm(at)),el('small','',at+1<N?'التالي: '+nm(at+1):'آخر طالب'));
  const cells=el('div','qcells');cells.style.setProperty('--n',c.length+(sheet().tot?0:1));
- c.forEach((x,j)=>{const b=b2('',j===tc?'on':'',()=>{tc=j;tap()});b.append(el('small','',x[0]),el('b','',absent?'غ':val(at,j)||'—'));cells.append(b)});
+ c.forEach((x,j)=>{const b=b2('',j===tc?'on':'',()=>{tc=j;if(voice){tap(true);listenGrade(at,j,x[1])}else tap()});b.setAttribute('aria-label',x[0]+' درجة الطالب '+nm(at));b.append(el('small','',x[0]),el('b','',absent?'غ':val(at,j)||'—'));cells.append(b)});
  const tb=el('div','qsum');tb.append(el('small','','المجموع '+fmax()),el('b','',total(at)));if(!sheet().tot)cells.append(tb);
- const gradeBox=el('div','grade');gradeBox.append(el('small','','التقدير'),el('b','',gradeFor(total(at),fmax())));cells.append(gradeBox);
- box.append(who,cells,el('div','qsub',absent?'مسجل غائب':'اضغط درجة '+c[tc][0]+' من '+max));
- let g;if(sheet().tot){let typed='';g=el('div');const shown=el('div','qtyped','—');const pad=el('div','grid');pad.style.setProperty('--c',3);pad.dir='ltr';
+ box.append(who,cells,el('div','qsub',absent?'مسجل غائب':voice?'اضغط مربع '+c[tc][0]+' وقل الدرجة.':'اضغط درجة '+c[tc][0]+' من '+max));
+ let g;if(voice){g=el('div','note','التعرف الصوتي يعمل محليًا إذا كان مدعومًا في المتصفح.')}
+ else if(sheet().tot){let typed='';g=el('div');const shown=el('div','qtyped','—');const pad=el('div','grid');pad.style.setProperty('--c',3);pad.dir='ltr';
   const go=()=>{if(typed===''||!valid(typed,max)){shown.textContent='من 0 إلى '+max;typed='';return}put(at,tc,typed);at++;tc=0;tap()};
   ['7','8','9','4','5','6','1','2','3','.','0','⌫'].forEach(k=>pad.append(b2(k,'',()=>{typed=k==='⌫'?typed.slice(0,-1):typed+k;shown.textContent=typed||'—'})));
   const ok=b2('تم ✓','btn gold qok',go);g.append(shown,pad,ok)}else{
@@ -555,9 +562,9 @@ function tap(){const c=cols();q.textContent='';const box=el('div','q');q.append(
  for(let n=Math.floor(max);n>=0;n--){const v=String(half&&n+.5<=max?n+.5:n);
   g.append(b2(v,val(at,tc)===v&&!absent?'sel':'',()=>{put(at,tc,v);half=false;if(++tc>=c.length){tc=0;at++}tap()}))}}
  const f=el('div','qfoot');
- const back=b2('→ السابق','btn light',()=>{if(--tc<0){at--;tc=c.length-1}tap()});back.disabled=at===0&&tc===0;
- const hb=b2('½ نصف درجة',half?'btn gold':'btn light',()=>{half=!half;tap()});hb.disabled=!!sheet().tot;
- f.append(back,hb,b2('غ في هذه الخانة','btn',()=>{put(at,tc,'غ');half=false;if(++tc>=c.length){tc=0;at++}tap()}),b2('غائب في الكل','btn light',()=>{put(at,0,'غ*');half=false;at++;tc=0;tap()}));
+ const back=b2('→ السابق','btn light',()=>{if(--tc<0){at--;tc=c.length-1}tap(voice)});back.disabled=at===0&&tc===0;
+ const hb=b2('½ نصف درجة',half?'btn gold':'btn light',()=>{half=!half;tap()});hb.disabled=voice||!!sheet().tot;
+ f.append(back,hb,b2('غ في هذه الخانة','btn',()=>{put(at,tc,'غ');half=false;if(++tc>=c.length){tc=0;at++}tap(voice)}),b2('غائب في الكل','btn light',()=>{put(at,0,'غ*');half=false;at++;tc=0;tap(voice)}));
  box.append(f,g);q.scrollTop=0}
 const words={'صفر':0,'واحد':1,'واحده':1,'اتنين':2,'اثنين':2,'اثنان':2,'تلاته':3,'ثلاثه':3,'اربعه':4,'خمسه':5,'سته':6,'سبعه':7,'تمانيه':8,'ثمانيه':8,'تسعه':9,'عشره':10,'حداشر':11,'احدعشر':11,'اتناشر':12,'اثناعشر':12,'تلتاشر':13,'اربعتاشر':14,'خمستاشر':15,'ستاشر':16,'سبعتاشر':17,'تمنتاشر':18,'تسعتاشر':19,'عشرين':20,'تلاتين':30,'ثلاثين':30,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'عشرون':20,'ثلاثون':30,'اربعون':40,'خمسون':50,'ستون':60,'سبعون':70};
 function parse(text){const t=num(text.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/(احد|اثنا|اتنا|تلت|ثلاثه|اربعه|خمسه|سته|سبعه|ثمانيه|تسعه) عشر(?![ينو])/g,(m,a)=>({'احد':'11','اثنا':'12','اتنا':'12','تلت':'13','ثلاثه':'13','اربعه':'14','خمسه':'15','سته':'16','سبعه':'17','ثمانيه':'18','تسعه':'19'})[a])).replace(/[،؛\n]/g,' ').replace(/\.(?!\d)/g,' ').split(/\s+/).filter(Boolean);
@@ -570,20 +577,41 @@ function parse(text){const t=num(text.replace(/[أإآ]/g,'ا').replace(/ة/g,'�
    const tens=nx&&words[nx];if(tens>=20){v+=tens;k+=skip}}
   out.push(v)}
  return out}
-function dictate(){const c=cols(),start=at;q.textContent='';const box=el('div','q');q.append(box);head(box);
- box.append(el('p','','اضغط على المربع، ثم على ميكروفون لوحة المفاتيح. اقرأ درجات كل طالب متتالية ('+c.map(x=>x[0]).join('، ')+') ثم درجات الطالب التالي. قل «غائب» للخانة الغائبة، أو «غائب الكل» إذا غاب عن المادة كلها.'),el('b','','تبدأ من: '+(start+1)+'. '+nm(start)));
- const t=el('textarea');t.id='say';t.setAttribute('aria-label','الدرجات');const pv=el('div'),ok=b2('اعتماد الدرجات','btn gold',()=>{});ok.disabled=true;
- t.oninput=()=>{const list=parse(t.value);pv.textContent='';const rows=[];let good=list.length>0,cur=null,i=start;
-  list.forEach(v=>{if(!cur){cur={i:i++,v:[],bad:false};rows.push(cur)}
-   if(v==='غ*'&&!cur.v.length){cur.absent=true;cur=null;return}
-   const j=cur.v.length;if(!(v==='غ'||(typeof v==='number'&&v<=c[j][1]&&v*2%1===0)))cur.bad=true;cur.v.push(v);if(cur.v.length===c.length)cur=null});
-  rows.forEach(r=>{const bad=r.bad||r.i>=N;if(bad)good=false;const d=el('div','pv'+(bad?' no':''));
-   d.append(el('span','',r.i<N?(r.i+1)+'. '+nm(r.i):'زيادة عن عدد الطلاب'),el('b','',r.absent?'غائب':r.v.map(v=>v==='غ*'?'غائب الكل؟':String(v).replace('؟','غير مفهوم: ')).join(' ، ')));pv.append(d)});
-  ok.disabled=!good;ok.onclick=()=>{rows.forEach(r=>{if(r.absent)put(r.i,0,'غ*');else r.v.forEach((v,j)=>put(r.i,j,String(v)))});closeQ()}};
- box.append(t,ok,pv);t.focus()}
+function keyboardSpeechFallback(status,i,j,message){status.textContent=message;
+ status.append(b2('إدخال بالكتابة أو ميكروفون لوحة المفاتيح','btn light',()=>{closeQ();const input=$('g'+i+'_'+j);if(input){input.inputMode='text';input.focus()}}))}
+function listenGrade(i,j,max){const status=q.querySelector('.qsub'),Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(activeRecognition){status.textContent='انتظر حتى ينتهي الاستماع الحالي.';return}
+ if(!Speech){keyboardSpeechFallback(status,i,j,'التعرف الصوتي المحلي غير مدعوم في هذا المتصفح.');return}
+ let recognition;try{recognition=new Speech()}catch(e){keyboardSpeechFallback(status,i,j,'تعذر تهيئة التعرف الصوتي المحلي.');return}
+ if(!('processLocally' in recognition)){keyboardSpeechFallback(status,i,j,'يلزم متصفح يدعم التعرف الصوتي المحلي لحماية خصوصية الدرجات.');return}
+ try{recognition.processLocally=true;recognition.lang='ar-EG';recognition.interimResults=false;recognition.maxAlternatives=1}
+ catch(e){keyboardSpeechFallback(status,i,j,'تعذر إعداد التعرف الصوتي المحلي لهذا المتصفح.');return}
+ let received=false;activeRecognition=recognition;setVoiceBusy(true);status.textContent='جارٍ الاستماع... قل رقم الدرجة الآن.';
+ recognition.onresult=e=>{if(activeRecognition!==recognition)return;received=true;activeRecognition=null;
+  setVoiceBusy(false);tc=j;
+  const transcript=e.results?.[0]?.[0]?.transcript||'',values=parse(transcript),value=values.length===1?values[0]:null;
+  if(value==='غ*'){put(i,0,'غ*');at=i+1;tc=0}
+  else if(value==='غ'||(typeof value==='number'&&valid(String(value),max))){put(i,j,String(value));if(++tc>=cols().length){tc=0;at++}}
+  else{status.textContent='لم أتعرف على درجة واحدة صحيحة. انطق رقمًا من 0 إلى '+max+' ثم حاول مجددًا.';return}
+  tap(true);const next=q.querySelector('.qsub');if(next)next.textContent='تم رصد '+(value==='غ*'?'غياب الطالب':String(value))+'؛ اضغط مربع الدرجة التالية.';
+ };
+ recognition.onerror=e=>{if(activeRecognition!==recognition)return;activeRecognition=null;setVoiceBusy(false);
+  if(e.error==='language-not-supported'&&typeof Speech.install==='function'){
+   status.textContent='حزمة العربية المحلية غير مثبتة.';
+   status.append(b2('تثبيت حزمة العربية على هذا الجهاز', 'btn light',async()=>{status.textContent='جارٍ تثبيت حزمة العربية محليًا...';try{const ok=await Speech.install({langs:['ar-EG']});if(ok)listenGrade(i,j,max);else keyboardSpeechFallback(status,i,j,'تعذر تثبيت حزمة العربية المحلية.')}catch(err){keyboardSpeechFallback(status,i,j,'تعذر تثبيت حزمة العربية المحلية.')}}));
+  }else keyboardSpeechFallback(status,i,j,e.error==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون ثم حاول مجددًا.':'تعذر التعرف على الصوت ('+e.error+').');
+ };
+ recognition.onend=()=>{if(activeRecognition===recognition){activeRecognition=null;setVoiceBusy(false);if(!received)status.textContent='انتهى الاستماع دون إدخال درجة. اضغط مربع الدرجة للمحاولة مجددًا.'}};
+ try{recognition.start()}catch(e){activeRecognition=null;setVoiceBusy(false);keyboardSpeechFallback(status,i,j,'تعذر بدء الاستماع. تحقق من الميكروفون ثم حاول مجددًا.')}
+}
+function dictate(){tap(true)}
 const fast=el('div','fast');
 const open=fn=>()=>{if(sheet().sent){$('msg').textContent='الكشف مقفل. أعد فتحه أولاً.';$('msg').scrollIntoView({block:'center'});return}render();q.hidden=false;half=false;at=firstOpen();tc=firstCol(at);fn()};
-fast.append(b2('👆 رصد بلمسة','btn gold',open(tap)),b2('🎙 رصد بالإملاء','btn',open(dictate)));
+const touchModeButton=b2('👆 رصد بلمسة','btn',open(tap)),voiceModeButton=b2('🎙 رصد بالإملاء', 'btn',open(dictate));
+fast.append(touchModeButton,voiceModeButton);
+function drawFastModes(){const mode=gradingMode();touchModeButton.className=mode==='pad'?'btn gold':'btn';voiceModeButton.className=mode==='voice'?'btn gold':'btn';
+ touchModeButton.setAttribute('aria-pressed',String(mode==='pad'));voiceModeButton.setAttribute('aria-pressed',String(mode==='voice'))}
+drawFastModes();
 $('list').before(fast);
 
 let adminOK=false,want='admin';
@@ -616,12 +644,13 @@ showPage=function(id){
  if(id==='reports')refreshTeacherReport();
  if(id==='studentPortal')refreshStudentPortal();
  if(id==='backup')drawBackup();
+ if(id==='grading')drawGradingSettings();
  if(id==='manager')drawManager();
  if(id==='logs')drawLog($('logbox'));
  basePage(id);
  const home=id==='rasd'?(role?.t?'teachers':'admin'):['assign','students','classes','subjects','grading','reports','logs','backup'].includes(id)?'admin':id;
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===home))};
-const DEF={admin:'121212',mgr:'222222',teacher:'1111'};
+const DEF={admin:'121212',mgr:'55555',teacher:'1111'};
 let mgrOK=false,gateKind='admin',after=null;
 const code=k=>k==='admin'?db.apin||DEF.admin:DEF.mgr;
 function ask(kind,id){gateKind=kind;want=id;$('gpin').value='';$('gmsg').textContent='';const g=$('gate');g.querySelector('h2').textContent=kind==='admin'?'إدارة البرنامج':'متابعة مدير المدرسة';g.querySelector('p').textContent=kind==='admin'?'اكتب رمز مسؤول البرنامج.':'اكتب رمز مدير المدرسة.';basePage('gate')}
@@ -638,7 +667,7 @@ $('tlogin').onclick=()=>{const t=teachers()[$('who').value],pin=num($('tpin').va
  const go=()=>{role={t:t};try{sessionStorage.setItem('activeTeacherId',t.id)}catch(e){}options(t.s,t.c);$('hello').textContent='أهلاً '+t.n+' — الفصول والطلاب المسندة إليك فقط';render();showPage('rasd')};
  if(t.ch===false)go();else forceChange(v=>{t.p=v;t.ch=false},go)};
 $('chadmin').onclick=()=>forceChange(v=>db.apin=v,()=>showPage('assign'));
-$('rmgr').onclick=()=>{db.mpin='222222';save();$('cmsg').textContent='عاد رمز المدير إلى 222222.'};
+$('rmgr').onclick=()=>{db.mpin='55555';save();$('cmsg').textContent='عاد رمز المدير إلى 55555.'};
 function checks(box,items){items.forEach(([v,text])=>{const l=el('label'),i=el('input');i.type='checkbox';i.value=v;l.append(i,el('span','',text));$(box).append(l)})}
 checks('asubs',allSubs.map(i=>[i,subs[i]]));checks('acls',allCls.map(i=>[i,i+'/1']));
 const picked=id=>[...$(id).querySelectorAll('input:checked')].map(i=>+i.value);
@@ -650,7 +679,24 @@ function openTeacherPreview(t){
 }
 function drawTeachers(){const box=$('tlist');box.textContent='';teachers().forEach((t,k)=>{const r=el('div','row');const b=el('b','',t.n);b.style.cursor='pointer';b.title='فتح طلاب وفصول المعلم ورصد الدرجات';b.onclick=()=>openTeacherPreview(t);b.append(el('small','',t.s.map(i=>subs[i]).join('، ')+' — '+t.c.map(i=>i+'/1').join('، ')));
  const z=el('button','abs','إعادة الرمز');z.onclick=()=>{t.ch=true;delete t.p;save();z.textContent='عاد إلى 1111'};
- const d=el('button','abs','حذف');d.onclick=()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='تأكيد الحذف';return}db.teachers.splice(k,1);save();drawTeachers()};const ed=el('button','abs','تعديل / إضافة فصل');ed.onclick=()=>editTeacher(t);r.append(b,ed,z,d);box.append(r)})}
+ const d=el('button','abs','حذف المعلم');d.onclick=()=>{if(!confirm('حذف المعلم '+t.n+'؟'))return;db.teachers.splice(k,1);save();drawTeachers()};const ed=el('button','abs','تعديل / إضافة فصل');ed.onclick=()=>editTeacher(t);r.append(b,ed,z,d);box.append(r)})}
+function drawClassTools(){const box=$('classTools');if(!box)return;box.textContent='';$('classToolsMsg').textContent='';
+ allCls.forEach(c=>{const row=el('div','row'),name=el('b','',`فصل ${c}/1`),button=el('button','btn light','تفريغ درجات الفصل');
+  button.type='button';button.onclick=()=>clearClassGrades(c,button);row.append(name,button);box.append(row)})}
+async function clearClassGrades(cls,button){if(!confirm('تفريغ جميع درجات كل المواد والمعلمين في الفصل '+cls+'/1؟ سيتم فك اعتماد الكشوف، مع الاحتفاظ بأسماء الطلاب وتوزيعات المعلمين.'))return;
+ const sheets=Object.keys(db).map(key=>({key,match:key.match(/^(\d+)-(\d+)(?:-t-.+)?$/)}))
+  .filter(x=>x.match&&+x.match[1]===cls&&+x.match[2]<allSubs.length)
+  .map(x=>({key:x.key,subject:+x.match[2],sheet:db[x.key]}));
+ const hasValues=data=>!!data&&Object.keys(data).some(k=>Array.isArray(data[k])?data[k].some(v=>v!==''&&v!==null&&v!==undefined):!!data[k]);
+ const affected=sheets.filter(x=>x.sheet&&(x.sheet.sent||hasValues(x.sheet.g)||hasValues(x.sheet.alt)||hasValues(x.sheet.a)));
+ if(!affected.length){$('classToolsMsg').textContent='لا توجد درجات أو كشوف مُرسلة لهذا الفصل.';return}
+ button.disabled=true;
+ try{const now=new Date().toISOString(),subjects=new Set();
+  affected.forEach(({sheet,subject})=>{sheet.g={};if(sheet.alt)sheet.alt={};if(sheet.a)sheet.a={};sheet.sent=false;
+   (sheet.log??=[]).push([now,'تم تفريغ جميع درجات مادة '+subs[subject]+' للفصل '+cls+'/1 من الإدارة']);subjects.add(subject)});
+  const saved=await save();
+  $('classToolsMsg').textContent=saved?'تم تفريغ درجات الفصل '+cls+'/1 في '+subjects.size+' مادة.':'تم التفريغ محليًا، لكن تعذرت المزامنة مع الخادم.';
+ }finally{button.disabled=false}}
 let editing=null;
 const tick=(id,list)=>$(id).querySelectorAll('input').forEach(i=>i.checked=list.includes(+i.value));
 function editTeacher(t){editing=t.n;$('an').value=t.n;tick('asubs',t.s);tick('acls',t.c);$('asave').textContent='حفظ التعديل';$('amsg').textContent='تعدّل الآن: '+t.n+'. حدد الفصل الجديد ثم احفظ.';$('an').scrollIntoView({block:'center'})}
@@ -776,7 +822,7 @@ function drawManagerStudents(box){
   const q=search.value.trim();
   const rows=studentRows.filter(r=>(cls==='all'||r.c===+cls)&&( !q||r.name.includes(q)));
   const wrap=el('div','scroll'),tb=el('table');tb.className='manager-student-table';
-  const hr=el('tr');['م','اسم الطالب','الفصل',...allSubs.map(s=>subs[s]),'المجموع العام','التقدير'].forEach(text=>hr.append(el('th','',text)));tb.append(hr);
+  const hr=el('tr');['م','اسم الطالب','الفصل',...allSubs.map(s=>subs[s]),'المجموع العام'].forEach(text=>hr.append(el('th','',text)));tb.append(hr);
   rows.forEach((r,rowIndex)=>{
    const tr=el('tr');
    tr.append(el('td','',rowIndex+1),el('td','',r.name),el('td','',r.c+'/1'));
@@ -791,7 +837,7 @@ function drawManagerStudents(box){
     }
     tr.append(td);
    });
-   tr.append(el('td','',count?String(Math.round(numeric*100)/100):'—'),el('td','',count?gradeFor(numeric/count,100):'—'));
+   tr.append(el('td','',count?String(Math.round(numeric*100)/100):'—'));
    tb.append(tr);
   });
   if(!rows.length){wrap.append(el('div','line','لا توجد أسماء طلاب تطابق البحث المحدد.'))}else{wrap.append(tb)}
@@ -809,10 +855,10 @@ function detail(box,c,s){box.textContent='';
   const x=stat(c,s,t),k=colsFor(c,s,t),sh=db[sheetKey(c,s,t)],names=generalNames(c);
   head2(box,'المعلم: '+t.n+' — '+ST[x.st]+' ('+x.done+' من '+x.n+')');
   const w=el('div','scroll'),tb=el('table'),hr=el('tr');
-  ['الطالب',...k.map(a=>a[0]),'المجموع','التقدير'].forEach(text=>hr.append(el('th','',text)));tb.append(hr);
+  ['الطالب',...k.map(a=>a[0]),'المجموع'].forEach(text=>hr.append(el('th','',text)));tb.append(hr);
   names.forEach((name,i)=>{const v=k.map((a,j)=>sh?.g?.[i]?.[j]||''),tr=el('tr');
    const tot=v.every(a=>a==='غ')?'غ':v.some(a=>a!=='')?v.reduce((a,b)=>a+(+b||0),0):'—';
-   [name,...v.map(a=>a||'—'),tot,gradeFor(tot,k.reduce((a,b)=>a+b[1],0))].forEach(text=>tr.append(el('td','',text)));tb.append(tr)});
+   [name,...v.map(a=>a||'—'),tot].forEach(text=>tr.append(el('td','',text)));tb.append(tr)});
   w.append(tb);box.append(w);
  });
  box.scrollIntoView({block:'nearest'})}
@@ -925,37 +971,54 @@ $('schoolSelect').onchange=async ()=>{
  showSchool(false);
 };
 let publicSchoolDb=null;
+let studentSchoolLoadToken=0;
 async function refreshStudentPortal(){
- const schools=await apiSchools();
- $('studentSchool').innerHTML='<option value="">اختر المدرسة</option>'+schools.map(s=>`<option value="${s.id}">${s.sch||'مدرسة'} — ${s.level||'مرحلة غير محددة'} — ${s.adm||''}</option>`).join('');
- if(schoolKey(db.school||{}))$('studentSchool').value=schoolKey(db.school||{});
- $('studentClass').innerHTML='<option value="">اختر الصف</option>';
- $('studentName').innerHTML='<option value="">اختر اسم الطالب</option>';
- $('studentGrades').textContent='';
+ const schools=await apiSchools(),activeId=db.school?schoolKey(db.school):'';
+ if(activeId&&!schools.some(s=>s.id===activeId))schools.unshift({id:activeId,...db.school});
+ $('studentSchool').replaceChildren(new Option('اختر المدرسة',''));
+ schools.forEach(s=>$('studentSchool').add(new Option(`${s.sch||'مدرسة'} — ${s.level||'مرحلة غير محددة'} — ${s.adm||''}`,s.id)));
+ $('studentSchool').value=activeId;
+ $('studentGrades').textContent='';$('studentMsg').textContent='';
+ if(activeId)await loadStudentSchool(activeId);else{studentSchoolLoadToken++;resetStudentClass()}
 }
-$('studentSchool').onchange=async ()=>{
- const id=$('studentSchool').value;
- if(!id){publicSchoolDb=null;$('studentClass').innerHTML='<option value="">اختر الصف</option>';return}
- publicSchoolDb=await apiSchool(id)||normalizeSchoolDb({});
- const classes=[];
- publicSchoolDb.teachers?.forEach(t=>{
-  (t.c||[]).forEach(c=>{if(!classes.includes(c))classes.push(c)});
+function resetStudentClass(){publicSchoolDb=null;$('studentClass').replaceChildren(new Option('اختر الصف',''));$('studentName').replaceChildren(new Option('اختر اسم الطالب',''))}
+$('studentSchool').onchange=()=>loadStudentSchool($('studentSchool').value);
+async function loadStudentSchool(id){
+ const loadToken=++studentSchoolLoadToken;
+ $('studentGrades').textContent='';$('studentMsg').textContent='';
+ $('studentClass').replaceChildren(new Option('اختر الصف',''));$('studentName').replaceChildren(new Option('اختر اسم الطالب',''));
+ if(!id){resetStudentClass();return}
+ $('studentMsg').textContent='جارٍ تحميل بيانات المدرسة...';
+ let data=await apiSchool(id);
+ if(loadToken!==studentSchoolLoadToken)return;
+ if(!data&&db.school&&id===schoolKey(db.school))data=db;
+ if(!data){try{data=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null')}catch(e){$('studentMsg').textContent='تعذر قراءة بيانات المدرسة المحفوظة.';return}}
+ if(!data){publicSchoolDb=null;$('studentMsg').textContent='لا توجد بيانات محفوظة لهذه المدرسة.';return}
+ publicSchoolDb=normalizeSchoolDb(data);
+ const classes=allCls.filter(c=>{
+  const hasSharedNames=(publicSchoolDb['n'+c]||[]).some(Boolean);
+  const hasTeacherNames=Object.keys(publicSchoolDb).some(k=>k.startsWith(`n${c}-t-`)&&(publicSchoolDb[k]||[]).some(Boolean));
+  const assigned=publicSchoolDb.teachers?.some(t=>(t.c||[]).includes(c));
+  return hasSharedNames||hasTeacherNames||assigned;
  });
- allCls.forEach(c=>{if(!classes.includes(c)&&Object.keys(publicSchoolDb).some(k=>k.startsWith(`n${c}-t-`)))classes.push(c)});
- $('studentClass').innerHTML='<option value="">اختر الصف</option>'+classes.map(c=>`<option value="${c}">فصل ${c}/1</option>`).join('');
- refreshStudentNames();
-};
+ classes.forEach(c=>$('studentClass').add(new Option('فصل '+c+'/1',c)));
+ if(!classes.length){$('studentMsg').textContent='لا توجد فصول أو أسماء طلاب مسجلة في هذه المدرسة.';return}
+ $('studentClass').value=String(classes[0]);refreshStudentNames();
+}
 $('studentClass').onchange=()=>refreshStudentNames();
 function refreshStudentNames(){
  const cls=+$('studentClass').value;
- if(!publicSchoolDb||!cls){$('studentName').innerHTML='<option value="">اختر اسم الطالب</option>';return}
+ $('studentGrades').textContent='';
+ if(!publicSchoolDb||!cls){$('studentName').replaceChildren(new Option('اختر اسم الطالب',''));return}
  const names=[];
  publicSchoolDb['n'+cls]?.forEach(name=>{if(name&&!names.includes(name))names.push(name)});
  Object.keys(publicSchoolDb).forEach(k=>{
   const m=k.match(new RegExp(`^n${cls}-t-(.+)$`));
   if(m) (publicSchoolDb[k]||[]).forEach(name=>{if(name&&!names.includes(name))names.push(name)});
  });
- $('studentName').innerHTML='<option value="">اختر اسم الطالب</option>'+names.map(name=>`<option value="${name}">${name}</option>`).join('');
+ $('studentName').replaceChildren(new Option(names.length?'اختر اسم الطالب':'لا يوجد طلاب بهذا الفصل',''));
+ names.forEach(name=>$('studentName').add(new Option(name,name)));
+ $('studentMsg').textContent=names.length?'تم تحميل طلاب الفصل. اختر اسمك لعرض الدرجات.':'لا توجد أسماء طلاب مسجلة في هذا الفصل.';
 }
 $('studentView').onclick=()=>{
  const name=$('studentName').value,cls=+$('studentClass').value;
@@ -971,12 +1034,12 @@ $('studentView').onclick=()=>{
    const k=sheet?.tot?[['المجموع', (publicSchoolDb['c'+s]||((s>8)?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]])).reduce((a,x)=>a+x[1],0)]]:(publicSchoolDb['c'+s]||((s>8)?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]));
    const vals=(sheet.g?.[index]||[]);
    const sum=vals.reduce((a,v)=>a+(Number(v)||0),0);
-   rows.push([subs[s],vals.map((v,i)=>`${k[i]?.[0]||''}: ${v||'—'}`).join(' | ')||'لم تسجل درجات',sum,gradeFor(sum,k.reduce((a,x)=>a+x[1],0))]);
+   rows.push([subs[s],vals.map((v,i)=>`${k[i]?.[0]||''}: ${v||'—'}`).join(' | ')||'لم تسجل درجات',sum]);
   });
  });
  if(!rows.length){$('studentGrades').innerHTML='<div class="note">لا توجد درجات مرسلة لهذا الطالب بعد.</div>';return}
  $('studentMsg').textContent='تم العثور على الدرجات المرسلة.';
- $('studentGrades').innerHTML='<div class="scroll"><table><thead><tr><th>المادة</th><th>تفاصيل الدرجات</th><th>المجموع</th><th>التقدير</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')+'</tbody></table></div>';
+ $('studentGrades').innerHTML='<div class="scroll"><table><thead><tr><th>المادة</th><th>تفاصيل الدرجات</th><th>المجموع</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody></table></div>';
 };
 $('ssave').onclick=async ()=>{
  const d={};SF.forEach(k=>d[k]=$('s_'+k).value.trim());
@@ -1018,9 +1081,10 @@ setInterval(async ()=>{
 function dirTitle(v){let x=v.trim().replace(/^(ال)?مديرية\s*/,'');const full=/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/.test(x);x=x.replace(/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/,'');x=x.replace(full?/^ب\s*ـ?\s*/:/^ب(ـ|\s+|(?=ال))\s*/,'');return 'مديرية التربية والتعليم ب'+x}
 function admTitle(v){return 'إدارة '+v.trim().replace(/^(ال)?[إا]دارة\s*/,'').replace(/\s*(ال)?تعليمية$/,'')+' التعليمية'}
 async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(out).textContent=t};say('جارٍ تجهيز الملف...');
- try{const wb=new ExcelJS.Workbook(),school=db.school||{};
+ try{if(typeof ExcelJS==='undefined')throw new Error('مكتبة Excel غير محملة. تحقق من الاتصال بالإنترنت.');
+ const wb=new ExcelJS.Workbook(),school=db.school||{};
  for(const [c,s] of pairs){const k=colsFor(c,s,selectedTeacher),sh=db[sheetKey(c,s,selectedTeacher)],tot=!!sh?.tot,N2=generalNames(c).length||0;
-  const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')','التقدير'],n=heads.length;
+  const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')'],n=heads.length;
   const ws=wb.addWorksheet((c+'-1 '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
   ws.columns=heads.map((h,i)=>({width:i===0?5:tot?[0,44,18,22][i]:i===1?30:n>6?11.5:15}));
   const thin={style:'thin'},box={top:thin,left:thin,bottom:thin,right:thin},mid={horizontal:'center',vertical:'middle',wrapText:true,readingOrder:'rtl'};
@@ -1046,7 +1110,7 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
  const data=new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
  if(window.claude?.use){const d=await claude.use('downloads');if(!d)return say('التنزيل غير متاح هنا. افتح ملف البرنامج المحفوظ على جهازك وصدّر منه.');await d.save({filename,data})}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}
- say('تم تجهيز الملف.')}catch(e){say(e?.code==='declined'?'أُلغي التنزيل.':'تعذر التصدير. حاول مرة أخرى.')}}
+ say('تم تجهيز الملف.')}catch(e){say(e?.code==='declined'?'أُلغي التنزيل.':(e?.message&&e.message.includes('مكتبة Excel')?e.message:'تعذر التصدير. حاول مرة أخرى.'))}}
 $('xc').add(new Option('كل الفصول','all'));allCls.forEach(c=>$('xc').add(new Option('فصل '+c+'/1',c)));
 $('xs').add(new Option('كل المواد','all'));allSubs.forEach(s=>$('xs').add(new Option(subs[s],s)));$('xc').value=1;
 function refreshTeacherReport(){

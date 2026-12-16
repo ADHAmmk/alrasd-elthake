@@ -14,7 +14,7 @@
 .main{margin-right:270px;width:calc(100% - 270px);padding:25px 30px 40px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}
 .breadcrumb{color:var(--muted);font-size:13px}.top-actions{display:flex;align-items:center;gap:10px}
-.demo{background:#fff7df;color:#87671c;border:1px solid #ead9a4;border-radius:30px;padding:8px 13px;font-size:12px}
+.server-badge{background:#fff7df;color:#87671c;border:1px solid #ead9a4;border-radius:30px;padding:8px 13px;font-size:12px}
 .profile{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:30px;font-size:12px}
 .avatar{width:29px;height:29px;background:#e8eef6;color:var(--navy);border-radius:50%;display:grid;place-items:center;font-weight:bold}
 .page-title{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 0 22px;gap:12px}
@@ -115,8 +115,8 @@ body.pad .main{padding-bottom:280px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:12px}.legend span{border-radius:20px;padding:4px 10px}
 .line{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:13px}.line progress{width:100%;accent-color:#0e8f72}
 @media(max-width:680px){.tiles{grid-template-columns:1fr 1fr}}
-.credit{display:grid;gap:3px;text-align:center;margin:0 auto 10px;padding:10px;border:1px solid #c6a24a;border-radius:12px;font-size:12px;line-height:1.7}.credit b{font-size:14px}.footer .credit{background:#fff;color:#102b4e}#start footer .credit{color:#e2c879}
-#quick::after{content:"فكرة وتصميم السيد/ سالم حسين — أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين — 01014435114";display:block;max-width:520px;margin:18px auto 0;text-align:center;font-size:11px;line-height:1.8;color:#5d6b7e}
+.credit{display:grid;gap:3px;text-align:center;margin:0 auto 10px;padding:10px;border:1px solid #c6a24a;border-radius:12px;font-size:12px;line-height:1.7}.credit b{font-size:inherit;font-weight:normal;color:inherit}.footer .credit{background:#fff;color:#102b4e}#start footer .credit{color:#e2c879}
+#quick::after{content:"المصمم والمطور: الطالب/ أدهم محمد ابراهيم — فكرة وتصميم السيد/ سالم حسين — أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين — 01014435114\A01013984024";display:block;max-width:520px;margin:18px auto 0;text-align:center;font-size:11px;line-height:1.8;color:#5d6b7e;white-space:pre-line}
 .mode{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mode button{flex:1;font:bold 13px Tahoma;padding:11px 6px;border:2px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer}.mode button[aria-pressed="true"]{background:var(--navy);color:#fff}.mode small{width:100%;color:var(--muted)}
 .qtyped{font-size:40px;font-weight:bold;text-align:center;color:var(--navy);margin-top:8px}.qok{width:100%;font-size:20px;padding:14px;margin-bottom:10px}
 #xone{width:100%;margin-top:8px}.row{flex-wrap:wrap}
