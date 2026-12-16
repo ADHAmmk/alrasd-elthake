@@ -18,7 +18,7 @@
 تحتاج نسخة Vercel إلى وظائف API الموجودة في مجلد `api` وقاعدة Upstash Redis دائمة؛ لا تعتمد على `data/schools.json` في Vercel لأن ملفات الخادم هناك ليست تخزينًا دائمًا.
 
 1. اربط مشروع Vercel بقاعدة Upstash Redis من لوحة Vercel.
-2. تأكد من إضافة متغيري البيئة `UPSTASH_REDIS_REST_URL` و`UPSTASH_REDIS_REST_TOKEN` لبيئة Production.
+2. تأكد من إضافة متغيري البيئة `KV_REST_API_URL` و`KV_REST_API_TOKEN` لبيئة Production؛ تكامل Vercel مع Upstash ينشئهما تلقائيًا. تقبل وظائف الموقع هذين الاسمين أو `UPSTASH_REDIS_REST_URL` و`UPSTASH_REDIS_REST_TOKEN`.
 3. انشر آخر تغييرات المشروع مجددًا.
 4. افتح `https://alrasd-elthake.vercel.app/api/schools`؛ يجب أن يعرض JSON مثل `[]` بدل صفحة HTML.
 
