@@ -4,7 +4,7 @@
 
 
 <style>
-  #start{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(circle at 50% 0,#1f4a80,#0b1f3a 70%);color:#fff;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex}.st-in{margin:auto;width:100%;max-width:460px}.st-in p{margin:0}.st-min{font-weight:bold;color:#e2c879;font-size:15px}#start .logo{width:74px;height:74px;font-size:40px;border-radius:22px;margin:16px auto 10px}#start h1{font-size:30px;margin:0 0 6px}.st-sub{color:#cbd9ee;font-size:14px}.st-card{background:#fff;color:#1d2b3b;border-radius:16px;border-top:5px solid #c6a24a;margin:18px 0;padding:14px 16px}.st-card h2{font-size:15px;color:#102b4e;margin:0 0 6px}.st-card dl{margin:0}.st-card dl div{padding:9px 0;border-top:1px solid #e3e9f0}.st-card dt{font-size:12px;color:#718096;margin-bottom:3px}.st-card dd{margin:0;font-size:16px;font-weight:bold}.st-card label{display:grid;gap:4px;text-align:right;font-size:12px;color:#718096;margin-top:9px}.st-card input{width:100%;font:bold 15px Tahoma;text-align:center;color:#14263d;background:#fff;border:1px solid #c9d3df;border-radius:9px;padding:10px}.st-card input[readonly]{border-color:transparent;border-bottom-color:#e3e9f0;border-radius:0}#ssave,#sedit{width:100%;margin-top:12px;border-radius:9px;padding:11px;font:14px Tahoma;cursor:pointer;border:1px solid #102b4e;background:#102b4e;color:#fff}#sedit{background:#fff;color:#102b4e}#smsg{font-size:12px;color:#b3261e;margin-top:6px}#enter{width:100%;border:0;border-radius:13px;padding:15px;font:bold 18px Tahoma;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;cursor:pointer}.st-hint{font-size:12px;color:#cbd9ee;margin-top:8px!important}#start footer{margin-top:20px;font-size:13px}#start footer small{display:block;color:#9eb0c5;margin-top:5px}
+  #start{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(circle at 50% 0,#1f4a80,#0b1f3a 70%);color:#fff;text-align:center;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex}.st-in{margin:auto;width:100%;max-width:460px}.st-in p{margin:0}.st-min{font-weight:bold;color:#e2c879;font-size:15px}#start .logo{width:74px;height:74px;font-size:40px;border-radius:22px;margin:16px auto 10px}#start h1{font-size:30px;margin:0 0 6px}.st-sub{color:#cbd9ee;font-size:14px}.st-card{background:#fff;color:#1d2b3b;border-radius:16px;border-top:5px solid #c6a24a;margin:18px 0;padding:14px 16px}.st-card h2{font-size:15px;color:#102b4e;margin:0 0 6px}.st-card dl{margin:0}.st-card dl div{padding:9px 0;border-top:1px solid #e3e9f0}.st-card dt{font-size:12px;color:#718096;margin-bottom:3px}.st-card dd{margin:0;font-size:16px;font-weight:bold}.st-card label{display:grid;gap:4px;text-align:right;font-size:12px;color:#718096;margin-top:9px}  .st-card input,.st-card select{width:100%;font:bold 15px Tahoma;text-align:center;color:#14263d;background:#fff;border:1px solid #c9d3df;border-radius:9px;padding:10px}.st-card input[readonly],.st-card select:disabled{border-color:transparent;border-bottom-color:#e3e9f0;border-radius:0;opacity:1}#ssave,#sedit{width:100%;margin-top:12px;border-radius:9px;padding:11px;font:14px Tahoma;cursor:pointer;border:1px solid #102b4e;background:#102b4e;color:#fff}#sedit{background:#fff;color:#102b4e}#smsg{font-size:12px;color:#b3261e;margin-top:6px}#enter{width:100%;border:0;border-radius:13px;padding:15px;font:bold 18px Tahoma;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;cursor:pointer}.st-hint{font-size:12px;color:#cbd9ee;margin-top:8px!important}#start footer{margin-top:20px;font-size:13px}#start footer small{display:block;color:#9eb0c5;margin-top:5px}
 :root{color-scheme:light}
 :root{--navy:#102b4e;--navy2:#173d68;--gold:#c6a24a;--gold2:#e2c879;--bg:#f3f6fa;--ink:#1d2b3b;--muted:#718096;--line:#e3e9f0;--white:#fff;--green:#18865b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
@@ -53,6 +53,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:13px 10px
 .pill{background:#eef5f1;color:var(--green);padding:5px 9px;border-radius:20px;font-size:11px}
 .note{background:#fff9e9;border:1px solid #f0e2b9;color:#765d22;border-radius:10px;padding:12px 14px;font-size:12px;line-height:1.8;margin-top:15px}
 .footer{text-align:center;color:#8491a1;font-size:11px;margin:30px 0 0}
+.sync-status{background:#fff7df;color:#765d22;border:1px solid #ead9a4;border-radius:9px;padding:9px 12px;margin:0 0 16px;font-size:12px}
+.sync-status[data-state="online"]{background:#eef5f1;color:#0b5c40;border-color:#b9dccb}
+.sync-status[data-state="offline"]{background:#fdecea;color:#b3261e;border-color:#f1b8b3}
 @media(max-width:1000px){.sidebar{width:225px}.main{margin-right:225px;width:calc(100% - 225px);padding:20px}.stats{grid-template-columns:repeat(2,1fr)}.sections{grid-template-columns:1fr}}
 @media(max-width:680px){.sidebar{position:relative;width:100%;bottom:auto}.app{display:block}.brand{padding-bottom:12px}.nav{display:grid;grid-template-columns:1fr 1fr}.nav-title,.side-foot{display:none}.main{margin:0;width:100%;padding:18px}.topbar{align-items:flex-start}.quick-grid{grid-template-columns:1fr 1fr}.page-title{align-items:flex-start;flex-direction:column}}
 
@@ -134,7 +137,7 @@ body.pad .main{padding-bottom:280px}
 #xone{width:100%;margin-top:8px}.row{flex-wrap:wrap}
 
 </style>
-<div id="start" dir="rtl"><div class="st-in"><p class="st-min">وزارة التربية والتعليم والتعليم الفني</p><div class="logo"><img style="height: 70px; object-fit: cover; border-radius: 22px;" src="WhatsApp Image 2026-12-14 at 5.39.06 PM.jpeg" alt=""></div><h1>برنامج الرصد الذكي</h1><p class="st-sub">منظومة إدارة ورصد درجات الطلاب</p><div class="st-card"><h2>بيانات المؤسسة التعليمية</h2><label>فتح مدرسة محفوظة<select id="schoolSelect"><option value="">مدرسة جديدة</option></select></label><label>المديرية التعليمية<input id="s_dir" autocomplete="off"></label><label>الإدارة التعليمية<input id="s_adm" autocomplete="off"></label><label>اسم المدرسة<input id="s_sch" autocomplete="off"></label><label>مدير المدرسة<input id="s_head" autocomplete="off"></label><button id="ssave">حفظ وفتح بيانات المدرسة</button><button id="sedit">تعديل بيانات المدرسة</button><div id="smsg" role="status"></div></div><button id="enter">دخول إلى البرنامج</button><p class="st-hint">كل مدرسة تستعمل بياناتها الخاصة فقط</p><footer><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية<small>تصميم تجريبي قابل للتعديل</small></footer></div></div>
+<div id="start" dir="rtl"><div class="st-in"><p class="st-min">وزارة التربية والتعليم والتعليم الفني</p><div class="logo"><img style="height: 70px; object-fit: cover; border-radius: 22px;" src="WhatsApp Image 2026-12-14 at 5.39.06 PM.jpeg" alt=""></div><h1>برنامج الرصد الذكي</h1><p class="st-sub">منظومة إدارة ورصد درجات الطلاب</p><div class="st-card"><h2>بيانات المؤسسة التعليمية</h2><label>فتح مدرسة محفوظة<select id="schoolSelect"><option value="">مدرسة جديدة</option></select></label><label>المديرية التعليمية<input id="s_dir" autocomplete="off"></label><label>الإدارة التعليمية<input id="s_adm" autocomplete="off"></label><label>اسم المدرسة<input id="s_sch" list="schoolDirectory" autocomplete="off"><datalist id="schoolDirectory"></datalist></label><label>المرحلة التعليمية<select id="s_level"><option value="">اختر المرحلة</option><option value="ابتدائي">ابتدائي</option><option value="إعدادي">إعدادي</option><option value="ثانوي">ثانوي</option></select></label><label>مدير المدرسة<input id="s_head" autocomplete="off"></label><button id="ssave">حفظ وفتح بيانات المدرسة</button><button id="sedit">تعديل بيانات المدرسة</button><div id="smsg" role="status"></div></div><button id="enter">دخول إلى البرنامج</button><p class="st-hint">بيانات كل مدرسة مشتركة بين مستخدمي رابط الخادم نفسه.</p><footer><div class="credit"><b>فكرة وتصميم السيد/ سالم حسين</b><span>أخصائي تطوير تكنولوجي بمدرسة السادات الثانوية بنين</span><span dir="ltr">01014435114</span></div>إهداء مدرسة السادات الثانوية<small>تصميم تجريبي قابل للتعديل</small></footer></div></div>
 <div dir="rtl" lang="ar" style="text-align:right">
 <div class="app">
 <aside class="sidebar">
@@ -155,6 +158,7 @@ body.pad .main{padding-bottom:280px}
     <div class="breadcrumb">برنامج الرصد الذكي　/　<span id="crumb">الرئيسية</span></div>
     <div class="top-actions"><span class="demo">● وضع تجريبي</span><div class="profile"><span class="avatar">م</span>مسؤول البرنامج</div></div>
   </div>
+  <div id="syncStatus" class="sync-status" role="status">جارٍ الاتصال بالخادم...</div>
   <section class="content-page dashboard active" id="dashboard">
     <div class="page-title"><div><h2>مرحبًا بك في برنامج الرصد الذكي</h2><p>منصة موحدة لإدارة أعمال الرصد والمتابعة المدرسية.</p></div></div>
     <div class="sections">
@@ -242,16 +246,50 @@ for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
 subs.forEach((s,i)=>$('sub').add(new Option(s,i)));
 const SCHOOL_REGISTRY_KEY='rasd1:schools';
 const ACTIVE_SCHOOL_KEY='rasd1:activeSchool';
+function setSyncStatus(message,online=false){
+ const status=$('syncStatus');
+ status.textContent=message;
+ status.dataset.state=online?'online':'offline';
+}
 async function apiSchools(){
- try{const r=await fetch('/api/schools',{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
- return [];
+ try{
+  const r=await fetch('/api/schools',{cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const schools=await r.json();
+  if(!Array.isArray(schools))throw new Error('Invalid school list');
+  setSyncStatus('متصل بالخادم — بيانات المدارس مشتركة بين الأجهزة.',true);
+  return schools;
+ }catch(e){
+  setSyncStatus('غير متصل بالخادم — أي بيانات تحفظها الآن ستبقى على هذا الجهاز فقط.');
+  return [];
+ }
 }
 async function apiSchool(id){
- try{const r=await fetch('/api/school/'+encodeURIComponent(id),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
- return null;
+ try{
+  const r=await fetch('/api/school/'+encodeURIComponent(id),{cache:'no-store'});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const school=await r.json();
+  if(!school||typeof school!=='object'||Array.isArray(school))throw new Error('Invalid school data');
+  setSyncStatus('متصل بالخادم — بيانات المدارس مشتركة بين الأجهزة.',true);
+  return school;
+ }catch(e){
+  setSyncStatus('غير متصل بالخادم — أي بيانات تحفظها الآن ستبقى على هذا الجهاز فقط.');
+  return null;
+ }
 }
 async function apiSaveSchool(id,data){
- try{const r=await fetch('/api/school/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});return r.ok}catch(e){return false}
+ try{
+  const r=await fetch('/api/school/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const result=await r.json();
+  if(!result?.ok)throw new Error('Invalid save response');
+  setSyncStatus('تمت مزامنة التعديلات مع الخادم، ويمكن لباقي الأجهزة رؤيتها.',true);
+  return true;
+ }catch(e){
+  setSyncStatus('تعذرت المزامنة — التعديلات محفوظة على هذا الجهاز فقط، ولن تظهر لباقي الأجهزة.');
+  return false;
+ }
 }
 const schoolKey=d=>[d?.dir,d?.adm,d?.sch].map(x=>String(x||'').trim().toLowerCase().replace(/\s+/g,'_')).filter(Boolean).join('__')||'school_default';
 const schoolStorageKey=id=>`rasd1:school:${encodeURIComponent(id)}`;
@@ -259,6 +297,7 @@ function normalizeSchoolDb(raw){
  raw=raw||{};
  if(!Array.isArray(raw.teachers))raw.teachers=[];
  raw.teachers.forEach((t,i)=>{if(!t.id)t.id='t_'+(i+1)+'_'+Date.now()});
+ if(raw.school&&!raw.school.level)raw.school.level='ثانوي';
  raw.apin='121212';
  if(!raw.ver||raw.ver!==2){Object.keys(raw).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete raw[k]});raw.ver=2}
  return raw;
@@ -279,18 +318,26 @@ try{
 }catch(e){db=normalizeSchoolDb({})}
 if(db.ver!==2){Object.keys(db).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete db[k]});db.ver=2}
 Object.keys(db).forEach(k=>{const m=k.match(/^\d+-(\d+)$/),s=db[k];if(!m||!s.a)return;const n=db['c'+m[1]]?.length||(+m[1]>8?2:4);Object.keys(s.a).forEach(i=>{if(s.a[i])s.g[i]=Array(n).fill('غ')});s.a={}});
+let pendingSave=Promise.resolve(true);
 const save=()=>{
+ if(!db.school)return Promise.resolve(false);
+ const id=schoolKey(db.school);
+ let snapshot;
  try{
-  if(!db.school)return;
-  const id=schoolKey(db.school);
+  snapshot=JSON.parse(JSON.stringify(db));
   localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
-  localStorage.setItem(schoolStorageKey(id),JSON.stringify(db));
+  localStorage.setItem(schoolStorageKey(id),JSON.stringify(snapshot));
   let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
   if(!registry.some(x=>x.id===id))registry.push({id,...db.school});
   else registry=registry.map(x=>x.id===id?{id,...db.school}:x);
   localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry));
-  apiSaveSchool(id,db);
- }catch(e){}
+ }catch(e){
+  setSyncStatus('تعذر حفظ البيانات على هذا الجهاز. تحقق من مساحة التخزين في المتصفح.');
+  return Promise.resolve(false);
+ }
+ const write=()=>apiSaveSchool(id,snapshot);
+ pendingSave=pendingSave.then(write,write);
+ return pendingSave;
 };
 const baseCols=s=>db['c'+s]||(s>8?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
 const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s).reduce((a,x)=>a+x[1],0)]]:baseCols(+s);
@@ -771,15 +818,86 @@ function detail(box,c,s){box.textContent='';
  box.scrollIntoView({block:'nearest'})}
 $('enter').onclick=()=>{if(!db.school){$('smsg').textContent='اكتب بيانات المدرسة واحفظها أولاً.';$('smsg').scrollIntoView({block:'center'});return}$('start').hidden=true;showPage('dashboard')};
 
-const SF=['dir','adm','sch','head'];
-function showSchool(edit){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.readOnly=!edit});$('ssave').hidden=!edit;$('sedit').hidden=edit;$('smsg').textContent='';
+const SF=['dir','adm','sch','level','head'];
+const FEATURED_SCHOOL='مدرسة السادات الثانوية للبنين';
+const SCHOOL_DIRECTORY={
+ 'ابتدائي':[
+  'مدرسة أبو بكر الصديق الابتدائية المشتركة (الحوال)',
+  'مدرسة أبو قراميط الابتدائية (أبو قراميط)',
+  'مدرسة أحمد كامل السيد الابتدائية (برقين)',
+  'مدرسة أحمد لطفي السيد الابتدائية (برقين)',
+  'مدرسة أحمد همام الابتدائية (التمد الحجر)',
+  'مدرسة الاتحاد الابتدائية (قرية السلام)',
+  'مدرسة البرجاس الابتدائية (السنبلاوين)',
+  'مدرسة البستان الابتدائية (السنبلاوين)',
+  'مدرسة البكارية الابتدائية (البكارية - كفر العزاوي)',
+  'مدرسة البلامون الابتدائية المشتركة (البلامون)',
+  'مدرسة الشهيد أحمد محمد منصور الابتدائية (السرسى)',
+  'مدرسة الشهيد السيد طلبة رسلان الابتدائية (قرية ديو الوسطى)',
+  'مدرسة الشهيد المغاوري الابتدائية (السنبلاوين)',
+  'مدرسة الشهيد حمدي الحنفي الابتدائية (طنبارة)',
+  'مدرسة الشهيد زغلول عبد المعطي الابتدائية (منشأة هلال)',
+  'مدرسة الشهيد سعيد برهان الوشي الابتدائية (التمد الحجر)',
+  'مدرسة الشهيد ماهر الشريف الابتدائية (شبرا قبالة)',
+  'مدرسة الشهيد محمد أحمد الليثي الابتدائية (طهواي)',
+  'مدرسة الشهيد محمد الشقري الابتدائية (السنبلاوين)',
+  'مدرسة الشهيد محمد عبد السلام الابتدائية (الزهايرة)',
+  'مدرسة الشهيد محمد محيي الدين العجمي الابتدائية (كفر ميت غراب)',
+  'مدرسة الشيخ طلبة صقر الابتدائية (قرية الحصاينة)'
+ ],
+ 'إعدادي':[
+  'مدرسة أبو قراميط الإعدادية (أبو قراميط)',
+  'مدرسة أحمد يوسف الإعدادية (الحصوة)',
+  'مدرسة الأورمان الإعدادية المشتركة (الأورمان)',
+  'مدرسة البشنيني الإعدادية (قرية البشنيني)',
+  'مدرسة البكارية الإعدادية (البكارية)',
+  'مدرسة البلامون الإعدادية (البلامون)',
+  'مدرسة السلام الإعدادية بنين (السنبلاوين)',
+  'مدرسة السنبلاوين الإعدادية الحديثة بنات (السنبلاوين)',
+  'مدرسة السنبلاوين الإعدادية بنين (السنبلاوين)',
+  'مدرسة السيدة نسيم الإعدادية (القنان)',
+  'مدرسة الشهيد خالد سعد خطاب الإعدادية (السرسى)',
+  'مدرسة الشهيد زين العابدين الزمزمي الإعدادية بنين (البستان)',
+  'مدرسة كفر سعد الإعدادية بنين (كفر سعد)'
+ ],
+ 'ثانوي':[
+  'مدرسة السادات الثانوية للبنين',
+  'مدرسة أحمد لطفي السيد الثانوية بنين (السنبلاوين)',
+  'مدرسة الأورمان الثانوية الفنية بنات (الأورمان)',
+  'مدرسة البلامون الثانوية المشتركة (البلامون)',
+  'مدرسة السنبلاوين الثانوية الزراعية (السنبلاوين)',
+  'مدرسة السنبلاوين الثانوية بنات (السنبلاوين)',
+  'مدرسة عقبة بن نافع الثانوية بنين (السنبلاوين)',
+  'مدرسة السنبلاوين الثانوية التجريبية للغات',
+  'مدرسة اللغات التجريبية المتكاملة (السنبلاوين)'
+ ]
+};
+const SCHOOL_DIRECTORY_ENTRIES=Object.entries(SCHOOL_DIRECTORY).reduce((entries,[level,names])=>{
+ names.forEach(sch=>entries.push({id:schoolKey({dir:'الدقهلية',adm:'إدارة السنبلاوين التعليمية',sch}),dir:'الدقهلية',adm:'إدارة السنبلاوين التعليمية',sch,level,important:sch===FEATURED_SCHOOL}));
+ return entries;
+},[]).sort((a,b)=>Number(b.important)-Number(a.important));
+function refreshSchoolSuggestions(){
+ const directory=$('schoolDirectory');
+ directory.replaceChildren(...(SCHOOL_DIRECTORY[$('s_level').value]||[]).map(name=>{const option=document.createElement('option');option.value=name;return option}));
+}
+$('s_level').onchange=refreshSchoolSuggestions;
+function showSchool(edit){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';if(k==='level')i.disabled=!edit;else i.readOnly=!edit});refreshSchoolSuggestions();$('ssave').hidden=!edit;$('sedit').hidden=edit;$('smsg').textContent='';
  document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم'}
 async function refreshSchoolSelect(){
  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
  const serverRegistry=await apiSchools();
  if(serverRegistry.length)registry=serverRegistry;
+ registry.sort((a,b)=>Number(b.sch===FEATURED_SCHOOL)-Number(a.sch===FEATURED_SCHOOL));
  try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
- $('schoolSelect').innerHTML='<option value="">مدرسة جديدة</option>'+registry.map(s=>`<option value="${s.id}">${s.sch||'مدرسة'} — ${s.adm||''}</option>`).join('');
+ const select=$('schoolSelect');
+ select.innerHTML='';
+ select.add(new Option('مدرسة جديدة',''));
+ registry.forEach(s=>select.add(new Option(`${s.sch===FEATURED_SCHOOL?'⭐ الأهم — ':''}${s.sch||'مدرسة'} — ${s.level||'مرحلة غير محددة'} — ${s.adm||''}`,s.id)));
+ const existingIds=new Set(registry.map(s=>s.id));
+ const suggestions=document.createElement('optgroup');
+ suggestions.label='مدارس إدارة السنبلاوين — اختر لتسجيلها';
+ SCHOOL_DIRECTORY_ENTRIES.filter(s=>!existingIds.has(s.id)).forEach(s=>suggestions.appendChild(new Option(`${s.important?'⭐ الأهم — ':''}${s.sch} — ${s.level}`,s.id)));
+ if(suggestions.childElementCount)select.appendChild(suggestions);
  const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(active) $('schoolSelect').value=active;
 }
@@ -790,7 +908,17 @@ $('schoolSelect').onchange=async ()=>{
  }
  let raw=await apiSchool(id);
  if(!raw)raw=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
- if(!raw)return;
+ if(!raw){
+  const suggested=SCHOOL_DIRECTORY_ENTRIES.find(s=>s.id===id);
+  if(!suggested)return;
+  db=normalizeSchoolDb({});
+  role=null;
+  showSchool(true);
+  SF.forEach(k=>$('s_'+k).value=suggested[k]||'');
+  refreshSchoolSuggestions();
+  $('smsg').textContent='أكمل اسم مدير المدرسة ثم احفظ لتسجيل المدرسة ومشاركة بياناتها.';
+  return;
+ }
  db=normalizeSchoolDb(raw);
  localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
  role=null;sessionStorage.removeItem('activeTeacherId');
@@ -799,7 +927,7 @@ $('schoolSelect').onchange=async ()=>{
 let publicSchoolDb=null;
 async function refreshStudentPortal(){
  const schools=await apiSchools();
- $('studentSchool').innerHTML='<option value="">اختر المدرسة</option>'+schools.map(s=>`<option value="${s.id}">${s.sch||'مدرسة'} — ${s.adm||''}</option>`).join('');
+ $('studentSchool').innerHTML='<option value="">اختر المدرسة</option>'+schools.map(s=>`<option value="${s.id}">${s.sch||'مدرسة'} — ${s.level||'مرحلة غير محددة'} — ${s.adm||''}</option>`).join('');
  if(schoolKey(db.school||{}))$('studentSchool').value=schoolKey(db.school||{});
  $('studentClass').innerHTML='<option value="">اختر الصف</option>';
  $('studentName').innerHTML='<option value="">اختر اسم الطالب</option>';
@@ -858,8 +986,9 @@ $('ssave').onclick=async ()=>{
  if(!existing)existing=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
  if(existing){db=normalizeSchoolDb(existing);db.school=d}else db=normalizeSchoolDb({school:d});
  db.school=d;
- save();role=null;refreshSchoolSelect();$('schoolSelect').value=id;showSchool(false);
- $('smsg').textContent='تم حفظ بيانات المدرسة وفتح ملفها الخاص.';
+ const synced=await save();
+ role=null;await refreshSchoolSelect();$('schoolSelect').value=id;showSchool(false);
+ $('smsg').textContent=synced?'تم حفظ بيانات المدرسة ومشاركتها مع الأجهزة المتصلة بالخادم.':'تم الحفظ على هذا الجهاز فقط؛ شغّل الخادم وافتح الموقع من رابطه لمشاركة البيانات.';
 };
 $('sedit').onclick=()=>showSchool(true);
 refreshSchoolSelect();
@@ -869,6 +998,7 @@ async function syncActiveSchool(){
  if(!id)return;
  const serverDb=await apiSchool(id);
  if(serverDb){db=normalizeSchoolDb(serverDb);save();showSchool(!db.school)}
+ else if(db.school&&schoolKey(db.school)===id)await save();
 }
 syncActiveSchool();
 setInterval(async ()=>{
