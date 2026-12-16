@@ -73,7 +73,7 @@ const server=http.createServer(async(req,res)=>{
  if(!file){send(res,403,'Forbidden','text/plain');return}
  fs.stat(file,(err,st)=>{
   if(err||st.isDirectory()){send(res,404,'Not found','text/plain');return}
-  const ext=path.extname(file).toLower();
+  const ext=path.extname(file).toLowerCase();
   const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
   res.writeHead(200,{'Content-Type':types[ext]||'application/octet-stream','Cache-Control':'no-store'});
   fs.createReadStream(file).pipe(res);
