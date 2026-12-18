@@ -74,6 +74,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:13px 10px
 .row b{flex:1;min-width:0;font-size:14px}.row b small{display:block;font-weight:normal;color:var(--muted);font-size:12px}
 .row input{width:72px;text-align:center;font-size:20px;padding:8px 2px}
 .grade-actions{display:flex;gap:4px}.grade-actions .abs{padding:7px 9px}
+.grade-entry{display:flex;align-items:center;gap:4px;min-width:0}.grade-entry input{flex:1}
+.grade-mic{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);padding:7px;cursor:pointer;line-height:1}
+.grade-mic:disabled{opacity:.5;cursor:wait}
 #grading .section-card[aria-pressed="true"]{border:2px solid var(--gold);background:#fffdf7}
 .row.all{flex-wrap:wrap}.row.all b{flex-basis:60%}
 .cells{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:100%}.cells input{width:100%;min-width:0}
@@ -218,6 +221,578 @@ body.pad .main{padding-bottom:280px}
  #start .st-feature{min-height:auto;padding:17px}
  #start .st-school{padding:55px 16px 26px}
 }
+
+/* Modern application shell */
+:root{
+ --app-bg:#eef3f8;
+ --card-border:#dde6ef;
+ --shadow:0 14px 38px rgba(16,43,78,.09);
+ --radius:18px;
+}
+body{
+ background:
+  radial-gradient(circle at 92% 8%,rgba(198,162,74,.10),transparent 18rem),
+  linear-gradient(145deg,#edf3f8 0%,#f7f9fc 58%,#edf2f7 100%);
+}
+.app{direction:rtl}
+.sidebar{
+ width:278px;
+ background:linear-gradient(175deg,#102b4e 0%,#0b223d 58%,#07192c 100%);
+ border-left:1px solid rgba(255,255,255,.06);
+ box-shadow:-12px 0 34px rgba(7,25,44,.12);
+ z-index:10;
+}
+.sidebar:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(circle at 20% 12%,rgba(226,200,121,.10),transparent 12rem);
+}
+.brand{position:relative;z-index:1;padding:9px 8px 25px}
+.brand h1{font-size:16px}
+.brand small{color:#adbed1}
+.logo{
+ box-shadow:0 8px 22px rgba(198,162,74,.25),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.nav{position:relative;z-index:1}
+.nav button{
+ position:relative;
+ min-height:48px;
+ border:1px solid transparent;
+ transition:transform .22s ease,background .22s ease,border-color .22s ease;
+}
+.nav button:hover{transform:translateX(-4px);background:rgba(255,255,255,.10)}
+.nav button.active{
+ background:linear-gradient(90deg,rgba(226,200,121,.18),rgba(255,255,255,.08));
+ border-color:rgba(226,200,121,.16);
+ box-shadow:inset 3px 0 0 var(--gold2);
+}
+.nav-title{position:relative;z-index:1}
+.main{
+ margin-right:278px;
+ width:calc(100% - 278px);
+ max-width:1720px;
+ padding:28px 34px 48px;
+}
+.topbar{
+ min-height:58px;
+ margin:-4px 0 20px;
+ padding:8px 12px;
+ border:1px solid rgba(221,230,239,.85);
+ border-radius:15px;
+ background:rgba(255,255,255,.72);
+ box-shadow:0 8px 24px rgba(16,43,78,.05);
+ backdrop-filter:blur(14px);
+}
+.breadcrumb{padding-right:4px}
+.top-actions>*{transition:transform .2s ease}
+.top-actions>*:hover{transform:translateY(-2px)}
+.profile{
+ border-radius:12px;
+ box-shadow:0 5px 16px rgba(16,43,78,.05);
+}
+.avatar{background:linear-gradient(145deg,#e9eff7,#d8e3ef);box-shadow:inset 0 0 0 1px #fff}
+.server-badge{border-radius:12px}
+.sync-status{
+ border-radius:12px;
+ border-right:4px solid var(--gold);
+ box-shadow:0 5px 16px rgba(16,43,78,.04);
+}
+.sync-status[data-state="online"]{border-right-color:#18865b}
+.sync-status[data-state="offline"]{border-right-color:#b3261e}
+.page-title{
+ position:relative;
+ min-height:62px;
+ margin:4px 0 18px;
+ padding:10px 2px 10px 0;
+}
+.page-title h2{
+ margin-bottom:5px;
+ font-size:26px;
+ letter-spacing:-.02em;
+}
+.page-title p{color:#687a8f}
+.welcome-hero{
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:22px;
+ min-height:196px;
+ margin:0 0 16px;
+ padding:28px 32px;
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:22px;
+ color:#fff;
+ background:
+  radial-gradient(circle at 82% 20%,rgba(226,200,121,.22),transparent 11rem),
+  linear-gradient(125deg,#102b4e 0%,#173d68 66%,#1b4d7e 100%);
+ box-shadow:0 18px 45px rgba(16,43,78,.16);
+ animation:heroEnter .65s cubic-bezier(.2,.75,.25,1) both;
+}
+.welcome-hero:after{
+ content:"";
+ position:absolute;
+ width:220px;
+ height:220px;
+ left:-70px;
+ bottom:-135px;
+ border:1px solid rgba(226,200,121,.22);
+ border-radius:50%;
+ box-shadow:0 0 0 28px rgba(226,200,121,.05),0 0 0 56px rgba(226,200,121,.03);
+}
+.welcome-copy{position:relative;z-index:1;max-width:560px}
+.welcome-copy small{color:#e2c879;font-size:12px}
+.welcome-copy h2{margin:8px 0 7px;font-size:28px}
+.welcome-copy p{margin:0;color:#d4dfeb;font-size:13px;line-height:1.9}
+.welcome-metrics{
+ position:relative;
+ z-index:1;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(92px,1fr));
+ gap:8px;
+ min-width:330px;
+}
+.welcome-metrics div{
+ min-height:82px;
+ padding:14px 12px;
+ border:1px solid rgba(255,255,255,.13);
+ border-radius:13px;
+ background:rgba(255,255,255,.08);
+ backdrop-filter:blur(8px);
+}
+.welcome-metrics small{display:block;color:#bdcad8;font-size:10px}
+.welcome-metrics b{display:block;margin-top:8px;color:#fff;font-size:20px}
+.stat,.panel,.section-card,.placeholder{
+ border-color:var(--card-border);
+ border-radius:var(--radius);
+ box-shadow:var(--shadow);
+}
+.stat{
+ position:relative;
+ overflow:hidden;
+ transition:transform .22s ease,box-shadow .22s ease;
+}
+.stat:after{
+ content:"";
+ position:absolute;
+ width:70px;
+ height:70px;
+ left:-38px;
+ bottom:-42px;
+ border-radius:50%;
+ background:rgba(198,162,74,.08);
+}
+.stat:hover{transform:translateY(-4px);box-shadow:0 18px 35px rgba(16,43,78,.11)}
+.stat-icon{transition:transform .25s ease}
+.stat:hover .stat-icon{transform:rotate(-5deg) scale(1.06)}
+.sections{gap:16px}
+.section-card{
+ position:relative;
+ overflow:hidden;
+ border-top:0;
+ border:1px solid var(--card-border);
+ transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+ animation:cardEnter .45s cubic-bezier(.2,.75,.25,1) both;
+}
+.section-card:nth-child(2){animation-delay:.05s}
+.section-card:nth-child(3){animation-delay:.10s}
+.section-card:nth-child(4){animation-delay:.15s}
+.section-card:nth-child(5){animation-delay:.20s}
+.section-card:nth-child(6){animation-delay:.25s}
+.section-card:hover{
+ transform:translateY(-7px);
+ border-color:rgba(198,162,74,.55);
+ box-shadow:0 20px 42px rgba(16,43,78,.13);
+}
+.section-card:after{
+ content:"";
+ position:absolute;
+ inset:auto 0 0;
+ height:3px;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ opacity:0;
+ transform:scaleX(.4);
+ transition:.25s ease;
+}
+.section-card:hover:after{opacity:1;transform:scaleX(1)}
+.section-card.home{
+ min-height:220px;
+ border:0;
+ background:#173d68;
+}
+.section-card.home.c-admin{background:linear-gradient(145deg,#2b70c9,#102f63)}
+.section-card.home.c-teach{background:linear-gradient(145deg,#15967a,#075248)}
+.section-card.home.c-mgr{background:linear-gradient(145deg,#9659c8,#4a1b75)}
+.section-card.home .arrow{margin-top:28px}
+.section-card.home .bigico{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn{
+ min-height:42px;
+ border-radius:11px;
+ box-shadow:0 7px 18px rgba(16,43,78,.12);
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 11px 24px rgba(16,43,78,.17);filter:brightness(1.03)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98)}
+.btn.light{box-shadow:0 5px 14px rgba(16,43,78,.05)}
+.btn.gold{
+ color:#172b43;
+ background:linear-gradient(145deg,#e5c975,#c6a24a);
+ box-shadow:0 8px 20px rgba(198,162,74,.20);
+}
+input,select,textarea{
+ border-radius:10px;
+ border-color:#d7e1ea;
+ transition:border .18s ease,box-shadow .18s ease,background .18s ease;
+}
+input:focus,select:focus,textarea:focus{
+ outline:0;
+ border-color:#c6a24a;
+ box-shadow:0 0 0 3px rgba(198,162,74,.12);
+}
+.row{
+ border-radius:13px;
+ box-shadow:0 4px 12px rgba(16,43,78,.035);
+ transition:border .18s ease,transform .18s ease;
+}
+.row:focus-within{transform:translateX(-3px)}
+.panel{border-radius:16px}
+.scroll{
+ border-radius:14px;
+ box-shadow:0 8px 22px rgba(16,43,78,.05);
+}
+.scroll th{background:linear-gradient(180deg,#f8fafc,#eef3f8);color:#102b4e}
+.footer{padding-top:12px}
+.credit{border-radius:14px}
+.menu{border:1px solid rgba(255,255,255,.10);border-radius:11px}
+.content-page.active{animation:pageEnter .35s ease both}
+
+@keyframes heroEnter{
+ from{opacity:0;transform:translateY(14px) scale(.985)}
+ to{opacity:1;transform:none}
+}
+@keyframes cardEnter{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:none}
+}
+@keyframes pageEnter{
+ from{opacity:0;transform:translateY(5px)}
+ to{opacity:1;transform:none}
+}
+
+@media(max-width:1000px){
+ .sidebar{width:225px}
+ .main{margin-right:225px;width:calc(100% - 225px)}
+ .welcome-hero{padding:24px}
+ .welcome-metrics{min-width:260px}
+}
+@media(max-width:680px){
+ .main{padding:14px 12px 30px}
+ .sidebar{width:100%;box-shadow:0 8px 24px rgba(7,25,44,.15)}
+ .topbar{display:none}
+ .sync-status{margin:8px 0 12px}
+ .welcome-hero{display:block;min-height:auto;padding:22px 18px;border-radius:17px}
+ .welcome-copy h2{font-size:23px}
+ .welcome-metrics{min-width:0;margin-top:18px}
+ .welcome-metrics div{min-height:72px;padding:10px 8px}
+ .welcome-metrics b{font-size:15px}
+ .page-title{min-height:auto;padding:7px 2px}
+ .page-title h2{font-size:21px}
+ .sections{grid-template-columns:1fr;gap:11px}
+ .section-card.home{min-height:190px}
+ .stat{border-radius:14px}
+ .panel,.placeholder{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-hero,.section-card,.content-page.active{animation:none!important}
+ .section-card,.stat,.nav button,.btn,.top-actions>*{transition:none!important}
+}
+
+/* Premium visual system */
+:root{
+ --premium-navy:#07182d;
+ --premium-blue:#173d68;
+ --premium-gold:#dac17a;
+ --premium-border:rgba(16,43,78,.10);
+}
+body{
+ background:
+  linear-gradient(rgba(16,43,78,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(16,43,78,.025) 1px,transparent 1px),
+  radial-gradient(circle at 85% 5%,rgba(218,193,122,.14),transparent 18rem),
+  #f4f7fb;
+ background-size:28px 28px,28px 28px,auto,auto;
+}
+.sidebar{
+ background:
+  radial-gradient(circle at 15% 8%,rgba(218,193,122,.18),transparent 13rem),
+  linear-gradient(160deg,#102b4e 0%,#091e35 70%,#07172a 100%);
+}
+.sidebar:before{
+ content:"";
+ position:absolute;
+ right:-55px;
+ bottom:48px;
+ width:210px;
+ height:210px;
+ border:1px solid rgba(218,193,122,.08);
+ border-radius:50%;
+ box-shadow:0 0 0 32px rgba(218,193,122,.025),0 0 0 64px rgba(218,193,122,.018);
+ pointer-events:none;
+}
+.brand{
+ margin:0 0 8px;
+ border-bottom:1px solid rgba(255,255,255,.10);
+}
+.logo{
+ width:52px;
+ height:52px;
+ border-radius:16px;
+ background:linear-gradient(145deg,#f1dda1,#bea04f);
+ box-shadow:0 12px 28px rgba(218,193,122,.22),inset 0 1px 0 #fff8;
+}
+.nav button{
+ min-height:50px;
+ margin:4px 0;
+ border-radius:12px;
+ letter-spacing:.01em;
+}
+.nav button.active{
+ background:linear-gradient(90deg,rgba(218,193,122,.22),rgba(255,255,255,.07));
+ border-color:rgba(218,193,122,.18);
+ box-shadow:inset 3px 0 0 #ecd58d,0 8px 20px rgba(0,0,0,.06);
+}
+.nav button:hover{background:rgba(255,255,255,.09)}
+.nav .ico{font-size:18px}
+.main{
+ min-height:100vh;
+ background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(247,249,252,.62));
+}
+.topbar{
+ min-height:64px;
+ border-color:rgba(16,43,78,.08);
+ background:rgba(255,255,255,.84);
+ box-shadow:0 10px 30px rgba(16,43,78,.055);
+}
+.breadcrumb{font-weight:bold;color:#53677d}
+.profile{
+ min-height:43px;
+ padding:6px 8px 6px 12px;
+ border-radius:13px;
+}
+.avatar{
+ width:31px;
+ height:31px;
+ background:linear-gradient(145deg,#173d68,#102b4e);
+ color:#fff;
+ box-shadow:0 6px 14px rgba(16,43,78,.20);
+}
+.server-badge{
+ border-color:#eadcae;
+ background:#fffaf0;
+ box-shadow:0 5px 14px rgba(198,162,74,.07);
+}
+.sync-status{
+ margin:0 0 14px;
+ border-radius:13px;
+ background:linear-gradient(90deg,#fffaf0,#fff);
+}
+.page-title{
+ min-height:70px;
+ margin:0 0 16px;
+}
+.page-title:after{
+ content:"";
+ position:absolute;
+ right:0;
+ bottom:-2px;
+ width:54px;
+ height:3px;
+ border-radius:10px;
+ background:linear-gradient(90deg,#c6a24a,#e2c879);
+}
+.page-title h2{font-size:29px}
+.welcome-hero{
+ min-height:210px;
+ border:1px solid rgba(255,255,255,.14);
+ border-radius:24px;
+ background:
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+  radial-gradient(circle at 78% 25%,rgba(218,193,122,.27),transparent 12rem),
+  linear-gradient(125deg,#0b223d 0%,#173d68 66%,#22588a 100%);
+ background-size:24px 24px,24px 24px,auto,auto;
+ box-shadow:0 22px 48px rgba(16,43,78,.18),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.welcome-hero:before{
+ content:"";
+ position:absolute;
+ width:250px;
+ height:250px;
+ left:-90px;
+ top:-150px;
+ border-radius:50%;
+ border:1px solid rgba(218,193,122,.16);
+ box-shadow:0 0 0 40px rgba(218,193,122,.025),0 0 0 80px rgba(218,193,122,.018);
+}
+.welcome-copy small{
+ display:inline-flex;
+ padding:6px 10px;
+ border:1px solid rgba(218,193,122,.18);
+ border-radius:30px;
+ background:rgba(218,193,122,.08);
+}
+.welcome-copy h2{font-size:32px}
+.welcome-copy p{max-width:520px}
+.welcome-metrics{
+ gap:10px;
+ min-width:365px;
+}
+.welcome-metrics div{
+ min-height:98px;
+ border-radius:16px;
+ background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.welcome-metrics div:nth-child(2){transform:translateY(8px)}
+.welcome-metrics div:nth-child(3){border-color:rgba(218,193,122,.22)}
+.welcome-metrics b{font-size:21px}
+.stat,.panel,.section-card,.placeholder{
+ border-color:rgba(16,43,78,.09);
+ box-shadow:0 12px 34px rgba(16,43,78,.075);
+}
+.stat{
+ min-height:92px;
+ border-radius:16px;
+ background:linear-gradient(145deg,#fff,#fbfcfe);
+}
+.stat strong{font-size:27px}
+.stat-icon{
+ border:1px solid rgba(198,162,74,.12);
+ background:linear-gradient(145deg,#fffaf0,#f4ead2);
+ box-shadow:0 8px 18px rgba(198,162,74,.10);
+}
+.section-card{
+ border-radius:18px;
+ background:linear-gradient(145deg,#fff,#fbfcfe);
+}
+.section-card.home{
+ min-height:235px;
+ border:1px solid rgba(255,255,255,.12);
+ box-shadow:0 18px 38px rgba(16,43,78,.18);
+}
+.section-card.home:before{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ left:-85px;
+ bottom:-115px;
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:50%;
+ box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 56px rgba(255,255,255,.018);
+}
+.section-card.home.c-admin{background:linear-gradient(145deg,#2a70c8 0%,#173d68 58%,#102f59 100%)}
+.section-card.home.c-teach{background:linear-gradient(145deg,#159276 0%,#0c6857 58%,#08463d 100%)}
+.section-card.home.c-mgr{background:linear-gradient(145deg,#9659c8 0%,#633091 58%,#421d6b 100%)}
+.section-card.home .bigico{
+ background:rgba(255,255,255,.12);
+ border:1px solid rgba(255,255,255,.16);
+ backdrop-filter:blur(8px);
+}
+.section-card.home h4{font-size:21px}
+.section-card.home p{font-size:13px;max-width:310px}
+.quick,.row,.line{
+ border-color:rgba(16,43,78,.09);
+}
+.btn{font-weight:bold}
+.panel h3,.section-head h3{letter-spacing:.01em}
+.placeholder,.panel,.section-card:not(.home){background:rgba(255,255,255,.92)}
+table th{background:linear-gradient(180deg,#f8fafc,#eef3f8)}
+
+#start .st-nav{
+ background:linear-gradient(180deg,rgba(7,24,45,.72),transparent);
+ backdrop-filter:blur(10px);
+ border-bottom-color:rgba(255,255,255,.09);
+}
+#start .st-nav-link{
+ padding:9px 12px;
+ border:1px solid rgba(218,193,122,.28);
+ border-radius:30px;
+ background:rgba(218,193,122,.07);
+}
+#start .st-copy h1,#start .st-copy h2{
+ text-shadow:0 14px 45px rgba(0,0,0,.28);
+}
+#start .st-kicker{
+ padding:7px 12px;
+ border:1px solid rgba(218,193,122,.16);
+ border-radius:30px;
+ background:rgba(218,193,122,.07);
+}
+#start .st-dashboard{
+ border-color:rgba(255,255,255,.20);
+ border-radius:22px;
+ background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.07));
+ box-shadow:0 38px 110px rgba(0,0,0,.48);
+}
+#start .st-dashboard-inner{
+ border-radius:15px;
+ box-shadow:0 12px 34px rgba(7,25,44,.20);
+}
+#start .st-dashboard-stat div{
+ background:linear-gradient(145deg,#fff,#f7f9fc);
+ box-shadow:0 5px 14px rgba(16,43,78,.055);
+}
+#start .st-feature{
+ border-radius:18px;
+ background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+ box-shadow:0 16px 35px rgba(0,0,0,.10);
+}
+#start .st-feature i{
+ background:linear-gradient(145deg,rgba(218,193,122,.28),rgba(218,193,122,.12));
+ box-shadow:0 8px 20px rgba(218,193,122,.07);
+}
+#start .st-card{
+ border-radius:20px;
+ border:1px solid rgba(16,43,78,.08);
+ border-top:5px solid #c6a24a;
+ box-shadow:0 22px 55px rgba(16,43,78,.16);
+}
+#start #enter{
+ border-radius:14px;
+ box-shadow:0 12px 28px rgba(198,162,74,.24);
+}
+
+@media(max-width:1000px){
+ .welcome-hero{min-height:190px}
+ .welcome-copy h2{font-size:27px}
+ .welcome-metrics{min-width:300px}
+}
+@media(max-width:680px){
+ .main{background:transparent}
+ .brand{margin:0}
+ .page-title h2{font-size:23px}
+ .page-title:after{width:42px}
+ .welcome-hero{
+ min-height:245px;
+ border-radius:19px;
+ background:
+  radial-gradient(circle at 82% 20%,rgba(218,193,122,.22),transparent 10rem),
+  linear-gradient(145deg,#0b223d,#173d68);
+ }
+ .welcome-copy h2{font-size:24px}
+ .welcome-metrics{grid-template-columns:repeat(3,1fr)}
+ .welcome-metrics div:nth-child(2){transform:none}
+ .section-card.home{min-height:205px}
+ #start .st-nav-link{padding:7px 9px}
+ #start .st-dashboard{border-radius:16px}
+ #start .st-card{border-radius:17px}
+}
 @media(prefers-reduced-motion:reduce){
  #start{scroll-behavior:auto}
  #start .st-story{height:100svh}
@@ -338,6 +913,14 @@ body.pad .main{padding-bottom:280px}
   <div id="syncStatus" class="sync-status" role="status">جارٍ الاتصال بالخادم...</div>
   <section class="content-page dashboard active" id="dashboard">
     <div class="page-title"><div><h2>مرحبًا بك في برنامج الرصد الذكي</h2><p>منصة موحدة لإدارة أعمال الرصد والمتابعة المدرسية.</p></div></div>
+    <div class="welcome-hero">
+      <div class="welcome-copy"><small>لوحة التحكم الرئيسية</small><h2>كل بيانات مدرستك أمامك بوضوح</h2><p>تابع الفصول والدرجات والمعلمين من واجهة واحدة سريعة وسهلة.</p></div>
+      <div class="welcome-metrics">
+        <div><small>الفصول</small><b>٧ فصول</b></div>
+        <div><small>الصفوف</small><b>٣ مراحل</b></div>
+        <div><small>حالة النظام</small><b>متصل</b></div>
+      </div>
+    </div>
     <div class="sections">
       <div class="section-card home c-admin" onclick="showPage('admin')"><div class="bigico">⚙</div><h4>إدارة البرنامج</h4><p>إعداد بيانات المدرسة والفصول والمواد والطلاب والمعلمين، والتحكم الكامل في إعدادات الرصد والتقارير.</p><div class="arrow"><span>فتح الإدارة</span><span>←</span></div></div>
       <div class="section-card home c-teach" onclick="showPage('teachers')"><div class="bigico">♙</div><h4>المعلمين</h4><p>مساحة عمل المعلم للاطلاع على الفصول والمواد المسندة إليه، ورصد الدرجات واعتماد الكشوف.</p><div class="arrow"><span>دخول المعلمين</span><span>←</span></div></div>
@@ -370,7 +953,7 @@ body.pad .main{padding-bottom:280px}
 <b>المواد</b><div class="checks" id="asubs"></div><b>الفصول</b><div class="checks" id="acls"></div><button class="btn gold" id="asave">حفظ المعلم</button><div id="amsg" role="status"></div></div>
 <div id="tlist"></div>
 <div class="form"><button class="btn light" id="chadmin">تغيير رمز مسؤول البرنامج</button><button class="btn light" id="rmgr">إعادة رمز المدير إلى 55555</button><div id="cmsg" role="status"></div></div></div></section>
-  <section class="content-page" id="grading"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>إعدادات الرصد</h2><p>اختيار طريقة إدخال الدرجات الافتراضية لهذا الجهاز والمدرسة.</p></div></div><div class="sections"><div class="section-card" data-grading-mode="pad" role="button" tabindex="0" onclick="pick('pad')"><div class="bigico">☷</div><h4>لوحة اللمس الرقمية</h4><p>إدخال الدرجات من لوحة أرقام ظاهرة على الشاشة.</p></div><div class="section-card" data-grading-mode="kb" role="button" tabindex="0" onclick="pick('kb')"><div class="bigico">⌨</div><h4>لوحة مفاتيح الكمبيوتر</h4><p>إدخال سريع باستخدام لوحة المفاتيح.</p></div><div class="section-card" data-grading-mode="voice" role="button" tabindex="0" onclick="pick('voice')"><div class="bigico">🎙</div><h4>رصد بالصوت</h4><p>اضغط مربع الدرجة وانطق الرقم؛ يتطلب تعرّفًا صوتيًا محليًا في المتصفح.</p></div></div><div id="gradingMsg" role="status"></div><div class="note">اختيار الطريقة يُحفظ على هذا الجهاز لكل مدرسة. إذا لم يدعم المتصفح التعرّف الصوتي المحلي، استخدم ميكروفون لوحة المفاتيح داخل خانة الدرجة.</div></section>
+  <section class="content-page" id="grading"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>إعدادات الرصد</h2><p>اختيار طريقة إدخال الدرجات الافتراضية لهذا الجهاز والمدرسة.</p></div></div><div class="sections"><div class="section-card" data-grading-mode="pad" role="button" tabindex="0" onclick="pick('pad')"><div class="bigico">☷</div><h4>لوحة اللمس الرقمية</h4><p>إدخال الدرجات من لوحة أرقام ظاهرة على الشاشة.</p></div><div class="section-card" data-grading-mode="kb" role="button" tabindex="0" onclick="pick('kb')"><div class="bigico">⌨</div><h4>لوحة مفاتيح الكمبيوتر</h4><p>إدخال سريع باستخدام لوحة المفاتيح.</p></div><div class="section-card" data-grading-mode="voice" role="button" tabindex="0" onclick="pick('voice')"><div class="bigico">🎙</div><h4>رصد بالصوت</h4><p>اضغط زر الميكروفون بجوار مربع الدرجة وانطق الرقم؛ يعمل التعرف الصوتي محليًا في المتصفح.</p></div></div><div id="gradingMsg" role="status"></div><div class="note">اختيار الطريقة يُحفظ على هذا الجهاز لكل مدرسة. إذا لم يدعم المتصفح التعرّف الصوتي المحلي، استخدم ميكروفون لوحة المفاتيح داخل خانة الدرجة.</div></section>
   <section class="content-page" id="reports"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>التقارير والتصدير</h2><p>اختيار المعلم والفصل والمادة لعرض كشفه الخاص فقط.</p></div></div><div class="form"><label>المعلم<select id="xteacher"></select></label><label>الفصل<select id="xc"></select></label><label>المادة<select id="xs"></select></label><button class="btn gold" id="xgo">⬇ تصدير كشف المعلم (Excel)</button><div id="xmsg" role="status"></div></div></section>
   <section class="content-page" id="logs"><button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button><div class="page-title"><div><h2>سجل العمليات</h2><p>توثيق التعديلات والاعتمادات وإعادة فتح الكشوف.</p></div></div><div id="logbox"></div></section>
   <section class="content-page" id="gate"><div class="page-title"><div><h2>إدارة البرنامج</h2><p>اكتب رمز المسؤول للمتابعة.</p></div></div><div class="form"><input id="gpin" type="password" inputmode="numeric" aria-label="رمز المسؤول"><button class="btn gold" id="gok">دخول</button><div id="gmsg" role="status"></div></div></section>
@@ -587,7 +1170,15 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
    inp.setAttribute('aria-label','طالب '+(i+1)+' '+c[j][0]);inp.value=val(i,j);inp.disabled=s.sent||!!s.a[i];inp.classList.toggle('bad',!valid(inp.value,max));
    inp.oninput=()=>set(inp,i,j,max);
    inp.onfocus=()=>{clearTimeout(timer);cur=inp;inp.select();if($('usepad').checked){keys.hidden=false;document.body.classList.add('pad');inp.dataset.fresh=1}};
-   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next(inp)}};if(col<0){const l=document.createElement('label');l.append(el('span','',c[j][0]+' '+max),inp);box.append(l)}else box.append(inp)});
+   inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next(inp)}};
+   let target=inp;
+   if(gradingMode()==='voice'){
+    const entry=el('span','grade-entry'),mic=el('button','grade-mic','🎙');
+    mic.type='button';mic.title='إملاء درجة '+c[j][0]+' للطالب '+nm(i);mic.setAttribute('aria-label',mic.title);
+    mic.disabled=inp.disabled;mic.onclick=()=>listenGrade(i,j,max,inp,mic);
+    entry.append(inp,mic);target=entry;
+   }
+   if(col<0){const l=document.createElement('label');l.append(el('span','',c[j][0]+' '+max),target);box.append(l)}else box.append(target)});
   if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
   list.append(row)}
  drawMode();actions();config();summary()}
@@ -750,32 +1341,39 @@ function parse(text){const t=num(text.replace(/[أإآ]/g,'ا').replace(/ة/g,'�
    const tens=nx&&words[nx];if(tens>=20){v+=tens;k+=skip}}
   out.push(v)}
  return out}
-function keyboardSpeechFallback(status,i,j,message){status.textContent=message;
- status.append(b2('إدخال بالكتابة أو ميكروفون لوحة المفاتيح','btn light',()=>{closeQ();const input=$('g'+i+'_'+j);if(input){input.inputMode='text';input.focus()}}))}
-function listenGrade(i,j,max){const status=q.querySelector('.qsub'),Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+function keyboardSpeechFallback(status,i,j,message,input){status.textContent=message;
+ status.append(b2('إدخال بالكتابة أو ميكروفون لوحة المفاتيح','btn light',()=>{if(!input)closeQ();const target=input||$('g'+i+'_'+j);if(target){target.inputMode='text';target.focus()}}))}
+function listenGrade(i,j,max,input,mic){const status=input?$('msg'):q.querySelector('.qsub'),Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const fallback=message=>keyboardSpeechFallback(status,i,j,message,input);
  if(activeRecognition){status.textContent='انتظر حتى ينتهي الاستماع الحالي.';return}
- if(!Speech){keyboardSpeechFallback(status,i,j,'التعرف الصوتي المحلي غير مدعوم في هذا المتصفح.');return}
- let recognition;try{recognition=new Speech()}catch(e){keyboardSpeechFallback(status,i,j,'تعذر تهيئة التعرف الصوتي المحلي.');return}
- if(!('processLocally' in recognition)){keyboardSpeechFallback(status,i,j,'يلزم متصفح يدعم التعرف الصوتي المحلي لحماية خصوصية الدرجات.');return}
+ if(!Speech){fallback('التعرف الصوتي المحلي غير مدعوم في هذا المتصفح.');return}
+ let recognition;try{recognition=new Speech()}catch(e){fallback('تعذر تهيئة التعرف الصوتي المحلي.');return}
+ if(!('processLocally' in recognition)){fallback('يلزم متصفح يدعم التعرف الصوتي المحلي لحماية خصوصية الدرجات.');return}
  try{recognition.processLocally=true;recognition.lang='ar-EG';recognition.interimResults=false;recognition.maxAlternatives=1}
- catch(e){keyboardSpeechFallback(status,i,j,'تعذر إعداد التعرف الصوتي المحلي لهذا المتصفح.');return}
- let received=false;activeRecognition=recognition;setVoiceBusy(true);status.textContent='جارٍ الاستماع... قل رقم الدرجة الآن.';
+ catch(e){fallback('تعذر إعداد التعرف الصوتي المحلي لهذا المتصفح.');return}
+ let received=false;activeRecognition=recognition;setVoiceBusy(true);if(mic)mic.disabled=true;status.textContent='جارٍ الاستماع... قل رقم الدرجة الآن.';
  recognition.onresult=e=>{if(activeRecognition!==recognition)return;received=true;activeRecognition=null;
-  setVoiceBusy(false);tc=j;
+  setVoiceBusy(false);if(mic)mic.disabled=false;tc=j;
   const transcript=e.results?.[0]?.[0]?.transcript||'',values=parse(transcript),value=values.length===1?values[0]:null;
+  if(input){
+   if(value==='غ*'){sheet().g[i]=cols().map(()=> 'غ');save();render();$('msg').textContent='تم تسجيل الطالب غائبًا.';return}
+   if(value==='غ'||(typeof value==='number'&&valid(String(value),max))){input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='تم رصد '+String(value)+' للطالب '+nm(i)+'.';return}
+   status.textContent='لم أتعرف على درجة واحدة صحيحة. انطق رقمًا من 0 إلى '+max+' ثم حاول مجددًا.';return
+  }
   if(value==='غ*'){put(i,0,'غ*');at=i+1;tc=0}
   else if(value==='غ'||(typeof value==='number'&&valid(String(value),max))){put(i,j,String(value));if(++tc>=cols().length){tc=0;at++}}
   else{status.textContent='لم أتعرف على درجة واحدة صحيحة. انطق رقمًا من 0 إلى '+max+' ثم حاول مجددًا.';return}
   tap(true);const next=q.querySelector('.qsub');if(next)next.textContent='تم رصد '+(value==='غ*'?'غياب الطالب':String(value))+'؛ اضغط مربع الدرجة التالية.';
  };
  recognition.onerror=e=>{if(activeRecognition!==recognition)return;activeRecognition=null;setVoiceBusy(false);
+  if(mic)mic.disabled=false;
   if(e.error==='language-not-supported'&&typeof Speech.install==='function'){
    status.textContent='حزمة العربية المحلية غير مثبتة.';
-   status.append(b2('تثبيت حزمة العربية على هذا الجهاز', 'btn light',async()=>{status.textContent='جارٍ تثبيت حزمة العربية محليًا...';try{const ok=await Speech.install({langs:['ar-EG']});if(ok)listenGrade(i,j,max);else keyboardSpeechFallback(status,i,j,'تعذر تثبيت حزمة العربية المحلية.')}catch(err){keyboardSpeechFallback(status,i,j,'تعذر تثبيت حزمة العربية المحلية.')}}));
-  }else keyboardSpeechFallback(status,i,j,e.error==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون ثم حاول مجددًا.':'تعذر التعرف على الصوت ('+e.error+').');
+   status.append(b2('تثبيت حزمة العربية على هذا الجهاز', 'btn light',async()=>{status.textContent='جارٍ تثبيت حزمة العربية محليًا...';try{const ok=await Speech.install({langs:['ar-EG']});if(ok)listenGrade(i,j,max,input,mic);else fallback('تعذر تثبيت حزمة العربية المحلية.')}catch(err){fallback('تعذر تثبيت حزمة العربية المحلية.')}}));
+  }else fallback(e.error==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون ثم حاول مجددًا.':'تعذر التعرف على الصوت ('+e.error+').');
  };
- recognition.onend=()=>{if(activeRecognition===recognition){activeRecognition=null;setVoiceBusy(false);if(!received)status.textContent='انتهى الاستماع دون إدخال درجة. اضغط مربع الدرجة للمحاولة مجددًا.'}};
- try{recognition.start()}catch(e){activeRecognition=null;setVoiceBusy(false);keyboardSpeechFallback(status,i,j,'تعذر بدء الاستماع. تحقق من الميكروفون ثم حاول مجددًا.')}
+ recognition.onend=()=>{if(activeRecognition===recognition){activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;if(!received)status.textContent='انتهى الاستماع دون إدخال درجة. اضغط مربع الدرجة للمحاولة مجددًا.'}};
+ try{recognition.start()}catch(e){activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;fallback('تعذر بدء الاستماع. تحقق من الميكروفون ثم حاول مجددًا.')}
 }
 function dictate(){tap(true)}
 const fast=el('div','fast');
