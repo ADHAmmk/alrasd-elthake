@@ -1,11 +1,10 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const crypto=require('node:crypto');
 const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const{
- createFileStore,submitRequest,createPaymobPayment,processPaymobNotification,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
+ createFileStore,submitRequest,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
 }=require('../lib/school-code-service');
 
 class MemoryStore{
@@ -21,114 +20,46 @@ class MemoryStore{
  async getMany(keys){return keys.map(key=>this.values.get(key)??null)}
 }
 
-const paymobConfig={
- secretKey:'sk_test_example',publicKey:'pk_test_example',integrationId:'4567',
- hmacSecret:'hmac-test-secret',publicBaseUrl:'https://grades.example.test'
-};
 const sadat={school:{dir:'الدقهلية',adm:'إدارة السنبلاوين التعليمية',sch:'مدرسة السادات الثانوية للبنين',level:'ثانوي',head:'مدير المدرسة'},reference:'VC-3003-001'};
 const other={school:{dir:'الدقهلية',adm:'إدارة أخرى',sch:'مدرسة جديدة',level:'ثانوي',head:'مدير المدرسة'},reference:'VC-OTHER-001'};
 
-function findPaymobRequest(store){
- return [...store.values.entries()].find(([key,value])=>key.includes(':request:')&&value?.source==='paymob')?.[1];
-}
-
-function signPaymobEvent(event){
- const obj=event.obj,values=[
-  obj.amount_cents,obj.created_at,obj.currency,obj.error_occured,obj.has_parent_transaction,
-  obj.id,obj.integration_id,obj.is_3d_secure,obj.is_auth,obj.is_capture,obj.is_refunded,
-  obj.is_standalone_payment,obj.is_voided,obj.order.id,obj.owner,obj.pending,
-  obj.source_data.pan,obj.source_data.sub_type,obj.source_data.type,obj.success
- ].map(value=>value===undefined||value===null?'':String(value)).join('');
- return crypto.createHmac('sha512',paymobConfig.hmacSecret).update(values).digest('hex');
-}
-
-async function createPaymobOrder(store,school=other.school){
- const result=await createPaymobPayment(store,{school,phoneNumber:'01091297793',email:'school.test@example.com'},paymobConfig,async(url,options)=>{
-  assert.equal(url,'https://accept.paymob.com/v1/intention/');
-  assert.equal(options.headers.Authorization,'Token '+paymobConfig.secretKey);
-  const body=JSON.parse(options.body);
-  assert.equal(body.amount,6000);
-  assert.deepEqual(body.payment_methods,[4567]);
-  assert.equal(body.currency,'EGP');
-  assert.equal(body.billing_data.email,'school.test@example.com');
-  assert.match(body.notification_url,/\/api\/paymob-webhook$/);
-  assert.match(body.redirection_url,/\?payment=return$/);
-  return{ok:true,json:async()=>({client_secret:'egy_csk_test_example',intention_order_id:987654})};
- });
- return{result,request:findPaymobRequest(store)};
-}
-
-function successfulPaymobEvent(request){
- return{type:'TRANSACTION',obj:{
-  id:123456,pending:false,amount_cents:6000,currency:'EGP',error_occured:false,
-  has_parent_transaction:false,integration_id:4567,is_3d_secure:false,is_auth:false,
-  is_capture:false,is_refunded:false,is_standalone_payment:true,is_voided:false,
-  order:{id:987654,amount_cents:6000,merchant_order_id:request.id},
-  owner:123,source_data:{pan:'1234',sub_type:'Vodafone Cash',type:'wallet'},success:true
- }};
-}
-
-test('Paymob checkout creation uses fixed EGP amount and a wallet-specific integration',async()=>{
- const store=new MemoryStore(),{result,request}=await createPaymobOrder(store);
- assert.equal(result.status,'pending');
- assert.match(result.checkoutUrl,/^https:\/\/eg\.checkout\.paymob\.com\/\?publicKey=pk_test_example&clientSecret=egy_csk_test_example$/);
- assert.equal(request.status,'pending');
- assert.equal(request.amountCents,6000);
- assert.equal((await requestStatus(store,result.token)).status,'pending');
-});
-
-test('only a valid successful Paymob callback issues a school code',async()=>{
- const store=new MemoryStore(),{result,request}=await createPaymobOrder(store,sadat.school);
- const event=successfulPaymobEvent(request);
- const first=await processPaymobNotification(store,event,signPaymobEvent(event),paymobConfig);
- assert.equal(first.status,'approved');
- assert.equal(first.code,'3003');
- assert.match(first.code,/^[3-9]\d{3}$/);
- assert.deepEqual(await requestStatus(store,result.token),{status:'approved',code:first.code});
- const duplicate=await processPaymobNotification(store,event,signPaymobEvent(event),paymobConfig);
- assert.deepEqual(duplicate,first);
- assert.equal((await listAdminData(store)).codes.length,1);
-});
-
-test('Paymob callback signature and amount are verified before issuing a code',async()=>{
- const store=new MemoryStore(),{result,request}=await createPaymobOrder(store);
- const event=successfulPaymobEvent(request);
- await assert.rejects(processPaymobNotification(store,event,'0'.repeat(128),paymobConfig),{status:401});
- event.obj.amount_cents=5000;
- await processPaymobNotification(store,event,signPaymobEvent(event),paymobConfig);
- assert.deepEqual(await requestStatus(store,result.token),{status:'failed',code:null});
- assert.equal((await listAdminData(store)).codes.length,0);
-});
-
-test('active Paymob checkout blocks duplicate charges and a declined result releases it',async()=>{
- const store=new MemoryStore(),{request}=await createPaymobOrder(store);
- await assert.rejects(createPaymobPayment(store,{school:other.school,phoneNumber:'01091297793',email:'school.test@example.com'},paymobConfig),{status:409});
- const event=successfulPaymobEvent(request);
- event.obj.success=false;
- event.obj.error_occured=true;
- await processPaymobNotification(store,event,signPaymobEvent(event),paymobConfig);
- const retry=await createPaymobOrder(store);
- const requests=[...store.values.values()].filter(value=>value?.source==='paymob');
- assert.equal(requests.length,2);
- assert.notEqual(requests[1].id,request.id);
- assert.equal((await requestStatus(store,retry.result.token)).status,'pending');
-});
-
-test('Paymob payment requires a valid Egyptian wallet number and billing email',async()=>{
+test('manual Vodafone Cash request records a fixed amount and remains pending for verification',async()=>{
  const store=new MemoryStore();
- await assert.rejects(createPaymobPayment(store,{school:other.school,phoneNumber:'123',email:'school.test@example.com'},paymobConfig),{status:400});
- await assert.rejects(createPaymobPayment(store,{school:other.school,phoneNumber:'01091297793',email:''},paymobConfig),{status:400});
- assert.equal(findPaymobRequest(store),undefined);
+ await assert.rejects(submitRequest(store,{...other,reference:'abc'}),{status:400});
+ const request=await submitRequest(store,other);
+ const admin=(await listAdminData(store)).pending[0];
+ assert.equal(admin.reference,other.reference);
+ assert.equal(admin.amountCents,6000);
+ assert.equal((await requestStatus(store,request.token)).paymentMethod,'vodafone-cash');
+ assert.deepEqual(await requestStatus(store,request.token),{status:'pending',code:null,paymentMethod:'vodafone-cash'});
+ assert.equal((await listAdminData(store)).codes.length,0);
 });
 
 test('school code is withheld until manual approval and Sadat receives 3003',async()=>{
  const store=new MemoryStore(),request=await submitRequest(store,sadat);
- assert.deepEqual(await requestStatus(store,request.token),{status:'pending',code:null});
+ assert.deepEqual(await requestStatus(store,request.token),{status:'pending',code:null,paymentMethod:'vodafone-cash'});
  const admin=await listAdminData(store);
  const id=admin.pending[0].id;
  assert.equal((await reviewRequest(store,id,'approve')).code,'3003');
- assert.deepEqual(await requestStatus(store,request.token),{status:'approved',code:'3003'});
+ assert.deepEqual(await requestStatus(store,request.token),{status:'approved',code:'3003',paymentMethod:'vodafone-cash'});
  assert.equal((await listAdminData(store)).codes[0].code,'3003');
+});
+
+test('a school that already has a code cannot submit another transfer request',async()=>{
+ const store=new MemoryStore(),request=await submitRequest(store,sadat);
+ const id=(await listAdminData(store)).pending[0].id;
+ await reviewRequest(store,id,'approve');
+ await assert.rejects(submitRequest(store,{...sadat,reference:'VC-3003-002'}),{status:409});
+ assert.equal((await requestStatus(store,request.token)).code,'3003');
+});
+
+test('legacy Paymob requests are hidden and cannot be manually approved',async()=>{
+ const store=new MemoryStore(),id='a'.repeat(32);
+ const legacy={id,source:'paymob',schoolId:'legacy-school',school:other.school,reference:'OLD-1234',status:'pending'};
+ await store.set('rasd1:school-codes:request:'+id,legacy);
+ await store.addMember('rasd1:school-codes:pending',id);
+ assert.equal((await listAdminData(store)).pending.length,0);
+ await assert.rejects(reviewRequest(store,id,'approve'),{status:409});
 });
 
 test('new approved schools receive distinct four-digit codes above 3003',async()=>{
@@ -198,7 +129,7 @@ test('duplicate payment references and rejected requests cannot yield a code',as
  await assert.rejects(submitRequest(store,{...other,school:{...other.school,sch:'مدرسة ثالثة'}}),{status:409});
  const id=(await listAdminData(store)).pending[0].id;
  await reviewRequest(store,id,'reject');
- assert.deepEqual(await requestStatus(store,first.token),{status:'rejected',code:null});
+ assert.deepEqual(await requestStatus(store,first.token),{status:'rejected',code:null,paymentMethod:'vodafone-cash'});
  assert.equal((await listAdminData(store)).codes.length,0);
 });
 
