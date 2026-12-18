@@ -801,6 +801,61 @@ table th{background:linear-gradient(180deg,#f8fafc,#eef3f8)}
  #start .st-copy--two,#start .st-copy--three{display:none}
  #start .st-dashboard{opacity:1}
 }
+
+html,body{width:100%;min-width:0;overflow-x:hidden}
+img,video,canvas,svg{max-width:100%;height:auto}
+.app,.main,.content-page{min-width:0}
+.scroll{max-width:100%}
+@media(max-width:1000px){
+ .main{padding:22px}
+ .welcome-hero{gap:16px}
+ .welcome-metrics{min-width:0}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .app{display:block}
+ .sidebar{position:relative;inset:auto;width:100%;padding:10px 14px}
+ .main{margin:0;width:100%;max-width:none;padding:14px 12px 30px}
+ .welcome-hero{padding:20px 16px}
+ .welcome-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sections{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .stat{padding:12px}
+ .stat strong{font-size:22px}
+ .top-actions{flex-wrap:wrap}
+ .pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .form-row>*{flex:1 1 100%;min-width:0}
+ #actions .btn{flex:1 1 100%}
+ #keys{right:0;left:0}
+ .scroll{overflow-x:auto}
+}
+@media(max-width:380px){
+ .main{padding-right:9px;padding-left:9px}
+ .welcome-metrics{gap:5px}
+ .welcome-metrics div{padding:8px 5px}
+ .welcome-metrics b{font-size:13px}
+ .stats{gap:6px}
+ .stat{padding:9px}
+ .stat-icon{width:36px;height:36px}
+ .nav{grid-template-columns:minmax(0,1fr)}
+}
+.payment-note{font-size:12px;line-height:1.8;color:#765d22}
+#codePayment label,#schoolAccess label{display:grid;gap:5px;margin:12px 0;font-size:12px}
+#codePayment>button,#schoolAccess>button,#schoolCodeResult button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:bold 14px Tahoma;cursor:pointer}
+#codePayment>button:disabled,#schoolAccess>button:disabled{opacity:.6;cursor:wait}
+#startPayment{display:block;width:100%;padding:13px;border-radius:10px;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;text-align:center;text-decoration:none;font:bold 15px Tahoma}
+#codeRequestStatus,#schoolAccessStatus,#schoolCodesStatus{margin-top:8px;line-height:1.8}
+#schoolCodeResult{display:grid;gap:5px;margin-top:12px;padding:14px;text-align:center;border:2px solid #b9dccb;border-radius:12px;background:#eef5f1;color:#0b5c40}
+#schoolCodeResult strong{font-size:32px;letter-spacing:.1em}
+#schoolCodeResult button{margin-top:8px}
+#schoolCodeAdmin{margin-top:28px;padding:14px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff0b;color:#e8eef6;text-align:right}
+#schoolCodeAdmin summary{cursor:pointer;font-size:13px;font-weight:bold}
+#schoolCodeAdmin .form{margin-top:12px}
+#pendingCodeRequests .line{display:grid;gap:7px}
+#pendingCodeRequests .line p{margin:0;line-height:1.7}
+#pendingCodeRequests .line .btn{margin:4px}
+#approvedSchoolCodes{margin-top:18px}
 </style>
 <div id="start" dir="rtl">
  <div class="st-page">
@@ -870,7 +925,7 @@ table th{background:linear-gradient(180deg,#f8fafc,#eef3f8)}
     <div class="st-school-head">
      <span class="st-kicker">ابدأ من مدرستك</span>
      <h2>دخول إلى برنامج الرصد</h2>
-     <p>اختر مدرستك أو سجّل بياناتها، ثم افتح لوحة الإدارة والرصد.</p>
+     <p>اختر مدرستك أو سجّل بياناتها، ثم ادفع الرسوم وانتظر اعتماد التحويل لإتاحة الدخول.</p>
     </div>
     <div class="st-card">
      <h2>بيانات المؤسسة التعليمية</h2>
@@ -880,12 +935,31 @@ table th{background:linear-gradient(180deg,#f8fafc,#eef3f8)}
      <label>اسم المدرسة<input id="s_sch" list="schoolDirectory" autocomplete="off"><datalist id="schoolDirectory"></datalist></label>
      <label>المرحلة التعليمية<select id="s_level"><option value="">اختر المرحلة</option><option value="ابتدائي">ابتدائي</option><option value="إعدادي">إعدادي</option><option value="ثانوي">ثانوي</option></select></label>
      <label>مدير المدرسة<input id="s_head" autocomplete="off"></label>
-     <button id="ssave">حفظ وفتح بيانات المدرسة</button>
-     <button id="sedit">تعديل بيانات المدرسة</button>
      <div id="smsg" role="status"></div>
     </div>
-    <button id="enter">دخول إلى البرنامج</button>
-    <p class="st-hint">بيانات كل مدرسة مشتركة بين مستخدمي رابط الخادم نفسه.</p>
+    <div class="st-card" id="codePayment">
+     <h2>دفع رسوم الاشتراك</h2>
+     <p>رسوم الاشتراك الدائم 60 جنيهًا لمرة واحدة. اضغط الزر لفتح طلب التحويل في فودافون كاش، ثم راجع الرقم والمبلغ وأكّد التحويل من هاتفك.</p>
+     <a id="startPayment" href="tel:*9*7*01091297793*60%23">دفع رسوم الاشتراك — 60 جنيهًا</a>
+     <p class="payment-note">سيطلب فودافون كاش رقمك السري لإتمام الدفع. بعد التحويل، أرسل رقم العملية؛ لا يُفتح البرنامج إلا بعد مراجعة المسؤول واعتماد التحويل.</p>
+     <label>رقم العملية<input id="transferReference" autocomplete="off" maxlength="80" placeholder="رقم العملية في رسالة/إيصال التحويل"></label>
+     <button id="submitCodeRequest" type="button">أرسلت التحويل — إرسال للمراجعة</button>
+     <div id="codeRequestStatus" role="status"></div>
+     <div id="schoolCodeResult" hidden><span>تم اعتماد الدفع — كود المدرسة</span><strong id="schoolCodeValue" dir="ltr"></strong><button id="approvedCodeEnter" type="button">فتح البرنامج</button></div>
+    </div>
+    <div class="st-card" id="schoolAccess">
+     <h2>دخول بعد اعتماد الدفع</h2>
+     <p>أدخل كود المدرسة الذي يظهر بعد مراجعة التحويل. لا يمكن فتح البرنامج بدونه.</p>
+     <label>كود المدرسة<input id="schoolAccessCode" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="أدخل الكود المكوّن من 4 أرقام"></label>
+     <button id="unlockProgram" type="button">التحقق وفتح البرنامج</button>
+     <div id="schoolAccessStatus" role="status"></div>
+    </div>
+    <details id="schoolCodeAdmin">
+     <summary>إدارة طلبات الدفع والأكواد — للمسؤول</summary>
+     <div class="form"><label>كلمة مرور الإدارة<input id="schoolCodesPassword" type="password" autocomplete="current-password"></label><button class="btn gold" id="loadSchoolCodes" type="button">عرض الطلبات والأكواد</button><div id="schoolCodesStatus" role="status"></div></div>
+     <div id="pendingCodeRequests"></div><div id="approvedSchoolCodes"></div>
+    </details>
+    <p class="st-hint">بيانات كل مدرسة مشتركة بين مستخدمي رابط الخادم نفسه. يحتاج التشغيل المشترك إلى الاتصال بالخادم.</p>
     <footer><div class="credit"><b>المصمم والمطور: الطالب/ أدهم محمد ابراهيم</b><span dir="ltr">01013984024</span></div><small dir="ltr">Eng Server</small></footer>
    </div>
   </section>
@@ -1006,6 +1080,26 @@ for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
 subs.forEach((s,i)=>$('sub').add(new Option(s,i)));
 const SCHOOL_REGISTRY_KEY='rasd1:schools';
 const ACTIVE_SCHOOL_KEY='rasd1:activeSchool';
+const SCHOOL_ACCESS_KEY='rasd1:schoolAccess';
+let activatedSchoolId='';
+function schoolAccessFor(id){
+ try{
+  const record=JSON.parse(localStorage.getItem(SCHOOL_ACCESS_KEY)||'null');
+  if(record?.schoolId===id&&typeof record.token==='string'&&record.expiresAt>Date.now())return record;
+ }catch(e){}
+ return null;
+}
+function clearSchoolAccess(id){
+ let record=null;
+ try{record=JSON.parse(localStorage.getItem(SCHOOL_ACCESS_KEY)||'null')}catch(e){}
+ if(record?.schoolId!==id)return;
+ localStorage.removeItem(SCHOOL_ACCESS_KEY);
+ activatedSchoolId='';
+ if($('start').hidden){
+  $('start').hidden=false;
+  $('schoolAccessStatus').textContent='انتهت صلاحية الدخول. أدخل كود المدرسة مجددًا.';
+ }
+}
 function setSyncStatus(message,online=false){
  const status=$('syncStatus');
  status.textContent=message;
@@ -1025,9 +1119,12 @@ async function apiSchools(){
  }
 }
 async function apiSchool(id){
+ const access=schoolAccessFor(id);
+ if(!access)return null;
  try{
-  const r=await fetch('/api/school/'+encodeURIComponent(id),{cache:'no-store'});
+  const r=await fetch('/api/school/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+access.token},cache:'no-store'});
   if(r.status===404)return null;
+  if(r.status===401){clearSchoolAccess(id);return null}
   if(!r.ok)throw new Error('HTTP '+r.status);
   const school=await r.json();
   if(!school||typeof school!=='object'||Array.isArray(school))throw new Error('Invalid school data');
@@ -1039,8 +1136,11 @@ async function apiSchool(id){
  }
 }
 async function apiSaveSchool(id,data){
+ const access=schoolAccessFor(id);
+ if(!access)return false;
  try{
-  const r=await fetch('/api/school/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const r=await fetch('/api/school/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+access.token},body:JSON.stringify(data)});
+  if(r.status===401){clearSchoolAccess(id);return false}
   if(!r.ok)throw new Error('HTTP '+r.status);
   const result=await r.json();
   if(!result?.ok)throw new Error('Invalid save response');
@@ -1632,7 +1732,6 @@ function detail(box,c,s){box.textContent='';
   w.append(tb);box.append(w);
  });
  box.scrollIntoView({block:'nearest'})}
-$('enter').onclick=()=>{if(!db.school){$('smsg').textContent='اكتب بيانات المدرسة واحفظها أولاً.';$('smsg').scrollIntoView({block:'center'});return}$('start').hidden=true;showPage('dashboard')};
 const introStart=$('start'),introStory=$('introStory');
 const introClamp=value=>Math.max(0,Math.min(1,value));
 const introEase=(from,to,value)=>{const x=introClamp((value-from)/(to-from));return x*x*(3-2*x)};
@@ -1680,7 +1779,7 @@ function refreshSchoolSuggestions(){
  directory.replaceChildren(...(SCHOOL_DIRECTORY[$('s_level').value]||[]).map(name=>{const option=document.createElement('option');option.value=name;return option}));
 }
 $('s_level').onchange=refreshSchoolSuggestions;
-function showSchool(edit){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';if(k==='level')i.disabled=!edit;else i.readOnly=!edit});refreshSchoolSuggestions();$('ssave').hidden=!edit;$('sedit').hidden=edit;$('smsg').textContent='';
+function showSchool(){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.disabled=false;i.readOnly=false});refreshSchoolSuggestions();$('smsg').textContent='';
  document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم'}
 async function refreshSchoolSelect(){
  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
@@ -1688,7 +1787,7 @@ async function refreshSchoolSelect(){
  if(serverRegistry.length)registry=serverRegistry;
  registry.sort((a,b)=>Number(b.sch===FEATURED_SCHOOL)-Number(a.sch===FEATURED_SCHOOL));
  try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
- const visibleRegistry=registry.filter(s=>String(s.sch||'').trim()===FEATURED_SCHOOL);
+ const visibleRegistry=registry;
  const select=$('schoolSelect');
  select.innerHTML='';
  select.add(new Option('مدرسة جديدة',''));
@@ -1701,47 +1800,185 @@ async function refreshSchoolSelect(){
  const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(active) $('schoolSelect').value=active;
 }
+const SCHOOL_CODE_TOKEN_KEY='rasd1:schoolCodeRequestToken';
+let activeSchoolCodeToken='',activeSchoolCodeId='';
+let activationInProgressSchoolId='';
+function schoolFormData(){const data={};SF.forEach(k=>data[k]=$('s_'+k).value.trim());return data}
+function validSchoolForm(data){return SF.every(k=>data[k])}
+async function activateSchoolWithCode(data,code,automatic){
+ const id=schoolKey(data);
+ if(!validSchoolForm(data)){$('schoolAccessStatus').textContent='أكمل بيانات المدرسة أولاً.';return false}
+ if(activatedSchoolId===id&&$('start').hidden)return true;
+ if(activationInProgressSchoolId===id)return false;
+ activationInProgressSchoolId=id;
+ const button=$('unlockProgram');
+ if(button)button.disabled=true;
+ $('schoolAccessStatus').textContent=automatic?'تم اعتماد الدفع. جارٍ فتح البرنامج...':'جارٍ التحقق من كود المدرسة...';
+ try{
+  let access=schoolAccessFor(id);
+  if(!access){
+   const response=await fetch('/api/school-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,code})});
+   const result=await response.json();
+   if(!response.ok)throw new Error(result.error||'تعذر التحقق من كود المدرسة.');
+   access={token:result.token,schoolId:id,expiresAt:result.expiresAt};
+   localStorage.setItem(SCHOOL_ACCESS_KEY,JSON.stringify(access));
+  }
+  const serverDb=await apiSchool(id);
+  let cached=null;
+  try{cached=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null')}catch(e){}
+  if(serverDb)db=normalizeSchoolDb(serverDb);
+  else if(cached?.school&&schoolKey(cached.school)===id)db=normalizeSchoolDb(cached);
+  else db=normalizeSchoolDb({school:data});
+  if(!db.school)db.school=data;
+  localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
+  if(!await save())throw new Error('تعذر حفظ بيانات المدرسة على الخادم. تحقق من الاتصال ثم أعد المحاولة.');
+  await refreshSchoolSelect();
+  $('schoolSelect').value=id;
+  showSchool();
+  activatedSchoolId=id;
+  $('start').hidden=true;
+  $('schoolAccessStatus').textContent='تم التحقق من الاشتراك. أهلاً بك.';
+  showPage('dashboard');
+  return true;
+ }catch(error){
+  $('schoolAccessStatus').textContent=error.message||'تعذر فتح البرنامج.';
+  return false;
+ }finally{activationInProgressSchoolId='';if(button)button.disabled=false}
+}
+function showCodeRequestStatus(data){
+ $('schoolCodeResult').hidden=data.status!=='approved';
+ $('schoolCodeValue').textContent=data.code||'';
+ if(data.status==='approved')$('codeRequestStatus').textContent='تم تأكيد التحويل واعتماد المدرسة.';
+ else if(data.status==='rejected')$('codeRequestStatus').textContent='تعذر اعتماد الطلب. راجع المسؤول وتحقق من رقم العملية.';
+ else $('codeRequestStatus').textContent='تم استلام الطلب. سيظهر الكود هنا بعد مراجعة التحويل.';
+}
+function restoreSchoolRequest(record){
+ if(!record?.school)return;
+ SF.forEach(field=>{$('s_'+field).value=record.school[field]||''});
+ const select=$('schoolSelect'),id=record.schoolId;
+ if(id&&!Array.from(select.options).some(option=>option.value===id))select.add(new Option(record.school.sch+' — '+record.school.level,id));
+ if(id)select.value=id;
+ db=normalizeSchoolDb({school:record.school});
+ activeSchoolCodeId=id||'';
+ showSchool();
+}
+async function refreshSchoolCodeStatus(){
+ let token=activeSchoolCodeToken,record=null;
+ try{record=JSON.parse(sessionStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||'null')}catch(e){}
+ if(record?.token)token=record.token;
+ if(!token)return;
+ const requestSchoolId=record?.schoolId||activeSchoolCodeId;
+ if(record?.school&&activeSchoolCodeId&&!schoolFormData().sch)restoreSchoolRequest(record);
+ if(requestSchoolId&&activeSchoolCodeId&&activeSchoolCodeId!==requestSchoolId){
+  $('schoolCodeResult').hidden=true;$('schoolCodeValue').textContent='';$('codeRequestStatus').textContent='';
+  return;
+ }
+ try{
+  const response=await fetch('/api/school-code-status',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'تعذر الاستعلام عن الطلب.');
+  showCodeRequestStatus(result);
+  if(result.status==='approved'&&result.code){
+   $('schoolAccessCode').value=result.code;
+   await activateSchoolWithCode(record?.school||schoolFormData(),result.code,true);
+  }
+ }catch(error){$('codeRequestStatus').textContent=error.message||'تعذر الاستعلام عن الطلب.'}
+}
 $('schoolSelect').onchange=async ()=>{
  const id=$('schoolSelect').value;
+ activeSchoolCodeId=id;
  if(!id){
   db=normalizeSchoolDb({});SF.forEach(k=>$('s_'+k).value='');showSchool(true);return;
  }
- let raw=await apiSchool(id);
- if(!raw)raw=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
- if(!raw){
-  const suggested=SCHOOL_DIRECTORY_ENTRIES.find(s=>s.id===id);
-  if(!suggested)return;
-  db=normalizeSchoolDb({});
-  role=null;
-  showSchool(true);
-  SF.forEach(k=>$('s_'+k).value=suggested[k]||'');
-  refreshSchoolSuggestions();
-  $('smsg').textContent='أكمل اسم مدير المدرسة ثم احفظ لتسجيل المدرسة ومشاركة بياناتها.';
-  return;
+ let data=null;
+ const access=schoolAccessFor(id);
+ let raw=access?await apiSchool(id):null;
+ if(raw)data=raw.school;
+ if(!data){
+  try{const local=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');data=local?.school||null}catch(e){}
  }
- db=normalizeSchoolDb(raw);
- localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
+ if(!data){
+  try{data=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY)||'[]').find(s=>s.id===id)||null}catch(e){}
+ }
+ if(!data)data=SCHOOL_DIRECTORY_ENTRIES.find(s=>s.id===id)||null;
+ db=normalizeSchoolDb({school:data||{}});
  role=null;sessionStorage.removeItem('activeTeacherId');
- showSchool(false);
+ showSchool();
+ if(!data)$('smsg').textContent='أكمل بيانات المدرسة، ثم أرسل إثبات الدفع للمراجعة.';
 };
-$('ssave').onclick=async ()=>{
- const d={};SF.forEach(k=>d[k]=$('s_'+k).value.trim());
- if(SF.some(k=>!d[k])){$('smsg').textContent='أكمل البيانات الأربعة ثم احفظ.';return}
- const id=schoolKey(d);
- let existing=await apiSchool(id);
- if(!existing)existing=JSON.parse(localStorage.getItem(schoolStorageKey(id))||'null');
- if(existing){db=normalizeSchoolDb(existing);db.school=d}else db=normalizeSchoolDb({school:d});
- db.school=d;
- const synced=await save();
- role=null;await refreshSchoolSelect();$('schoolSelect').value=id;showSchool(false);
- $('smsg').textContent=synced?'تم حفظ بيانات المدرسة ومشاركتها مع الأجهزة المتصلة بالخادم.':'تم الحفظ على هذا الجهاز فقط؛ شغّل الخادم وافتح الموقع من رابطه لمشاركة البيانات.';
-};
-$('sedit').onclick=()=>showSchool(true);
-refreshSchoolSelect();
-showSchool(!db.school);
+ $('submitCodeRequest').onclick=async ()=>{
+  const data=schoolFormData(),reference=$('transferReference').value.trim(),button=$('submitCodeRequest');
+  if(!validSchoolForm(data)){$('codeRequestStatus').textContent='أكمل بيانات المدرسة الخمسة أولاً.';return}
+  if(!reference){$('codeRequestStatus').textContent='اكتب رقم العملية من رسالة/إيصال التحويل.';return}
+  button.disabled=true;$('codeRequestStatus').textContent='جارٍ إرسال طلب المراجعة...';
+  try{
+   const response=await fetch('/api/school-code-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,reference})});
+   const result=await response.json();
+   if(!response.ok)throw new Error(result.error||'تعذر إرسال الطلب.');
+   activeSchoolCodeToken=result.token;
+   activeSchoolCodeId=schoolKey(data);
+   try{sessionStorage.setItem(SCHOOL_CODE_TOKEN_KEY,JSON.stringify({token:result.token,schoolId:schoolKey(data),school:data}))}catch(e){}
+   await refreshSchoolCodeStatus();
+  }catch(error){$('codeRequestStatus').textContent=error.message||'تعذر إرسال الطلب.'}
+  finally{button.disabled=false}
+ };
+ $('unlockProgram').onclick=()=>activateSchoolWithCode(schoolFormData(),$('schoolAccessCode').value.trim(),false);
+ $('approvedCodeEnter').onclick=()=>activateSchoolWithCode(schoolFormData(),$('schoolCodeValue').textContent.trim(),true);
+showSchool();
+refreshSchoolSelect().then(()=>{
+ let record=null;
+ try{record=JSON.parse(sessionStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||'null')}catch(e){}
+ if(record?.school)restoreSchoolRequest(record);
+ refreshSchoolCodeStatus();
+});
+setInterval(refreshSchoolCodeStatus,10000);
+async function requestSchoolCodes(action,requestId){
+ const payload={password:$('schoolCodesPassword').value,action};
+ if(requestId)payload.requestId=requestId;
+ const response=await fetch('/api/school-codes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const result=await response.json();
+ if(!response.ok)throw new Error(result.error||'تعذر تحميل بيانات الأكواد.');
+ return result;
+}
+async function loadSchoolCodes(){
+ $('schoolCodesStatus').textContent='جارٍ تحميل الطلبات والأكواد...';
+ try{
+  const data=await requestSchoolCodes('list');
+  const pending=$('pendingCodeRequests'),codes=$('approvedSchoolCodes');
+  pending.textContent='';codes.textContent='';
+  pending.append(el('h3','','طلبات الدفع قيد المراجعة'));
+  if(!data.pending.length)pending.append(el('div','line','لا توجد طلبات معلقة.'));
+  data.pending.forEach(request=>{
+   const card=el('div','line'),school=request.school||{};
+   card.append(el('b','',school.sch||'مدرسة غير مسماة'));
+   card.append(el('p','',`المديرية: ${school.dir||'—'} · الإدارة: ${school.adm||'—'} · المرحلة: ${school.level||'—'}`));
+   card.append(el('p','',`رقم العملية: ${request.reference} · تاريخ الطلب: ${new Date(request.createdAt).toLocaleString('ar-EG')}`));
+   const approve=el('button','btn gold','تأكيد التحويل وإصدار الكود'),reject=el('button','btn light','رفض الطلب');
+   approve.type=reject.type='button';
+   approve.onclick=()=>reviewSchoolCodeRequest(request.id,'approve',approve);
+   reject.onclick=()=>reviewSchoolCodeRequest(request.id,'reject',reject);
+   card.append(approve,reject);pending.append(card);
+  });
+  codes.append(el('h3','','أكواد المدارس المعتمدة'));
+  if(!data.codes.length)codes.append(el('div','line','لا توجد أكواد معتمدة بعد.'));
+  data.codes.forEach(record=>codes.append(el('div','line',`${record.code} — ${record.school} (${record.level})`)));
+  $('schoolCodesStatus').textContent='تم تحميل البيانات.';
+ }catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تحميل بيانات الأكواد.'}
+}
+async function reviewSchoolCodeRequest(requestId,action,button){
+ button.disabled=true;$('schoolCodesStatus').textContent='جارٍ تحديث الطلب...';
+ try{
+  const result=await requestSchoolCodes(action,requestId);
+  await loadSchoolCodes();
+  $('schoolCodesStatus').textContent=result.status==='approved'?'تم اعتماد التحويل وإصدار الكود '+result.code+'.':'تم رفض الطلب.';
+ }catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تحديث الطلب.'}
+ finally{button.disabled=false}
+}
+$('loadSchoolCodes').onclick=loadSchoolCodes;
 async function syncActiveSchool(){
  const id=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(!id)return;
+ if(!schoolAccessFor(id)){clearSchoolAccess(id);return}
  const serverDb=await apiSchool(id);
  if(serverDb){db=normalizeSchoolDb(serverDb);save();showSchool(!db.school)}
  else if(db.school&&schoolKey(db.school)===id)await save();
@@ -1750,6 +1987,7 @@ syncActiveSchool();
 setInterval(async ()=>{
  const id=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(!id)return;
+ if(!schoolAccessFor(id)){clearSchoolAccess(id);return}
  const serverDb=await apiSchool(id);
  if(serverDb){
   const serverJson=JSON.stringify(serverDb);
