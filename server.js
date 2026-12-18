@@ -2,8 +2,9 @@ const http=require('http');
 const fs=require('fs');
 const path=require('path');
 const{
- createFileStore,schoolId,submitRequest,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
+ createFileStore,schoolId,submitRequest,createPaymobPayment,processPaymobNotification,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
 }=require('./lib/school-code-service');
+const{getPaymobConfig}=require('./lib/paymob');
 
 const port=Number(process.env.PORT||3000);
 const root=__dirname;
@@ -64,6 +65,31 @@ const server=http.createServer(async(req,res)=>{
   if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
   try{send(res,201,await submitRequest(schoolCodeStore,await readJson(req)))}
   catch(error){if(!error.status)console.error('Unable to create school code request:',error.message);send(res,error.status||500,{error:error.status?error.message:'تعذر إرسال طلب الكود الآن.'})}
+  return;
+ }
+ if(p==='/api/paymob-payment'){
+  if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
+  try{
+   const config=getPaymobConfig(process.env,port);
+   send(res,201,await createPaymobPayment(schoolCodeStore,await readJson(req),config));
+  }catch(error){
+   if(error.status&&error.status<500){send(res,error.status,{error:error.message});return}
+   if(error.code!=='PAYMOB_CONFIG')console.error('Unable to create Paymob checkout:',error.message);
+   send(res,503,{error:error.code==='PAYMOB_CONFIG'?'خدمة الدفع غير مضبوطة بعد على الخادم.':'تعذر إنشاء رابط الدفع الآن. حاول مرة أخرى لاحقًا.'});
+  }
+  return;
+ }
+ if(p==='/api/paymob-webhook'){
+  if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
+  try{
+   const config=getPaymobConfig(process.env,port);
+   const result=await processPaymobNotification(schoolCodeStore,await readJson(req),url.searchParams.get('hmac'),config);
+   send(res,200,{received:true,...result});
+  }catch(error){
+   if(!error.status&&error.code!=='PAYMOB_CONFIG')console.error('Unable to process Paymob callback:',error.message);
+   const status=error.status||(error.code==='PAYMOB_CONFIG'?503:500);
+   send(res,status,{error:error.status?error.message:error.code==='PAYMOB_CONFIG'?'Paymob callback is not configured.':'Unable to process Paymob callback.'});
+  }
   return;
  }
  if(p==='/api/school-code-status'){

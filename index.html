@@ -845,7 +845,6 @@ img,video,canvas,svg{max-width:100%;height:auto}
 #codePayment>button,#schoolAccess>button,#schoolCodeResult button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:bold 14px Tahoma;cursor:pointer}
 #codePayment>button:disabled,#schoolAccess>button:disabled{opacity:.6;cursor:wait}
 #startPayment{display:block;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;text-align:center;font:bold 15px Tahoma;cursor:pointer}
-#copyWalletFallback{width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font:bold 13px Tahoma;cursor:pointer}
 #paymentLaunchStatus{margin-top:8px;line-height:1.8}
 #codeRequestStatus,#schoolAccessStatus,#schoolCodesStatus{margin-top:8px;line-height:1.8}
 #schoolCodeResult{display:grid;gap:5px;margin-top:12px;padding:14px;text-align:center;border:2px solid #b9dccb;border-radius:12px;background:#eef5f1;color:#0b5c40}
@@ -927,7 +926,7 @@ img,video,canvas,svg{max-width:100%;height:auto}
     <div class="st-school-head">
      <span class="st-kicker">ابدأ من مدرستك</span>
      <h2>دخول إلى برنامج الرصد</h2>
-     <p>اختر مدرستك أو سجّل بياناتها، ثم ادفع الرسوم وانتظر اعتماد التحويل لإتاحة الدخول.</p>
+     <p>اختر مدرستك أو سجّل بياناتها، ثم ادفع إلكترونيًا لتفعيل الدخول تلقائيًا.</p>
     </div>
     <div class="st-card">
      <h2>بيانات المؤسسة التعليمية</h2>
@@ -941,19 +940,18 @@ img,video,canvas,svg{max-width:100%;height:auto}
     </div>
     <div class="st-card" id="codePayment">
      <h2>دفع رسوم الاشتراك</h2>
-     <p>رسوم الاشتراك الدائم 60 جنيهًا لمرة واحدة. اضغط الزر لفتح طلب التحويل في فودافون كاش، ثم راجع الرقم والمبلغ وأكّد التحويل من هاتفك.</p>
-     <button id="startPayment" type="button">دفع رسوم الاشتراك — 60 جنيهًا</button>
-     <button id="copyWalletFallback" type="button" hidden>نسخ رقم المحفظة لاستخدامها يدويًا</button>
+     <p>رسوم الاشتراك الدائم 60 جنيهًا لمرة واحدة. أدخل رقم محفظة فودافون كاش، ثم أكمل الدفع الآمن في صفحة Paymob. سيظهر كود المدرسة تلقائيًا بعد تأكيد الدفع.</p>
+     <label>رقم محفظة فودافون كاش<input id="paymentWalletNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010xxxxxxxx"></label>
+     <label>البريد الإلكتروني للإيصال<input id="paymentEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
+     <button id="startPayment" type="button">الدفع عبر فودافون كاش — 60 جنيهًا</button>
      <div id="paymentLaunchStatus" role="status"></div>
-     <p class="payment-note">سيطلب فودافون كاش رقمك السري لإتمام الدفع. بعد التحويل، أرسل رقم العملية؛ لا يُفتح البرنامج إلا بعد مراجعة المسؤول واعتماد التحويل.</p>
-     <label>رقم العملية<input id="transferReference" autocomplete="off" maxlength="80" placeholder="رقم العملية في رسالة/إيصال التحويل"></label>
-     <button id="submitCodeRequest" type="button">أرسلت التحويل — إرسال للمراجعة</button>
+     <p class="payment-note">ستنتقل إلى صفحة دفع Paymob لاختيار فودافون كاش وتأكيد العملية. لا تشارك الرقم السري للمحفظة مع أي شخص.</p>
      <div id="codeRequestStatus" role="status"></div>
      <div id="schoolCodeResult" hidden><span>تم اعتماد الدفع — كود المدرسة</span><strong id="schoolCodeValue" dir="ltr"></strong><button id="approvedCodeEnter" type="button">فتح البرنامج</button></div>
     </div>
     <div class="st-card" id="schoolAccess">
      <h2>دخول بعد اعتماد الدفع</h2>
-     <p>أدخل كود المدرسة الذي يظهر بعد مراجعة التحويل. لا يمكن فتح البرنامج بدونه.</p>
+     <p>أدخل كود المدرسة الذي يظهر تلقائيًا بعد تأكيد الدفع. لا يمكن فتح البرنامج بدونه.</p>
      <label>كود المدرسة<input id="schoolAccessCode" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="أدخل الكود المكوّن من 4 أرقام"></label>
      <button id="unlockProgram" type="button">التحقق وفتح البرنامج</button>
      <div id="schoolAccessStatus" role="status"></div>
@@ -1856,9 +1854,10 @@ async function activateSchoolWithCode(data,code,automatic){
 function showCodeRequestStatus(data){
  $('schoolCodeResult').hidden=data.status!=='approved';
  $('schoolCodeValue').textContent=data.code||'';
- if(data.status==='approved')$('codeRequestStatus').textContent='تم تأكيد التحويل واعتماد المدرسة.';
- else if(data.status==='rejected')$('codeRequestStatus').textContent='تعذر اعتماد الطلب. راجع المسؤول وتحقق من رقم العملية.';
- else $('codeRequestStatus').textContent='تم استلام الطلب. سيظهر الكود هنا بعد مراجعة التحويل.';
+ if(data.status==='approved')$('codeRequestStatus').textContent='تم تأكيد الدفع وإصدار كود المدرسة تلقائيًا.';
+ else if(data.status==='failed')$('codeRequestStatus').textContent='لم يتأكد نجاح الدفع. يمكنك إعادة المحاولة أو مراجعة حالة العملية في Paymob.';
+ else if(data.status==='rejected')$('codeRequestStatus').textContent='تعذر اعتماد طلب التحويل اليدوي القديم. راجع المسؤول.';
+ else $('codeRequestStatus').textContent='بانتظار تأكيد Paymob للدفع. سيتم تحديث الحالة تلقائيًا.';
 }
 function restoreSchoolRequest(record){
  if(!record?.school)return;
@@ -1872,7 +1871,7 @@ function restoreSchoolRequest(record){
 }
 async function refreshSchoolCodeStatus(){
  let token=activeSchoolCodeToken,record=null;
- try{record=JSON.parse(sessionStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||'null')}catch(e){}
+ try{record=JSON.parse(localStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||sessionStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||'null')}catch(e){}
  if(record?.token)token=record.token;
  if(!token)return;
  const requestSchoolId=record?.schoolId||activeSchoolCodeId;
@@ -1912,56 +1911,35 @@ $('schoolSelect').onchange=async ()=>{
  db=normalizeSchoolDb({school:data||{}});
  role=null;sessionStorage.removeItem('activeTeacherId');
  showSchool();
- if(!data)$('smsg').textContent='أكمل بيانات المدرسة، ثم أرسل إثبات الدفع للمراجعة.';
+ if(!data)$('smsg').textContent='أكمل بيانات المدرسة، ثم ادفع إلكترونيًا لتفعيل الاشتراك.';
 };
-const VODAFONE_WALLET_NUMBER='01091297793';
-$('startPayment').onclick=()=>{
- const userAgent=navigator.userAgent;
- const isPhone=/Android|iPhone|iPad|iPod/i.test(userAgent)||(/Macintosh/i.test(userAgent)&&navigator.maxTouchPoints>1);
- if(!isPhone){
-  $('copyWalletFallback').hidden=false;
-  $('paymentLaunchStatus').textContent='فتح فودافون كاش يحتاج هاتفًا. افتح الموقع على هاتفك واضغط الزر، أو انسخ رقم المحفظة وأرسل 60 جنيهًا يدويًا.';
-  return;
- }
- $('paymentLaunchStatus').textContent='جارٍ فتح طلب التحويل على الهاتف...';
- window.location.href='tel:*9*7*'+VODAFONE_WALLET_NUMBER+'*60%23';
- setTimeout(()=>{
-  if(document.visibilityState==='visible'){
-   $('copyWalletFallback').hidden=false;
-   $('paymentLaunchStatus').textContent='إذا لم تفتح شاشة التحويل، انسخ الرقم واستخدم فودافون كاش أو اطلب *9*7# ثم أدخل الرقم والمبلغ.';
-  }
- },1800);
-};
-$('copyWalletFallback').onclick=async ()=>{
+$('startPayment').onclick=async ()=>{
+ const data=schoolFormData(),phoneNumber=$('paymentWalletNumber').value.trim(),email=$('paymentEmail').value.trim(),button=$('startPayment');
+ if(!validSchoolForm(data)){$('codeRequestStatus').textContent='أكمل بيانات المدرسة الخمسة أولاً.';return}
+ if(!phoneNumber){$('codeRequestStatus').textContent='أدخل رقم محفظة فودافون كاش أولاً.';return}
+ if(!$('paymentEmail').checkValidity()){$('codeRequestStatus').textContent='أدخل بريدًا إلكترونيًا صحيحًا لاستلام بيانات الإيصال.';return}
+ button.disabled=true;
+ $('paymentLaunchStatus').textContent='جارٍ إنشاء عملية الدفع الآمنة...';
+ $('codeRequestStatus').textContent='';
  try{
-  await navigator.clipboard.writeText(VODAFONE_WALLET_NUMBER);
- }catch(error){
-  const field=document.createElement('textarea');
-  field.value=VODAFONE_WALLET_NUMBER;field.style.position='fixed';field.style.opacity='0';
-  let copied=false;
-  try{document.body.appendChild(field);field.select();copied=typeof document.execCommand==='function'&&document.execCommand('copy')}
-  catch(copyError){copied=false}
-  finally{field.remove()}
-  if(!copied){$('paymentLaunchStatus').textContent='تعذر نسخ الرقم تلقائيًا. افتح الموقع على الهاتف واستخدم زر الدفع.';return}
- }
- $('paymentLaunchStatus').textContent='تم نسخ رقم المحفظة. أرسِل 60 جنيهًا من فودافون كاش، ثم أرسل رقم العملية للمراجعة.';
-};
- $('submitCodeRequest').onclick=async ()=>{
-  const data=schoolFormData(),reference=$('transferReference').value.trim(),button=$('submitCodeRequest');
-  if(!validSchoolForm(data)){$('codeRequestStatus').textContent='أكمل بيانات المدرسة الخمسة أولاً.';return}
-  if(!reference){$('codeRequestStatus').textContent='اكتب رقم العملية من رسالة/إيصال التحويل.';return}
-  button.disabled=true;$('codeRequestStatus').textContent='جارٍ إرسال طلب المراجعة...';
-  try{
-   const response=await fetch('/api/school-code-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,reference})});
-   const result=await response.json();
-   if(!response.ok)throw new Error(result.error||'تعذر إرسال الطلب.');
-   activeSchoolCodeToken=result.token;
-   activeSchoolCodeId=schoolKey(data);
-   try{sessionStorage.setItem(SCHOOL_CODE_TOKEN_KEY,JSON.stringify({token:result.token,schoolId:schoolKey(data),school:data}))}catch(e){}
+  const response=await fetch('/api/paymob-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,phoneNumber,email})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'تعذر إنشاء رابط الدفع.');
+  activeSchoolCodeToken=result.token;
+  activeSchoolCodeId=schoolKey(data);
+  localStorage.setItem(SCHOOL_CODE_TOKEN_KEY,JSON.stringify({token:result.token,schoolId:schoolKey(data),school:data}));
+  if(result.status==='approved'){
    await refreshSchoolCodeStatus();
-  }catch(error){$('codeRequestStatus').textContent=error.message||'تعذر إرسال الطلب.'}
-  finally{button.disabled=false}
- };
+   return;
+  }
+  if(typeof result.checkoutUrl!=='string'||!/^https:\/\/eg\.checkout\.paymob\.com\//.test(result.checkoutUrl))throw new Error('أعاد مزود الدفع رابطًا غير صالح.');
+  $('paymentLaunchStatus').textContent='تم إنشاء عملية الدفع. سيتم تحويلك الآن إلى Paymob.';
+  window.location.assign(result.checkoutUrl);
+ }catch(error){
+  $('paymentLaunchStatus').textContent=error.message||'تعذر بدء الدفع.';
+  button.disabled=false;
+ }
+};
  $('unlockProgram').onclick=()=>activateSchoolWithCode(schoolFormData(),$('schoolAccessCode').value.trim(),false);
  $('approvedCodeEnter').onclick=()=>activateSchoolWithCode(schoolFormData(),$('schoolCodeValue').textContent.trim(),true);
  $('adminEntryButton').onclick=async ()=>{
@@ -1981,8 +1959,12 @@ $('copyWalletFallback').onclick=async ()=>{
 showSchool();
 refreshSchoolSelect().then(()=>{
  let record=null;
- try{record=JSON.parse(sessionStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||'null')}catch(e){}
+ try{record=JSON.parse(localStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||sessionStorage.getItem(SCHOOL_CODE_TOKEN_KEY)||'null')}catch(e){}
  if(record?.school)restoreSchoolRequest(record);
+ if(new URLSearchParams(location.search).get('payment')==='return'){
+  $('paymentLaunchStatus').textContent='عدت من صفحة Paymob. جارٍ التحقق من نتيجة الدفع...';
+  history.replaceState(null,'',location.pathname+location.hash);
+ }
  refreshSchoolCodeStatus();
 });
 setInterval(refreshSchoolCodeStatus,10000);
