@@ -2,7 +2,7 @@ const http=require('http');
 const fs=require('fs');
 const path=require('path');
 const{
- createFileStore,schoolId,submitRequest,requestStatus,createSchoolAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
+ createFileStore,schoolId,submitRequest,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
 }=require('./lib/school-code-service');
 
 const port=Number(process.env.PORT||3000);
@@ -78,6 +78,14 @@ const server=http.createServer(async(req,res)=>{
   if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
   try{send(res,200,await createSchoolAccess(schoolCodeStore,await readJson(req),req.socket.remoteAddress))}
   catch(error){if(!error.status)console.error('Unable to verify school access:',error.message);send(res,error.status||500,{error:error.status?error.message:'تعذر التحقق من كود المدرسة الآن.'})}
+  return;
+ }
+ if(p==='/api/admin-access'){
+  if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
+  try{
+   const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').split(',')[0].trim();
+   send(res,200,await createAdminAccess(schoolCodeStore,(await readJson(req)).password,ip,process.env.SCHOOL_CODES_PASSWORD));
+  }catch(error){if(!error.status)console.error('Unable to verify administrator access:',error.message);send(res,error.status||500,{error:error.status?error.message:'تعذر التحقق من دخول المسؤول الآن.'})}
   return;
  }
  if(p==='/api/school-codes'){

@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const{
- createFileStore,submitRequest,requestStatus,createSchoolAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
+ createFileStore,submitRequest,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
 }=require('../lib/school-code-service');
 
 class MemoryStore{
@@ -73,6 +73,13 @@ test('school access code attempts are rate limited',async()=>{
  await reviewRequest(store,id,'approve');
  for(let i=0;i<5;i++)await assert.rejects(createSchoolAccess(store,{school:sadat.school,code:'9999'},'127.0.0.1'),{status:401});
  await assert.rejects(createSchoolAccess(store,{school:sadat.school,code:'3003'},'127.0.0.1'),{status:429});
+});
+
+test('administrator can bypass school payment with the server password',async()=>{
+ const store=new MemoryStore();
+ const access=await createAdminAccess(store,'121212','127.0.0.1','121212');
+ await authorizeSchoolAccess(store,access.token,'school-not-yet-paid');
+ await assert.rejects(createAdminAccess(store,'wrong','127.0.0.1','121212'),{status:401});
 });
 
 test('file-backed ledger persists the approved school code',async()=>{

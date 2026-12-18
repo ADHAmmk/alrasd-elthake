@@ -851,9 +851,9 @@ img,video,canvas,svg{max-width:100%;height:auto}
 #schoolCodeResult{display:grid;gap:5px;margin-top:12px;padding:14px;text-align:center;border:2px solid #b9dccb;border-radius:12px;background:#eef5f1;color:#0b5c40}
 #schoolCodeResult strong{font-size:32px;letter-spacing:.1em}
 #schoolCodeResult button{margin-top:8px}
-#schoolCodeAdmin{margin-top:28px;padding:14px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff0b;color:#e8eef6;text-align:right}
-#schoolCodeAdmin summary{cursor:pointer;font-size:13px;font-weight:bold}
-#schoolCodeAdmin .form{margin-top:12px}
+#schoolCodeAdmin,#adminEntry{margin-top:18px;padding:14px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff0b;color:#e8eef6;text-align:right}
+#schoolCodeAdmin summary,#adminEntry summary{cursor:pointer;font-size:13px;font-weight:bold}
+#schoolCodeAdmin .form,#adminEntry .form{margin-top:12px}
 #pendingCodeRequests .line{display:grid;gap:7px}
 #pendingCodeRequests .line p{margin:0;line-height:1.7}
 #pendingCodeRequests .line .btn{margin:4px}
@@ -958,6 +958,10 @@ img,video,canvas,svg{max-width:100%;height:auto}
      <button id="unlockProgram" type="button">التحقق وفتح البرنامج</button>
      <div id="schoolAccessStatus" role="status"></div>
     </div>
+    <details id="adminEntry">
+     <summary>دخول المسؤول دون دفع</summary>
+     <div class="form"><p>اختر المدرسة أولاً، ثم أدخل كلمة مرور المسؤول.</p><label>كلمة مرور المسؤول<input id="adminEntryPassword" type="password" autocomplete="current-password"></label><button class="btn gold" id="adminEntryButton" type="button">دخول المسؤول</button><div id="adminEntryStatus" role="status"></div></div>
+    </details>
     <details id="schoolCodeAdmin">
      <summary>إدارة طلبات الدفع والأكواد — للمسؤول</summary>
      <div class="form"><label>كلمة مرور الإدارة<input id="schoolCodesPassword" type="password" autocomplete="current-password"></label><button class="btn gold" id="loadSchoolCodes" type="button">عرض الطلبات والأكواد</button><div id="schoolCodesStatus" role="status"></div></div>
@@ -1089,14 +1093,14 @@ let activatedSchoolId='';
 function schoolAccessFor(id){
  try{
   const record=JSON.parse(localStorage.getItem(SCHOOL_ACCESS_KEY)||'null');
-  if(record?.schoolId===id&&typeof record.token==='string'&&record.expiresAt>Date.now())return record;
+  if((record?.schoolId===id||record?.isAdmin===true)&&typeof record.token==='string'&&record.expiresAt>Date.now())return record;
  }catch(e){}
  return null;
 }
 function clearSchoolAccess(id){
  let record=null;
  try{record=JSON.parse(localStorage.getItem(SCHOOL_ACCESS_KEY)||'null')}catch(e){}
- if(record?.schoolId!==id)return;
+ if(record?.schoolId!==id&&record?.isAdmin!==true)return;
  localStorage.removeItem(SCHOOL_ACCESS_KEY);
  activatedSchoolId='';
  if($('start').hidden){
@@ -1960,6 +1964,20 @@ $('copyWalletFallback').onclick=async ()=>{
  };
  $('unlockProgram').onclick=()=>activateSchoolWithCode(schoolFormData(),$('schoolAccessCode').value.trim(),false);
  $('approvedCodeEnter').onclick=()=>activateSchoolWithCode(schoolFormData(),$('schoolCodeValue').textContent.trim(),true);
+ $('adminEntryButton').onclick=async ()=>{
+  const data=schoolFormData(),button=$('adminEntryButton');
+  if(!validSchoolForm(data)){$('adminEntryStatus').textContent='اختر المدرسة وأكمل بياناتها أولاً.';return}
+  button.disabled=true;$('adminEntryStatus').textContent='جارٍ التحقق من كلمة مرور المسؤول...';
+  try{
+   const response=await fetch('/api/admin-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('adminEntryPassword').value})});
+   const result=await response.json();
+   if(!response.ok)throw new Error(result.error||'تعذر التحقق من كلمة مرور المسؤول.');
+   localStorage.setItem(SCHOOL_ACCESS_KEY,JSON.stringify({token:result.token,schoolId:'*',isAdmin:true,expiresAt:result.expiresAt}));
+   activatedSchoolId='';
+   if(!await activateSchoolWithCode(data,'',true))throw new Error($('schoolAccessStatus').textContent||'تعذر فتح البرنامج.');
+  }catch(error){$('adminEntryStatus').textContent=error.message||'تعذر دخول المسؤول.'}
+  finally{button.disabled=false}
+ };
 showSchool();
 refreshSchoolSelect().then(()=>{
  let record=null;
