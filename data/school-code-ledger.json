@@ -3,5 +3,10 @@
     "schoolId": "*",
     "isAdmin": true,
     "expiresAt": 1800225197515
+  },
+  "rasd1:school-codes:access:c655035808071884fd78e2d4df37136d660d7dd9455f62ad89ae52eb68db517e": {
+    "schoolId": "*",
+    "isAdmin": true,
+    "expiresAt": 1800225455320
   }
 }

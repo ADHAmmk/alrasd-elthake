@@ -574,7 +574,7 @@ input.bad {
 /* Scene Layout (flex-column prevents copy/mockup overlap at every height!) */
 #start .st-scene {
   position: absolute;
-  inset: 84px clamp(14px, 4vw, 48px) 58px;
+  inset: 84px clamp(14px, 4vw, 48px) 74px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -639,12 +639,12 @@ input.bad {
 
 #start .st-copy h1,
 #start .st-copy h2 {
-  margin: 14px 0 10px;
+  margin: 14px 0 18px;
   color: #ffffff;
   font-size: clamp(28px, 4.9vw, 60px);
   font-weight: 900;
-  line-height: 1.24;
-  letter-spacing: -0.025em;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
   text-shadow: 0 12px 42px rgba(0, 0, 0, 0.36);
 }
 
@@ -672,14 +672,14 @@ input.bad {
   flex: 0 0 auto;
   width: min(880px, 100%);
   padding: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 22px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-  box-shadow: 0 38px 100px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(224, 188, 92, 0.12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 38px 100px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(224, 188, 92, 0.14);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  opacity: var(--dashboard-opacity, 0.9);
-  transform: translateY(var(--dashboard-y, 32px)) scale(var(--dashboard-scale, 0.92));
+  opacity: var(--dashboard-opacity, 0.94);
+  transform: translateY(var(--dashboard-y, 12px)) scale(var(--dashboard-scale, 0.96));
   transform-origin: 50% 100%;
   will-change: opacity, transform;
 }
@@ -1010,7 +1010,7 @@ input.bad {
   font-weight: 800;
 }
 
-#start .st-step span {
+#start .st-step > div span {
   display: block;
   color: #a9bcd4;
   font-size: 12px;
@@ -1024,7 +1024,7 @@ input.bad {
   background:
     radial-gradient(circle at 86% 12%, rgba(200, 159, 55, 0.11), transparent 22rem),
     radial-gradient(circle at 12% 30%, rgba(37, 99, 235, 0.08), transparent 24rem),
-    linear-gradient(180deg, #102a49 0%, #e7eef8 11%, #f3f6fb 28%, #edf2f9 100%);
+    linear-gradient(180deg, #102a49 0%, #dce6f5 8%, #f3f6fb 18%, #edf2f9 100%);
   color: var(--ink);
   text-align: center;
 }
@@ -2026,6 +2026,7 @@ input.bad {
 
 .welcome-metrics div {
   padding: 16px 15px;
+  text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 17px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
@@ -2696,7 +2697,7 @@ tbody tr:hover {
 
 .pick {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding: 16px;
   background: var(--surface);
@@ -3410,10 +3411,12 @@ body.pad .main { padding-bottom: 290px; }
   #start .st-story { height: 245vh; height: 245svh; }
   #start .st-stage { min-height: 580px; }
   #start .st-stage::after { top: 63px; }
-  #start .st-scene { inset: 74px 14px 54px; gap: 10px; }
+  #start .st-scene { inset: 74px 14px 68px; gap: 10px; }
   #start .st-copy-stack { min-height: 155px; }
   #start .st-copy h1, #start .st-copy h2 { font-size: clamp(25px, 7.6vw, 38px); }
   #start .st-dashboard { padding: 6px; border-radius: 16px; }
+  #start .st-dashboard-head { padding: 9px 11px; }
+  #start .st-dashboard-head > span { display: none; }
   #start .st-dashboard-body { grid-template-columns: 1fr; gap: 8px; padding: 10px; }
   #start .st-mock-table-wrap { display: none; }
   #start .st-after { padding: 64px 16px 60px; }
@@ -3503,7 +3506,7 @@ body.pad .main { padding-bottom: 290px; }
        <div class="st-dashboard-body">
         <div class="st-dashboard-stat">
          <div><small>الفصول النشطة</small><b>٧ فصول</b></div>
-         <div><small>نسبة الإنجاز</small><b>٨٦٪</b></div>
+         <div><small>نسبة الإنجاز</small><b dir="ltr">86%</b></div>
          <div><small>الكشوف المرسلة</small><b>١٢ كشفًا</b></div>
          <div><small>المواد الدراسية</small><b>١١ مادة</b></div>
         </div>
@@ -4767,7 +4770,7 @@ function renderIntro(){
  const first=1-introEase(.12,.43,progress);
  const second=introEase(.18,.4,progress)*(1-introEase(.52,.7,progress));
  const third=introEase(.55,.82,progress);
- const dashboard=.42+introEase(.06,.62,progress)*.58; const navEl=$('stNav');if(navEl)navEl.classList.toggle('scrolled',introStart.scrollTop>40);
+ const dashboard=.88+introEase(.04,.55,progress)*.12; const navEl=$('stNav');if(navEl)navEl.classList.toggle('scrolled',introStart.scrollTop>40);
  introStart.style.setProperty('--intro-progress',progress.toFixed(3));
  introStart.style.setProperty('--intro-zoom',(1+progress*.075).toFixed(3));
  introStart.style.setProperty('--intro-ring',(1+progress*.12).toFixed(3));
@@ -4779,8 +4782,8 @@ function renderIntro(){
  introStart.style.setProperty('--copy-three',third.toFixed(3));
  introStart.style.setProperty('--copy-three-y',((1-third)*18).toFixed(1)+'px');
  introStart.style.setProperty('--dashboard-opacity',dashboard.toFixed(3));
- introStart.style.setProperty('--dashboard-y',((1-dashboard)*36).toFixed(1)+'px');
- introStart.style.setProperty('--dashboard-scale',(0.91+dashboard*.09).toFixed(3));
+ introStart.style.setProperty('--dashboard-y',((1-dashboard)*24).toFixed(1)+'px');
+ introStart.style.setProperty('--dashboard-scale',(0.95+dashboard*.05).toFixed(3));
 }
 function queueIntro(){if(!introFrame)introFrame=requestAnimationFrame(renderIntro)}
 introStart.addEventListener('scroll',queueIntro,{passive:true});
