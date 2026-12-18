@@ -844,7 +844,9 @@ img,video,canvas,svg{max-width:100%;height:auto}
 #codePayment label,#schoolAccess label{display:grid;gap:5px;margin:12px 0;font-size:12px}
 #codePayment>button,#schoolAccess>button,#schoolCodeResult button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:bold 14px Tahoma;cursor:pointer}
 #codePayment>button:disabled,#schoolAccess>button:disabled{opacity:.6;cursor:wait}
-#startPayment{display:block;width:100%;padding:13px;border-radius:10px;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;text-align:center;text-decoration:none;font:bold 15px Tahoma}
+#startPayment{display:block;width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(145deg,#e2c879,#c6a24a);color:#14263d;text-align:center;font:bold 15px Tahoma;cursor:pointer}
+#copyWalletFallback{width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);font:bold 13px Tahoma;cursor:pointer}
+#paymentLaunchStatus{margin-top:8px;line-height:1.8}
 #codeRequestStatus,#schoolAccessStatus,#schoolCodesStatus{margin-top:8px;line-height:1.8}
 #schoolCodeResult{display:grid;gap:5px;margin-top:12px;padding:14px;text-align:center;border:2px solid #b9dccb;border-radius:12px;background:#eef5f1;color:#0b5c40}
 #schoolCodeResult strong{font-size:32px;letter-spacing:.1em}
@@ -940,7 +942,9 @@ img,video,canvas,svg{max-width:100%;height:auto}
     <div class="st-card" id="codePayment">
      <h2>دفع رسوم الاشتراك</h2>
      <p>رسوم الاشتراك الدائم 60 جنيهًا لمرة واحدة. اضغط الزر لفتح طلب التحويل في فودافون كاش، ثم راجع الرقم والمبلغ وأكّد التحويل من هاتفك.</p>
-     <a id="startPayment" href="tel:*9*7*01091297793*60%23">دفع رسوم الاشتراك — 60 جنيهًا</a>
+     <button id="startPayment" type="button">دفع رسوم الاشتراك — 60 جنيهًا</button>
+     <button id="copyWalletFallback" type="button" hidden>نسخ رقم المحفظة لاستخدامها يدويًا</button>
+     <div id="paymentLaunchStatus" role="status"></div>
      <p class="payment-note">سيطلب فودافون كاش رقمك السري لإتمام الدفع. بعد التحويل، أرسل رقم العملية؛ لا يُفتح البرنامج إلا بعد مراجعة المسؤول واعتماد التحويل.</p>
      <label>رقم العملية<input id="transferReference" autocomplete="off" maxlength="80" placeholder="رقم العملية في رسالة/إيصال التحويل"></label>
      <button id="submitCodeRequest" type="button">أرسلت التحويل — إرسال للمراجعة</button>
@@ -1905,6 +1909,38 @@ $('schoolSelect').onchange=async ()=>{
  role=null;sessionStorage.removeItem('activeTeacherId');
  showSchool();
  if(!data)$('smsg').textContent='أكمل بيانات المدرسة، ثم أرسل إثبات الدفع للمراجعة.';
+};
+const VODAFONE_WALLET_NUMBER='01091297793';
+$('startPayment').onclick=()=>{
+ const userAgent=navigator.userAgent;
+ const isPhone=/Android|iPhone|iPad|iPod/i.test(userAgent)||(/Macintosh/i.test(userAgent)&&navigator.maxTouchPoints>1);
+ if(!isPhone){
+  $('copyWalletFallback').hidden=false;
+  $('paymentLaunchStatus').textContent='فتح فودافون كاش يحتاج هاتفًا. افتح الموقع على هاتفك واضغط الزر، أو انسخ رقم المحفظة وأرسل 60 جنيهًا يدويًا.';
+  return;
+ }
+ $('paymentLaunchStatus').textContent='جارٍ فتح طلب التحويل على الهاتف...';
+ window.location.href='tel:*9*7*'+VODAFONE_WALLET_NUMBER+'*60%23';
+ setTimeout(()=>{
+  if(document.visibilityState==='visible'){
+   $('copyWalletFallback').hidden=false;
+   $('paymentLaunchStatus').textContent='إذا لم تفتح شاشة التحويل، انسخ الرقم واستخدم فودافون كاش أو اطلب *9*7# ثم أدخل الرقم والمبلغ.';
+  }
+ },1800);
+};
+$('copyWalletFallback').onclick=async ()=>{
+ try{
+  await navigator.clipboard.writeText(VODAFONE_WALLET_NUMBER);
+ }catch(error){
+  const field=document.createElement('textarea');
+  field.value=VODAFONE_WALLET_NUMBER;field.style.position='fixed';field.style.opacity='0';
+  let copied=false;
+  try{document.body.appendChild(field);field.select();copied=typeof document.execCommand==='function'&&document.execCommand('copy')}
+  catch(copyError){copied=false}
+  finally{field.remove()}
+  if(!copied){$('paymentLaunchStatus').textContent='تعذر نسخ الرقم تلقائيًا. افتح الموقع على الهاتف واستخدم زر الدفع.';return}
+ }
+ $('paymentLaunchStatus').textContent='تم نسخ رقم المحفظة. أرسِل 60 جنيهًا من فودافون كاش، ثم أرسل رقم العملية للمراجعة.';
 };
  $('submitCodeRequest').onclick=async ()=>{
   const data=schoolFormData(),reference=$('transferReference').value.trim(),button=$('submitCodeRequest');
