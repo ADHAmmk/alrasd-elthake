@@ -5377,9 +5377,15 @@ async function loadSchoolCodes(){
     catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر حذف المدرسة.';remove.disabled=false}
    };
    line.append(copy,edit,remove);
-   if(record.active){const stop=el('button','btn light','إيقاف التفعيل');stop.type='button';stop.onclick=()=>toggleSchoolActivation(record.schoolId,true,stop);line.append(stop)}
-   else if(record.suspended){const resume=el('button','btn gold','إعادة تفعيل الكود');resume.type='button';resume.onclick=()=>toggleSchoolActivation(record.schoolId,false,resume);line.append(resume)}
-   else {const activate=el('button','btn gold','تأكيد الدفع وتفعيل الكود');activate.type='button';activate.onclick=()=>activateRegisteredSchoolCode(record.schoolId,activate);line.append(activate)}
+   const activate=el('button','btn gold',record.active?'✓ الكود مفعّل':record.suspended?'✓ إعادة تفعيل الكود':'✓ تأكيد الدفع وتفعيل الكود');
+   activate.type='button';activate.disabled=record.active===true;
+   activate.title=record.active?'المدرسة مفعّلة بالفعل':'تفعيل أو إعادة تفعيل دخول المدرسة';
+   activate.onclick=()=>activateRegisteredSchoolCode(record.schoolId,activate);
+   const deactivate=el('button','btn light',record.suspended?'⛔ تم إلغاء التفعيل':'⛔ إلغاء التفعيل');
+   deactivate.type='button';deactivate.disabled=record.suspended===true;
+   deactivate.title=record.suspended?'دخول المدرسة متوقف بالفعل':'إيقاف دخول المدرسة مع الاحتفاظ ببياناتها وكودها';
+   deactivate.onclick=()=>toggleSchoolActivation(record.schoolId,true,deactivate);
+   line.append(activate,deactivate);
    codes.append(line);
   });
   $('schoolCodesStatus').textContent='تم تحميل البيانات.';
