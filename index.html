@@ -4646,7 +4646,7 @@ function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q'
  c.forEach((x,j)=>{const b=b2('',j===tc?'on':'',()=>{tc=j;if(voice){tap(true);listenGrade(at,j,x[1])}else tap()});b.setAttribute('aria-label',x[0]+' درجة الطالب '+nm(at));b.append(el('small','',x[0]),el('b','',absent?'غ':val(at,j)||'—'));cells.append(b)});
  const tb=el('div','qsum');tb.append(el('small','','المجموع '+fmax()),el('b','',total(at)));if(!sheet().tot)cells.append(tb);
  box.append(who,cells,el('div','qsub',absent?'مسجل غائب':voice?'اضغط مربع '+c[tc][0]+' وقل الدرجة.':'اضغط درجة '+c[tc][0]+' من '+max));
- let g;if(voice){g=el('div','note','التعرف الصوتي يعمل محليًا إذا كان مدعومًا في المتصفح.')}
+ let g;if(voice){g=el('div','note','التعرف الصوتي العربي يستخدم خدمة المتصفح وقد يحتاج إلى اتصال بالإنترنت. اسمح باستخدام الميكروفون.')}
  else if(sheet().tot){let typed='';g=el('div');const shown=el('div','qtyped','—');const pad=el('div','grid');pad.style.setProperty('--c',3);pad.dir='ltr';
   const go=()=>{if(typed===''||!valid(typed,max)){shown.textContent='من 0 إلى '+max;typed='';return}put(at,tc,typed);at++;tc=0;tap()};
   ['7','8','9','4','5','6','1','2','3','.','0','⌫'].forEach(k=>pad.append(b2(k,'',()=>{typed=k==='⌫'?typed.slice(0,-1):typed+k;shown.textContent=typed||'—'})));
@@ -4672,17 +4672,18 @@ function parse(text){const t=num(text.replace(/[أإآ]/g,'ا').replace(/ة/g,'�
  return out}
 function keyboardSpeechFallback(status,i,j,message,input){status.textContent=message;
  status.append(b2('إدخال بالكتابة أو ميكروفون لوحة المفاتيح','btn light',()=>{if(!input)closeQ();const target=input||$('g'+i+'_'+j);if(target){target.inputMode='text';target.focus()}}))}
-function listenGrade(i,j,max,input,mic){const status=input?$('msg'):q.querySelector('.qsub'),Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listenGrade(i,j,max,input,mic){
+ const status=input?$('msg'):q.querySelector('.qsub'),Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
  const fallback=message=>keyboardSpeechFallback(status,i,j,message,input);
  if(activeRecognition){status.textContent='انتظر حتى ينتهي الاستماع الحالي.';return}
- if(!Speech){fallback('التعرف الصوتي المحلي غير مدعوم في هذا المتصفح.');return}
- let recognition;try{recognition=new Speech()}catch(e){fallback('تعذر تهيئة التعرف الصوتي المحلي.');return}
- if(!('processLocally' in recognition)){fallback('يلزم متصفح يدعم التعرف الصوتي المحلي لحماية خصوصية الدرجات.');return}
- try{recognition.processLocally=true;recognition.lang='ar-EG';recognition.interimResults=false;recognition.maxAlternatives=1}
- catch(e){fallback('تعذر إعداد التعرف الصوتي المحلي لهذا المتصفح.');return}
- let received=false;activeRecognition=recognition;setVoiceBusy(true);if(mic)mic.disabled=true;status.textContent='جارٍ الاستماع... قل رقم الدرجة الآن.';
- recognition.onresult=e=>{if(activeRecognition!==recognition)return;received=true;activeRecognition=null;
-  setVoiceBusy(false);if(mic)mic.disabled=false;tc=j;
+ if(!Speech){fallback('التعرف الصوتي غير متاح في هذا المتصفح. افتح الموقع على Google Chrome واسمح باستخدام الميكروفون.');return}
+ let recognition;try{recognition=new Speech()}catch(e){fallback('تعذر تهيئة الميكروفون. أعد تحميل الصفحة وحاول مجددًا.');return}
+ // Use the browser's standard speech service. Do not force processLocally:
+ // many Chrome installations do not have the Arabic on-device language pack.
+ recognition.lang='ar-EG';recognition.interimResults=false;recognition.maxAlternatives=3;
+ let received=false, retried=false;
+ const startListening=()=>{activeRecognition=recognition;setVoiceBusy(true);if(mic)mic.disabled=true;status.textContent='جارٍ الاستماع بالعربية... قل رقم الدرجة الآن.';try{recognition.start()}catch(e){activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;fallback('تعذر بدء الاستماع. تأكد من إذن الميكروفون واتصال الإنترنت ثم حاول مجددًا.')}};
+ recognition.onresult=e=>{if(activeRecognition!==recognition)return;received=true;activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;tc=j;
   const transcript=e.results?.[0]?.[0]?.transcript||'',values=parse(transcript),value=values.length===1?values[0]:null;
   if(input){
    if(value==='غ*'){sheet().g[i]=cols().map(()=> 'غ');save();render();$('msg').textContent='تم تسجيل الطالب غائبًا.';return}
@@ -4694,15 +4695,21 @@ function listenGrade(i,j,max,input,mic){const status=input?$('msg'):q.querySelec
   else{status.textContent='لم أتعرف على درجة واحدة صحيحة. انطق رقمًا من 0 إلى '+max+' ثم حاول مجددًا.';return}
   tap(true);const next=q.querySelector('.qsub');if(next)next.textContent='تم رصد '+(value==='غ*'?'غياب الطالب':String(value))+'؛ اضغط مربع الدرجة التالية.';
  };
- recognition.onerror=e=>{if(activeRecognition!==recognition)return;activeRecognition=null;setVoiceBusy(false);
-  if(mic)mic.disabled=false;
-  if(e.error==='language-not-supported'&&typeof Speech.install==='function'){
-   status.textContent='حزمة العربية المحلية غير مثبتة.';
-   status.append(b2('تثبيت حزمة العربية على هذا الجهاز', 'btn light',async()=>{status.textContent='جارٍ تثبيت حزمة العربية محليًا...';try{const ok=await Speech.install({langs:['ar-EG']});if(ok)listenGrade(i,j,max,input,mic);else fallback('تعذر تثبيت حزمة العربية المحلية.')}catch(err){fallback('تعذر تثبيت حزمة العربية المحلية.')}}));
-  }else fallback(e.error==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون ثم حاول مجددًا.':'تعذر التعرف على الصوت ('+e.error+').');
+ recognition.onerror=e=>{
+  if(activeRecognition!==recognition)return;
+  if(e.error==='language-not-supported'&&!retried){retried=true;recognition.lang='ar';activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;status.textContent='نجرب إعداد العربية العام...';setTimeout(startListening,250);return}
+  activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;
+  const messages={
+   'not-allowed':'اسمح لموقع المدرسة باستخدام الميكروفون من إعدادات الموقع بجوار شريط العنوان.',
+   'service-not-allowed':'خدمة التعرف على الصوت غير متاحة. تأكد من اتصال الإنترنت وإعدادات خدمات الصوت في Chrome.',
+   'network':'تعذر الاتصال بخدمة التعرف الصوتي. تحقق من الإنترنت وحاول مجددًا.',
+   'no-speech':'لم يتم التقاط صوت. قرّب الميكروفون وتحدث بوضوح ثم حاول مجددًا.',
+   'audio-capture':'لم يتم العثور على ميكروفون يعمل. تحقق من توصيله وإعداداته.'
+  };
+  fallback(messages[e.error]||'تعذر التعرف على الصوت ('+e.error+'). جرّب السماح بالميكروفون أو استخدم الإدخال اليدوي.');
  };
  recognition.onend=()=>{if(activeRecognition===recognition){activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;if(!received)status.textContent='انتهى الاستماع دون إدخال درجة. اضغط مربع الدرجة للمحاولة مجددًا.'}};
- try{recognition.start()}catch(e){activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;fallback('تعذر بدء الاستماع. تحقق من الميكروفون ثم حاول مجددًا.')}
+ startListening();
 }
 function dictate(){tap(true)}
 const fast=el('div','fast');
