@@ -4,6 +4,7 @@ const path=require('path');
 const{
  createFileStore,schoolId,submitRequest,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
 }=require('./lib/school-code-service');
+const{startWalletPayment,processWebhook}=require('./lib/paymob-service');
 
 const port=Number(process.env.PORT||3000);
 const root=__dirname;
@@ -64,6 +65,34 @@ const server=http.createServer(async(req,res)=>{
   if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
   try{send(res,201,await submitRequest(schoolCodeStore,await readJson(req)))}
   catch(error){if(!error.status)console.error('Unable to create school code request:',error.message);send(res,error.status||500,{error:error.status?error.message:'تعذر إرسال طلب الكود الآن.'})}
+  return;
+ }
+ if(p==='/api/school-code-payments'){
+  if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
+  try{
+   const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').split(',')[0].trim();
+   send(res,201,await startWalletPayment(schoolCodeStore,await readJson(req),process.env,fetch,ip));
+  }
+  catch(error){
+   if(error.status){send(res,error.status,{error:error.message});return}
+   console.error('Unable to initiate Paymob wallet payment:',error.code||error.message);
+   const unavailable=error.code==='PAYMOB_CONFIG'||error.code==='UPSTASH_CONFIG';
+   send(res,unavailable?503:502,{error:unavailable?'بوابة الدفع غير مهيأة على الخادم.':'تعذر بدء الدفع الآن. حاول مرة أخرى بعد قليل.'});
+  }
+  return;
+ }
+ if(p==='/api/paymob-webhook'){
+  if(req.method!=='POST'){send(res,405,{error:'Method not allowed'});return}
+  try{
+   const body=await readJson(req);
+   if(!body||typeof body!=='object'||Array.isArray(body)){send(res,400,{error:'Invalid JSON'});return}
+   send(res,200,await processWebhook(schoolCodeStore,{...body,hmac:url.searchParams.get('hmac')||body.hmac}));
+  }
+  catch(error){
+   if(error.status){send(res,error.status,{error:error.message});return}
+   console.error('Unable to process Paymob webhook:',error.code||error.message);
+   send(res,error.code==='PAYMOB_CONFIG'||error.code==='UPSTASH_CONFIG'?503:500,{error:'تعذر معالجة إشعار الدفع.'});
+  }
   return;
  }
  if(p==='/api/school-code-status'){

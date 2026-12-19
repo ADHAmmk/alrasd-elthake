@@ -1226,11 +1226,6 @@ input.bad {
   font-variant-numeric: tabular-nums;
 }
 
-#paymentReference {
-  direction: ltr;
-  text-align: left !important;
-}
-
 .wallet-transfer-details {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -1264,39 +1259,8 @@ input.bad {
   border-top-color: var(--emerald-600);
 }
 
-#startPayment {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-  margin-top: 14px;
-  padding: 13.5px 18px;
-  border: 0;
-  border-radius: var(--r-sm);
-  background: linear-gradient(135deg, #f3dc93 0%, #dfb856 48%, #c3982f 100%);
-  color: var(--navy-950);
-  text-align: center;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: var(--sh-gold), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
-}
-
-#startPayment:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(200, 159, 55, 0.42);
-}
-
-#startPayment:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-
 #schoolAccess > button,
-#submitPaymentReference,
+#startWalletPayment,
 #schoolCodeResult button {
   display: inline-flex;
   align-items: center;
@@ -1317,14 +1281,14 @@ input.bad {
 }
 
 #schoolAccess > button:hover:not(:disabled),
-#submitPaymentReference:hover:not(:disabled),
+#startWalletPayment:hover:not(:disabled),
 #schoolCodeResult button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 14px 30px rgba(9, 26, 49, 0.30);
 }
 
 #schoolAccess > button:disabled,
-#submitPaymentReference:disabled {
+#startWalletPayment:disabled {
   opacity: 0.6;
   cursor: wait;
 }
@@ -3602,7 +3566,7 @@ body.pad .main { padding-bottom: 290px; }
     </div>
     <div class="st-step">
      <span class="st-step-num">٢</span>
-     <div><strong>فعّل الاشتراك</strong><span>حوّل عبر فودافون كاش وأرسل رقم العملية للمراجعة</span></div>
+     <div><strong>فعّل الاشتراك</strong><span>ادفع عبر Vodafone Cash، ويصدر الكود بعد تأكيد العملية</span></div>
     </div>
     <div class="st-step">
      <span class="st-step-num">٣</span>
@@ -3619,7 +3583,7 @@ body.pad .main { padding-bottom: 290px; }
      </div>
      <span class="st-kicker">ابدأ من مدرستك</span>
      <h2>الدخول إلى برنامج الرصد الذكي</h2>
-     <p>اختر مدرستك أو سجّل بياناتها، ثم حوّل رسوم الاشتراك وأرسل رقم العملية لمراجعتها.</p>
+     <p>اختر مدرستك أو سجّل بياناتها، ثم ادفع رسوم الاشتراك إلكترونيًا عبر Vodafone Cash.</p>
     </div>
 
     <div class="st-entry-grid">
@@ -3653,24 +3617,21 @@ body.pad .main { padding-bottom: 290px; }
         </div>
         <span class="st-price-pill">٦٠ ج.م / دائم</span>
        </div>
-       <p>حوّل ٦٠ جنيهًا مرة واحدة إلى محفظة Vodafone Cash الموضحة أدناه. لن يصدر كود المدرسة حتى يراجع المسؤول التحويل ويتأكد من وصول المبلغ فعليًا.</p>
+       <p>ادفع رسوم الاشتراك عبر Vodafone Cash. أدخل رقم الهاتف المرتبط بالمحفظة، ثم أكمل التأكيد في صفحة الدفع الآمنة.</p>
        <div class="wallet-transfer-details">
-        <strong>رقم المحفظة المستلمة</strong>
-        <div><b id="paymentWalletValue" dir="ltr">0109 129 7793</b><button id="copyPaymentWallet" type="button" class="btn light">نسخ الرقم</button></div>
         <strong>المبلغ المطلوب</strong>
         <b dir="ltr">60 جنيهًا</b>
        </div>
-       <a id="startPayment" href="tel:*9*7%23">فتح قائمة تحويل Vodafone Cash</a>
+       <label>رقم هاتف Vodafone Cash<input id="paymentPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="01012345678"></label>
+       <button id="startWalletPayment" type="button">المتابعة للدفع عبر Vodafone Cash</button>
        <div id="paymentLaunchStatus" role="status"></div>
        <p class="payment-note">
         <svg class="svg-ico" style="font-size:16px;margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>بعد فتح القائمة اختر تحويل الأموال، ثم أدخل رقم المحفظة والمبلغ أعلاه وأكّد التحويل من هاتفك. قد تُضاف رسوم التحويل حسب Vodafone Cash. لا تشارك الرقم السري للمحفظة مع أي شخص.</span>
+        <span>ستحوّلك بوابة الدفع إلى صفحة Vodafone Cash لإتمام العملية. لا تشارك الرقم السري أو رمز التأكيد مع أي شخص.</span>
        </p>
-       <label>رقم العملية كما يظهر في رسالة التحويل<input id="paymentReference" type="text" inputmode="text" autocomplete="off" maxlength="80" placeholder="أدخل رقم العملية"></label>
-       <button id="submitPaymentReference" type="button">إرسال رقم العملية للمراجعة</button>
        <div id="codeRequestStatus" role="status"></div>
        <div id="schoolCodeResult" hidden>
-        <span>✓ تم التحقق من التحويل — كود المدرسة</span>
+        <span>✓ تم تأكيد الدفع — كود المدرسة</span>
         <strong id="schoolCodeValue" dir="ltr"></strong>
         <button id="approvedCodeEnter" type="button">فتح البرنامج الآن</button>
        </div>
@@ -3682,11 +3643,11 @@ body.pad .main { padding-bottom: 290px; }
          <span class="st-card-ico emerald" aria-hidden="true">
           <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
          </span>
-         <h2>دخول بعد اعتماد الدفع</h2>
+         <h2>دخول بعد تأكيد الدفع</h2>
         </div>
         <span class="st-step-badge">خطوة ٢</span>
        </div>
-       <p>أدخل كود المدرسة المكوّن من 4 أرقام بعد أن يتحقق المسؤول من وصول التحويل ويعتمد الطلب.</p>
+       <p>أدخل كود المدرسة المكوّن من 4 أرقام بعد تأكيد الدفع الإلكتروني.</p>
        <label>كود المدرسة<input id="schoolAccessCode" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••"></label>
        <button id="unlockProgram" type="button">التحقق وفتح البرنامج</button>
        <div id="schoolAccessStatus" role="status"></div>
@@ -3705,10 +3666,10 @@ body.pad .main { padding-bottom: 290px; }
       </div>
      </details>
      <details id="schoolCodeAdmin">
-      <summary><span>مراجعة تحويلات Vodafone Cash والأكواد — للمسؤول</span></summary>
+      <summary><span>مراجعة طلبات التحويل اليدوي السابقة والأكواد — للمسؤول</span></summary>
       <div class="form">
        <label>كلمة مرور الإدارة<input id="schoolCodesPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة مرور الإدارة"></label>
-       <p>لا تعتمد الطلب إلا بعد ظهور تحويل ٦٠ جنيهًا فعليًا في محفظة Vodafone Cash. رقم العملية الذي أدخله العميل ليس إثباتًا لوصول المبلغ.</p>
+       <p>هذا القسم مخصص لطلبات التحويل اليدوي السابقة فقط. لا تعتمد أي طلب إلا بعد ظهور المبلغ فعليًا في المحفظة.</p>
        <button class="btn gold" id="loadSchoolCodes" type="button">عرض الطلبات والأكواد</button>
        <div id="schoolCodesStatus" role="status"></div>
       </div>
@@ -4913,27 +4874,31 @@ async function activateSchoolWithCode(data,code,automatic){
 function showCodeRequestStatus(data){
  $('schoolCodeResult').hidden=data.status!=='approved';
  $('schoolCodeValue').textContent=data.code||'';
- const legacyPaymob=data.paymentMethod==='paymob'&&data.status==='pending';
- const pending=data.status==='pending'&&!legacyPaymob;
- $('paymentReference').disabled=pending||data.status==='approved';
- $('submitPaymentReference').disabled=pending||data.status==='approved';
- if(data.status==='approved')$('codeRequestStatus').textContent='تحقق المسؤول من وصول التحويل وتم إصدار كود المدرسة.';
- else if(legacyPaymob){
-  $('paymentReference').disabled=false;
-  $('submitPaymentReference').disabled=false;
-  $('codeRequestStatus').textContent='هذا طلب دفع إلكتروني قديم وغير مكتمل. لإرسال طلب التحويل اليدوي، أدخل رقم عملية Vodafone Cash جديدًا بعد التحويل.';
- }
- else if(data.status==='rejected'){
-  $('codeRequestStatus').textContent='لم يتم اعتماد التحويل. راجع المسؤول قبل إرسال رقم عملية جديد.';
-  $('paymentReference').disabled=false;
-  $('submitPaymentReference').disabled=false;
- }else if(data.status==='failed')$('codeRequestStatus').textContent='تعذر التحقق من طلب الدفع. راجع المسؤول.';
- else $('codeRequestStatus').textContent='تم استلام رقم العملية. لن يتفعّل الاشتراك حتى يتأكد المسؤول من وصول ٦٠ جنيهًا فعليًا إلى المحفظة.';
+ const pending=data.status==='pending';
+ $('paymentPhone').disabled=pending||data.status==='approved';
+ $('startWalletPayment').disabled=pending||data.status==='approved';
+ if(data.status==='approved')$('codeRequestStatus').textContent=data.paymentMethod==='paymob'?'تم تأكيد الدفع إلكترونيًا وإصدار كود المدرسة.':'تحقق المسؤول من وصول التحويل وتم إصدار كود المدرسة.';
+ else if(data.status==='failed'){
+  $('paymentPhone').disabled=false;
+  $('startWalletPayment').disabled=false;
+  $('codeRequestStatus').textContent='لم تكتمل عملية الدفع. تحقق من هاتفك ثم حاول مرة أخرى.';
+ }else if(data.status==='rejected'){
+  $('paymentPhone').disabled=false;
+  $('startWalletPayment').disabled=false;
+  $('codeRequestStatus').textContent='لم يتم اعتماد التحويل اليدوي السابق. يمكنك بدء دفع إلكتروني جديد.';
+ }else if(pending&&data.paymentMethod==='paymob'){
+  $('codeRequestStatus').textContent='في انتظار تأكيد الدفع من Vodafone Cash. سيُفتح البرنامج تلقائيًا بعد تأكيد العملية.';
+ }else if(pending&&data.paymentMethod==='legacy-paymob'){
+  $('paymentPhone').disabled=false;
+  $('startWalletPayment').disabled=false;
+  $('codeRequestStatus').textContent='طلب الدفع السابق غير مكتمل. أدخل رقم الهاتف وابدأ عملية دفع جديدة.';
+ }else if(pending){
+  $('codeRequestStatus').textContent='يوجد طلب تحويل يدوي سابق قيد المراجعة. انتظر اعتماد المسؤول أو تواصل معه.';
+ }else $('codeRequestStatus').textContent='';
 }
 function restoreSchoolRequest(record){
  if(!record?.school)return;
  SF.forEach(field=>{$('s_'+field).value=record.school[field]||''});
- $('paymentReference').value=record.reference||'';
  const select=$('schoolSelect'),id=record.schoolId;
  if(id&&!Array.from(select.options).some(option=>option.value===id))select.add(new Option(record.school.sch+' — '+record.school.level,id));
  if(id)select.value=id;
@@ -4983,28 +4948,26 @@ $('schoolSelect').onchange=async ()=>{
  db=normalizeSchoolDb({school:data||{}});
  role=null;sessionStorage.removeItem('activeTeacherId');
  showSchool();
- if(!data)$('smsg').textContent='أكمل بيانات المدرسة، ثم حوّل رسوم الاشتراك وأرسل رقم العملية للمراجعة.';
+ if(!data)$('smsg').textContent='أكمل بيانات المدرسة، ثم ادفع رسوم الاشتراك عبر Vodafone Cash.';
 };
- $('copyPaymentWallet').onclick=async ()=>{
- try{
-  await navigator.clipboard.writeText($('paymentWalletValue').textContent.replace(/\s+/g,''));
-  $('paymentLaunchStatus').textContent='تم نسخ رقم محفظة Vodafone Cash.';
- }catch(error){$('paymentLaunchStatus').textContent='تعذر النسخ تلقائيًا. انسخ الرقم الظاهر يدويًا.'}
-};
-$('submitPaymentReference').onclick=async ()=>{
- const data=schoolFormData(),reference=$('paymentReference').value.trim(),button=$('submitPaymentReference');
+ $('startWalletPayment').onclick=async ()=>{
+ const data=schoolFormData(),phone=$('paymentPhone').value.trim(),button=$('startWalletPayment');
  if(!validSchoolForm(data)){$('codeRequestStatus').textContent='أكمل بيانات المدرسة الخمسة أولاً.';return}
- if(!/^[A-Za-z0-9_-]{4,80}$/.test(reference)){$('codeRequestStatus').textContent='أدخل رقم العملية كما يظهر في رسالة تحويل Vodafone Cash.';return}
+ const digits=phone.replace(/\D/g,'');
+ if(!/^(?:01[0125]\d{8}|201[0125]\d{8}|00201[0125]\d{8})$/.test(digits)){
+  $('codeRequestStatus').textContent='أدخل رقم هاتف مصري صحيحًا مرتبطًا بمحفظة Vodafone Cash.';
+  return;
+ }
  button.disabled=true;
- $('codeRequestStatus').textContent='';
+ $('codeRequestStatus').textContent='جارٍ تجهيز عملية الدفع الآمنة...';
  try{
-  const response=await fetch('/api/school-code-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,reference})});
+  const response=await fetch('/api/school-code-payments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,phone})});
   const result=await response.json();
-  if(!response.ok)throw new Error(result.error||'تعذر إرسال رقم العملية.');
+  if(!response.ok)throw new Error(result.error||'تعذر بدء الدفع.');
   activeSchoolCodeToken=result.token;
   activeSchoolCodeId=schoolKey(data);
-  localStorage.setItem(SCHOOL_CODE_TOKEN_KEY,JSON.stringify({token:result.token,schoolId:schoolKey(data),school:data,reference}));
-  showCodeRequestStatus(result);
+  localStorage.setItem(SCHOOL_CODE_TOKEN_KEY,JSON.stringify({token:result.token,schoolId:schoolKey(data),school:data}));
+  window.location.assign(result.redirectUrl);
  }catch(error){
   $('codeRequestStatus').textContent=error.message||'تعذر إرسال رقم العملية.';
   button.disabled=false;
@@ -5048,7 +5011,7 @@ async function loadSchoolCodes(){
   const data=await requestSchoolCodes('list');
   const pending=$('pendingCodeRequests'),codes=$('approvedSchoolCodes');
   pending.textContent='';codes.textContent='';
-  pending.append(el('h3','','طلبات تحويل Vodafone Cash قيد المراجعة'));
+  pending.append(el('h3','','طلبات التحويل اليدوي السابقة قيد المراجعة'));
   if(!data.pending.length)pending.append(el('div','line','لا توجد طلبات معلقة.'));
   data.pending.forEach(request=>{
    const card=el('div','line'),school=request.school||{};
