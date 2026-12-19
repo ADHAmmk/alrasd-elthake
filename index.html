@@ -4211,6 +4211,7 @@ progress{transition:all .5s}
       <div class="form">
         <input id="gpin" type="password" inputmode="numeric" aria-label="رمز المسؤول" placeholder="أدخل الرمز السري" style="text-align:center;font-size:20px;letter-spacing:.2em">
         <button class="btn gold" id="gok">دخول</button>
+        <button class="btn light" id="recoverPin" type="button">نسيت الرمز؟ استعادة الرمز</button>
         <div id="gmsg" role="status"></div>
       </div>
     </div>
@@ -4765,7 +4766,7 @@ showPage=function(id){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===home))};
 const DEF={admin:'121212',mgr:'55555',teacher:'1111'};
 let mgrOK=false,gateKind='admin',after=null;
-const code=k=>k==='admin'?db.apin||DEF.admin:DEF.mgr;
+const code=k=>k==='admin'?db.apin||DEF.admin:db.mpin||DEF.mgr;
 function ask(kind,id){gateKind=kind;want=id;$('gpin').value='';$('gmsg').textContent='';const g=$('gate');g.querySelector('h2').textContent=kind==='admin'?'إدارة البرنامج':'متابعة مدير المدرسة';g.querySelector('p').textContent=kind==='admin'?'اكتب رمز مسؤول البرنامج.':'اكتب رمز مدير المدرسة.';basePage('gate')}
 function forceChange(save1,then){after={save1,then};$('n1').value=$('n2').value='';$('nmsg2').textContent='';basePage('chg')}
 $('nok').onclick=()=>{const a=num($('n1').value),b=num($('n2').value);
@@ -4773,6 +4774,7 @@ $('nok').onclick=()=>{const a=num($('n1').value),b=num($('n2').value);
  if(a!==b)return void($('nmsg2').textContent='الرمزان غير متطابقين.');
  if(Object.values(DEF).includes(a))return void($('nmsg2').textContent='اختر رمزاً غير الرموز الافتراضية.');
  const x=after;after=null;if(!x)return;x.save1(a);save();x.then()};
+$('recoverPin').onclick=()=>{const recovery=window.prompt('أدخل رقم الاسترداد الافتراضي لاستعادة رمز '+(gateKind==='admin'?'مسؤول البرنامج':'مدير المدرسة')+'.');if(recovery===null)return;if(num(recovery)!=='7777777'){$('gmsg').textContent='رقم الاسترداد غير صحيح.';return}const kind=gateKind;forceChange(value=>{if(kind==='admin')db.apin=value;else db.mpin=value},()=>{if(kind==='admin')adminOK=true;else mgrOK=true;showPage(want)});$('gmsg').textContent='';};
 $('gok').onclick=()=>{const kind=gateKind;if(num($('gpin').value)!==code(kind)){$('gmsg').textContent='الرمز غير صحيح.';return}
  const go=()=>{if(kind==='admin')adminOK=true;else mgrOK=true;showPage(want)};
  go()};
@@ -5281,7 +5283,7 @@ async function loadSchoolCodes(){
   data.codes.forEach(record=>{
    const line=el('div','line');
    line.append(el('b','',`${record.school} — ${record.code} (${record.level})`));
-   line.append(el('p','',`${record.dir||''} · ${record.adm||''} · الحالة: ${record.active?'معتمد ومفعّل':'بانتظار تأكيد الدفع'}`));
+   line.append(el('p','',`${record.dir||''} · ${record.adm||''} · الحالة: ${record.suspended?'موقوف يدويًا':record.active?'معتمد ومفعّل':'بانتظار تأكيد الدفع'}`));
    const copy=el('button','btn light','نسخ كود المدرسة');copy.type='button';
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(record.code);$('schoolCodesStatus').textContent='تم نسخ كود '+record.school+'.'}catch(error){$('schoolCodesStatus').textContent='تعذر النسخ تلقائيًا؛ الكود هو '+record.code+'.'}};
    const edit=el('button','btn light','تعديل بيانات المدرسة');edit.type='button';
@@ -5304,7 +5306,9 @@ async function loadSchoolCodes(){
     catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر حذف المدرسة.';remove.disabled=false}
    };
    line.append(copy,edit,remove);
-   if(!record.active){const activate=el('button','btn gold','تأكيد الدفع وتفعيل الكود');activate.type='button';activate.onclick=()=>activateRegisteredSchoolCode(record.schoolId,activate);line.append(activate)}
+   if(record.active){const stop=el('button','btn light','إيقاف التفعيل');stop.type='button';stop.onclick=()=>toggleSchoolActivation(record.schoolId,true,stop);line.append(stop)}
+   else if(record.suspended){const resume=el('button','btn gold','إعادة تفعيل الكود');resume.type='button';resume.onclick=()=>toggleSchoolActivation(record.schoolId,false,resume);line.append(resume)}
+   else {const activate=el('button','btn gold','تأكيد الدفع وتفعيل الكود');activate.type='button';activate.onclick=()=>activateRegisteredSchoolCode(record.schoolId,activate);line.append(activate)}
    codes.append(line);
   });
   $('schoolCodesStatus').textContent='تم تحميل البيانات.';
@@ -5316,6 +5320,13 @@ async function activateRegisteredSchoolCode(schoolId,button){
  try{const result=await requestSchoolCodes('activate-school',schoolId);await loadSchoolCodes();$('schoolCodesStatus').textContent='تم تفعيل الكود '+result.code+'. أرسله لصاحب المدرسة عبر واتساب.'}
  catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تفعيل الكود.'}
  finally{button.disabled=false}
+}
+async function toggleSchoolActivation(schoolId,stop,button){
+ const message=stop?'سيتم منع المدرسة من الدخول فورًا مع الاحتفاظ ببياناتها وكودها. هل تريد إيقاف التفعيل؟':'سيتم السماح للمدرسة بالدخول مرة أخرى. هل تريد إعادة التفعيل؟';
+ if(!window.confirm(message))return;
+ button.disabled=true;$('schoolCodesStatus').textContent=stop?'جارٍ إيقاف التفعيل...':'جارٍ إعادة التفعيل...';
+ try{await requestSchoolCodes(stop?'deactivate-school':'reactivate-school',schoolId);await loadSchoolCodes();$('schoolCodesStatus').textContent=stop?'تم إيقاف تفعيل المدرسة ومنع الدخول.':'تمت إعادة تفعيل المدرسة.'}
+ catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تغيير حالة التفعيل.';button.disabled=false}
 }
 async function reviewSchoolCodeRequest(requestId,action,button){
  if(action==='approve'&&!window.confirm('لا تعتمد الطلب إلا بعد ظهور تحويل ٥٠ جنيهًا فعليًا في محفظة Vodafone Cash رقم 0109 129 7793. هل تحققت من وصول المبلغ؟'))return;

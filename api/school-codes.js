@@ -6,7 +6,8 @@ const {
   registerSchool,
   activateSchoolCode,
   updateRegisteredSchool,
-  deleteRegisteredSchool
+  deleteRegisteredSchool,
+  setSchoolCodeSuspended
 } = require('../lib/school-code-service');
 const { INDEX_KEY, command, pipeline, schoolKey } = require('../lib/redis-store');
 
@@ -59,6 +60,13 @@ module.exports = async function handler(req, res) {
       }
       const result = await activateSchoolCode(store, body.schoolId);
       return res.status(200).json({ status: 'approved', code: result.code });
+    }
+
+    if (body.action === 'deactivate-school' || body.action === 'reactivate-school') {
+      if (typeof body.schoolId !== 'string' || !body.schoolId) return res.status(400).json({ error: 'المدرسة غير محددة.' });
+      const suspended = body.action === 'deactivate-school';
+      const result = await setSchoolCodeSuspended(store, body.schoolId, suspended);
+      return res.status(200).json(result);
     }
 
     if (body.action === 'update-school') {
