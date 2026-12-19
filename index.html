@@ -4635,7 +4635,7 @@ const firstOpen=()=>{for(let i=0;i<N;i++)if(!info(i).done)return i;return 0};
 const firstCol=i=>{const k=cols().findIndex((x,j)=>val(i,j)==='');return k<0?0:k};
 function put(i,j,v){const s=sheet();if(v==='غ*')s.g[i]=cols().map(()=>'غ');else(s.g[i]??=[])[j]=v;save()}
 function closeQ(){if(activeRecognition){const current=activeRecognition;activeRecognition=null;current.abort()}q.hidden=true;render()}
-function setVoiceBusy(busy){q.querySelectorAll('.qcells button,.qfoot button').forEach(button=>button.disabled=busy)}
+function setVoiceBusy(busy){q.querySelectorAll('.qcells button,.qfoot button:not(.qstop)').forEach(button=>button.disabled=busy);const stop=q.querySelector('.qstop');if(stop)stop.disabled=!busy}
 function head(box){const top=el('div','qtop');let d=0;for(let i=0;i<N;i++)if(info(i).done)d++;
  top.append(el('b','',$('cls').selectedOptions[0].text+' · '+$('sub').selectedOptions[0].text),el('span','',d+' من '+N),b2('إغلاق ✕','btn light',closeQ));box.append(top)}
 function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q');q.append(box);head(box);
@@ -4658,6 +4658,13 @@ function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q'
  const back=b2('→ السابق','btn light',()=>{if(--tc<0){at--;tc=c.length-1}tap(voice)});back.disabled=at===0&&tc===0;
  const hb=b2('½ نصف درجة',half?'btn gold':'btn light',()=>{half=!half;tap()});hb.disabled=voice||!!sheet().tot;
  f.append(back,hb,b2('غ في هذه الخانة','btn',()=>{put(at,tc,'غ');half=false;if(++tc>=c.length){tc=0;at++}tap(voice)}),b2('غائب في الكل','btn light',()=>{put(at,0,'غ*');half=false;at++;tc=0;tap(voice)}));
+ if(voice){
+  const record=b2('🎙 بدء التسجيل للخانة المحددة','btn gold',()=>{if(at>=N)return;listenGrade(at,tc,c[tc][1],null,null)});
+  record.style.gridColumn='1 / -1';
+  const stop=b2('■ إيقاف التسجيل','btn light',()=>{if(activeRecognition){const r=activeRecognition;activeRecognition=null;try{r.abort()}catch(e){}setVoiceBusy(false);const st=q.querySelector('.qsub');if(st)st.textContent='تم إيقاف التسجيل.'}});stop.classList.add('qstop');stop.disabled=!activeRecognition;
+  const nextVoice=b2('التالي ←','btn',()=>{if(activeRecognition){const st=q.querySelector('.qsub');if(st)st.textContent='أوقف التسجيل أولاً قبل الانتقال.';return}if(tc<c.length-1)tc++;else{tc=0;at++}tap(true)});
+  f.append(record,stop,nextVoice);
+ }
  box.append(f,g);q.scrollTop=0}
 const words={'صفر':0,'واحد':1,'واحده':1,'اتنين':2,'اثنين':2,'اثنان':2,'تلاته':3,'ثلاثه':3,'اربعه':4,'خمسه':5,'سته':6,'سبعه':7,'تمانيه':8,'ثمانيه':8,'تسعه':9,'عشره':10,'حداشر':11,'احدعشر':11,'اتناشر':12,'اثناعشر':12,'تلتاشر':13,'اربعتاشر':14,'خمستاشر':15,'ستاشر':16,'سبعتاشر':17,'تمنتاشر':18,'تسعتاشر':19,'عشرين':20,'تلاتين':30,'ثلاثين':30,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'عشرون':20,'ثلاثون':30,'اربعون':40,'خمسون':50,'ستون':60,'سبعون':70};
 function parse(text){const t=num(text.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/(احد|اثنا|اتنا|تلت|ثلاثه|اربعه|خمسه|سته|سبعه|ثمانيه|تسعه) عشر(?![ينو])/g,(m,a)=>({'احد':'11','اثنا':'12','اتنا':'12','تلت':'13','ثلاثه':'13','اربعه':'14','خمسه':'15','سته':'16','سبعه':'17','ثمانيه':'18','تسعه':'19'})[a])).replace(/[،؛\n]/g,' ').replace(/\.(?!\d)/g,' ').split(/\s+/).filter(Boolean);
