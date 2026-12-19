@@ -5552,4 +5552,94 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
 })();
 </script>
 
+
+<!-- مساعد الرصد الذكي -->
+<style>
+#rasd-ai-launch{position:fixed;right:22px;bottom:22px;z-index:9998;width:60px;height:60px;border:1px solid rgba(239,211,132,.7);border-radius:20px;background:linear-gradient(145deg,#1e4f8a,#050f1d);color:#fff;box-shadow:0 12px 32px rgba(5,15,29,.35),inset 0 1px 0 rgba(255,255,255,.2);display:grid;place-items:center;cursor:pointer;font-size:25px}
+#rasd-ai-launch:hover{transform:translateY(-3px)}
+#rasd-ai-panel{position:fixed;right:22px;bottom:94px;z-index:9999;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 125px));background:#fff;border:1px solid #d7e0ec;border-radius:20px;box-shadow:0 24px 70px rgba(5,15,29,.28);display:none;overflow:hidden;direction:rtl;font-family:'Cairo',Tahoma,sans-serif}
+#rasd-ai-panel.open{display:flex;flex-direction:column}
+#rasd-ai-head{padding:15px 17px;background:linear-gradient(135deg,#0b1c34,#163a68);color:#fff;display:flex;align-items:center;justify-content:space-between}
+#rasd-ai-head strong{font-size:15px}
+#rasd-ai-head small{display:block;color:#d6e2f2;font-size:11px;margin-top:2px}
+#rasd-ai-close{background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer}
+#rasd-ai-messages{flex:1;overflow:auto;padding:14px;background:#f4f7fb;display:flex;flex-direction:column;gap:10px}
+.rasd-ai-msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.rasd-ai-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;color:#15263d;border-bottom-right-radius:4px}
+.rasd-ai-msg.user{align-self:flex-end;background:#163a68;color:#fff;border-bottom-left-radius:4px}
+#rasd-ai-form{display:flex;gap:8px;padding:11px;border-top:1px solid #e2e8f0;background:#fff}
+#rasd-ai-input{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;outline:none}
+#rasd-ai-send{border:0;border-radius:12px;background:#c89f37;color:#091a31;font-weight:800;padding:0 16px;cursor:pointer}
+#rasd-ai-send:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){#rasd-ai-launch{right:14px;bottom:14px}#rasd-ai-panel{right:10px;bottom:84px;width:calc(100vw - 20px);height:min(600px,calc(100dvh - 105px))}}
+</style>
+<button id="rasd-ai-launch" type="button" aria-label="افتح مساعد الرصد الذكي" title="مساعد الرصد الذكي">✦</button>
+<section id="rasd-ai-panel" aria-label="محادثة مساعد الرصد الذكي" aria-hidden="true">
+ <header id="rasd-ai-head"><div><strong>مساعد الرصد الذكي</strong><small>مساعدك داخل البرنامج</small></div><button id="rasd-ai-close" type="button" aria-label="إغلاق">×</button></header>
+ <div id="rasd-ai-messages" aria-live="polite"><div class="rasd-ai-msg bot">أهلاً بك! اكتب طلبك، مثل: افتح صفحة الطلاب، أو حدد خانة اسم المدرسة.</div></div>
+ <form id="rasd-ai-form"><input id="rasd-ai-input" autocomplete="off" maxlength="1200" placeholder="اكتب طلبك هنا..." aria-label="اكتب طلبك"><button id="rasd-ai-send" type="submit">إرسال</button></form>
+</section>
+<script>
+(function(){
+ const launch=document.getElementById('rasd-ai-launch'),panel=document.getElementById('rasd-ai-panel'),close=document.getElementById('rasd-ai-close');
+ const form=document.getElementById('rasd-ai-form'),input=document.getElementById('rasd-ai-input'),send=document.getElementById('rasd-ai-send'),messages=document.getElementById('rasd-ai-messages');
+ if(!launch||!panel||!form)return;
+ function addMessage(text,who){const node=document.createElement('div');node.className='rasd-ai-msg '+who;node.textContent=text;messages.appendChild(node);messages.scrollTop=messages.scrollHeight}
+ function open(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');input.focus()}
+ function shut(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true')}
+ launch.addEventListener('click',()=>panel.classList.contains('open')?shut():open());close.addEventListener('click',shut);
+ function currentAccess(){
+  try{const record=JSON.parse(localStorage.getItem('rasd1:schoolAccess')||'null');if(record&&typeof record.token==='string'&&record.expiresAt>Date.now())return record}catch(e){}
+  return null;
+ }
+ function currentSchoolId(){
+  try{if(typeof db!=='undefined'&&db.school&&typeof schoolKey==='function')return schoolKey(db.school)}catch(e){}
+  return '';
+ }
+ function activePage(){return document.querySelector('.content-page.active')?.id||'dashboard'}
+ function collectControls(){
+  const root=document.getElementById(activePage())||document;
+  return [...root.querySelectorAll('input[id],select[id],textarea[id],button[id]')].filter(el=>{
+   const style=getComputedStyle(el),type=(el.type||'').toLowerCase();
+   return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length)&&style.visibility!=='hidden'&&!el.disabled&&!el.readOnly&&
+    !['password','file','hidden','checkbox','radio','submit','button'].includes(type)&&
+    el.id!=='rasd-ai-input'&&el.id!=='adminEntryPassword'&&el.id!=='schoolCodesPassword';
+  }).slice(0,80).map(el=>({id:el.id,label:(el.getAttribute('aria-label')||el.labels?.[0]?.innerText||el.placeholder||el.name||el.id).trim().slice(0,100),type:el.tagName.toLowerCase()==='button'?'button':(el.type||el.tagName.toLowerCase())}));
+ }
+ function applyActions(actions){
+  const controls=new Map(collectControls().map(item=>[item.id,item]));
+  for(const action of actions||[]){
+   if(action.type==='navigate'){
+    if(typeof showPage==='function')showPage(action.target);
+    continue;
+   }
+   const el=document.getElementById(action.target);
+   if(!el||!controls.has(action.target))continue;
+   if(action.type==='focus'){el.focus();el.scrollIntoView({behavior:'smooth',block:'center'});continue}
+   if(action.type==='fill'&&['INPUT','TEXTAREA','SELECT'].includes(el.tagName)){
+    el.value=action.value;
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+    el.focus();
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+   }
+  }
+ }
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();const message=input.value.trim();if(!message)return;
+  addMessage(message,'user');input.value='';send.disabled=true;send.textContent='...';
+  try{
+   const access=currentAccess(),schoolId=currentSchoolId();
+   if(!access||!schoolId)throw new Error('افتح البرنامج وسجّل الدخول إلى المدرسة أو المسؤول أولاً، ثم استخدم المساعد.');
+   const response=await fetch('/api/site-assistant',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+access.token},body:JSON.stringify({message,schoolId,context:{page:activePage(),schoolName:typeof db!=='undefined'?(db.school?.sch||''):'',controls:collectControls()}})});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||'تعذر الاتصال بالمساعد.');
+   addMessage(result.reply||'تم استلام طلبك.','bot');
+   if(Array.isArray(result.actions)&&result.actions.length)applyActions(result.actions);
+  }catch(error){addMessage(error.message||'حدث خطأ غير متوقع.','bot')}
+  finally{send.disabled=false;send.textContent='إرسال';input.focus()}
+ });
+})();
+</script>
+
 </body></html>
