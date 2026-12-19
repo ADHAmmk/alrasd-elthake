@@ -3620,7 +3620,7 @@ body.pad .main { padding-bottom: 290px; }
         </div>
         <span class="st-price-pill">٥٠ ج.م / دائم</span>
        </div>
-       <p>حوّل رسوم الاشتراك إلى محفظة فودافون كاش التالية، ثم أرسل رقم العملية وانتظر مراجعة المسؤول.</p>
+       <p>حوّل ٥٠ جنيهًا إلى محفظة فودافون كاش، ثم تواصل مع المسؤول وأرسل له صورة إيصال التحويل على واتساب.</p>
        <div class="wallet-transfer-details">
         <strong>رقم المحفظة التي يتم التحويل إليها</strong>
         <b dir="ltr">0109 129 7793</b>
@@ -3630,13 +3630,12 @@ body.pad .main { padding-bottom: 290px; }
         <strong>المبلغ المطلوب</strong>
         <b dir="ltr">50 جنيهًا</b>
        </div>
-       <label>رقم العملية بعد التحويل<input id="paymentReference" type="text" inputmode="text" autocomplete="off" maxlength="80" placeholder="اكتب رقم العملية كما يظهر في الإيصال"></label>
-       <button id="submitManualTransfer" type="button">إرسال طلب مراجعة التحويل</button>
+       <button id="sendPaymentWhatsapp" type="button">إرسال صورة عملية الدفع للمسؤول على واتساب</button>
        <p class="payment-note">
         <svg class="svg-ico" style="font-size:16px;margin-top:2px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>بعد التحويل، تواصل مع المسؤول عبر واتساب لإرسال إيصال الدفع واستلام كود المدرسة بعد مراجعة التحويل.</span>
+        <span>بعد التحويل اضغط زر واتساب وأرسل صورة إيصال الدفع للمسؤول. بعد التأكد من وصول المبلغ، سيعتمد المسؤول كود مدرستك ويرسله لك.</span>
        </p>
-       <a class="btn light" id="schoolAdminWhatsapp" style="display:flex;justify-content:center;margin-top:12px;text-decoration:none" href="https://wa.me/201014435114" target="_blank" rel="noopener">التواصل مع المسؤول عبر واتساب: ‎+20 10 14435114</a>
+       <a class="btn light" id="schoolAdminWhatsapp" style="display:flex;justify-content:center;margin-top:12px;text-decoration:none" href="https://wa.me/201014435114" target="_blank" rel="noopener">واتساب المسؤول: ‎+20 10 14435114</a>
        <div id="codeRequestStatus" role="status" aria-live="polite"></div>
       </div>
 
@@ -3672,7 +3671,7 @@ body.pad .main { padding-bottom: 290px; }
       <summary><span>مراجعة طلبات التحويل اليدوي السابقة والأكواد — للمسؤول</span></summary>
       <div class="form">
        <label>كلمة مرور الإدارة<input id="schoolCodesPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة مرور الإدارة"></label>
-       <p>هذا القسم مخصص لطلبات التحويل اليدوي السابقة فقط. لا تعتمد أي طلب إلا بعد ظهور المبلغ فعليًا في المحفظة.</p>
+       <p>بعد إدخال كلمة المرور ستظهر جميع المدارس المسجلة وبجوار كل مدرسة كودها المكوّن من ٤ أرقام. لا تفعّل الكود ولا ترسله إلا بعد التأكد من وصول رسوم الاشتراك ٥٠ جنيهًا إلى المحفظة.</p>
        <button class="btn gold" id="loadSchoolCodes" type="button">عرض الطلبات والأكواد</button>
        <div id="schoolCodesStatus" role="status"></div>
       </div>
@@ -4814,6 +4813,7 @@ async function refreshSchoolSelect(){
  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
  const serverRegistry=await apiSchools();
  if(serverRegistry.length)registry=serverRegistry;
+ try{const r=await fetch('/api/school-registration',{cache:'no-store'});if(r.ok){const registered=await r.json();const map=new Map(registry.map(item=>[item.id,item]));registered.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));registry=[...map.values()];}}catch(error){}
  registry.sort((a,b)=>Number(b.sch===FEATURED_SCHOOL)-Number(a.sch===FEATURED_SCHOOL));
  try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
  const visibleRegistry=registry;
@@ -4876,16 +4876,15 @@ async function activateSchoolWithCode(data,code,automatic){
 }
 function showCodeRequestStatus(data){
  const pending=data.status==='pending';
- $('paymentReference').disabled=pending||data.status==='approved';
- $('submitManualTransfer').disabled=pending||data.status==='approved';
+ const reference=$('paymentReference'),submit=$('submitManualTransfer');if(reference)reference.disabled=pending||data.status==='approved';if(submit)submit.disabled=pending||data.status==='approved';
  if(data.status==='approved')$('codeRequestStatus').textContent='تم اعتماد التحويل. تواصل مع المسؤول عبر واتساب لاستلام كود المدرسة، ثم أدخله في خانة دخول المدرسة.';
  else if(data.status==='failed'){
-  $('paymentReference').disabled=false;
-  $('submitManualTransfer').disabled=false;
+  if($('paymentReference'))$('paymentReference').disabled=false;
+  if($('submitManualTransfer'))$('submitManualTransfer').disabled=false;
   $('codeRequestStatus').textContent='لم يتم إكمال طلب التحويل. راجع رقم العملية وحاول مرة أخرى.';
  }else if(data.status==='rejected'){
-  $('paymentReference').disabled=false;
-  $('submitManualTransfer').disabled=false;
+  if($('paymentReference'))$('paymentReference').disabled=false;
+  if($('submitManualTransfer'))$('submitManualTransfer').disabled=false;
   $('codeRequestStatus').textContent='لم يتم اعتماد التحويل السابق. راجع المسؤول قبل إرسال طلب جديد.';
  }else if(pending){
   $('codeRequestStatus').textContent='تم استلام طلب التحويل وهو قيد مراجعة المسؤول. لا ترسل طلبًا آخر لنفس المدرسة.';
@@ -4949,20 +4948,21 @@ $('schoolSelect').onchange=async ()=>{
  try{await navigator.clipboard.writeText('01091297793');$('codeRequestStatus').textContent='تم نسخ رقم المحفظة.'}
  catch(error){$('codeRequestStatus').textContent='تعذر النسخ تلقائيًا. انسخ الرقم: 0109 129 7793'}
  };
- $('submitManualTransfer').onclick=async ()=>{
- const data=schoolFormData(),reference=$('paymentReference').value.trim(),button=$('submitManualTransfer');
+ $('sendPaymentWhatsapp').onclick=async ()=>{
+ const data=schoolFormData(),button=$('sendPaymentWhatsapp');
  if(!validSchoolForm(data)){$('codeRequestStatus').textContent='أكمل بيانات المدرسة الخمسة أولاً.';return}
- if(!/^[A-Za-z0-9_-]{4,80}$/.test(reference)){$('codeRequestStatus').textContent='اكتب رقم العملية كما يظهر في إيصال التحويل (من 4 إلى 80 حرفًا أو رقمًا).';return}
- button.disabled=true;$('codeRequestStatus').textContent='جارٍ إرسال طلب مراجعة التحويل...';
+ const wa=window.open('about:blank','_blank');
+ button.disabled=true;$('codeRequestStatus').textContent='جارٍ تسجيل المدرسة وتجهيز رسالة واتساب...';
  try{
-  const response=await fetch('/api/school-code-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,reference})});
-  const result=await response.json();
-  if(!response.ok)throw new Error(result.error||'تعذر إرسال طلب مراجعة التحويل.');
-  activeSchoolCodeToken=result.token;activeSchoolCodeId=schoolKey(data);
-  localStorage.setItem(SCHOOL_CODE_TOKEN_KEY,JSON.stringify({token:result.token,schoolId:schoolKey(data),school:data}));
-  $('codeRequestStatus').textContent='تم إرسال طلبك بنجاح. انتظر مراجعة المسؤول، وتواصل معه عبر واتساب لإرسال صورة الإيصال واستلام كود المدرسة.';
-  $('paymentReference').disabled=true;
- }catch(error){$('codeRequestStatus').textContent=error.message||'تعذر إرسال الطلب.';button.disabled=false}
+  const response=await fetch('/api/school-registration',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'تعذر تسجيل المدرسة.');
+  await refreshSchoolSelect();$('schoolSelect').value=result.schoolId;
+  const message=`السلام عليكم، أريد تفعيل اشتراك المدرسة التالية:\nالمديرية: ${data.dir}\nالإدارة التعليمية: ${data.adm}\nاسم المدرسة: ${data.sch}\nالمرحلة: ${data.level}\nمدير المدرسة: ${data.head}\nرسوم الاشتراك: 50 جنيهًا\nسأرفق صورة إيصال تحويل فودافون كاش.`;
+  const url='https://wa.me/201014435114?text='+encodeURIComponent(message);
+  if(wa)wa.location.href=url;else window.location.href=url;
+  $('codeRequestStatus').textContent='تم تسجيل المدرسة. أرسل صورة إيصال التحويل للمسؤول على واتساب. بعد مراجعة الدفع سيعتمد المسؤول الكود ويرسله لك.';
+ }catch(error){if(wa)wa.close();$('codeRequestStatus').textContent=error.message||'تعذر تجهيز رسالة واتساب.'}
+ finally{button.disabled=false}
  };
  $('unlockProgram').onclick=()=>activateSchoolWithCode(schoolFormData(),$('schoolAccessCode').value.trim(),false);
  $('adminEntryButton').onclick=async ()=>{
@@ -4989,7 +4989,7 @@ refreshSchoolSelect().then(()=>{
 setInterval(refreshSchoolCodeStatus,10000);
 async function requestSchoolCodes(action,requestId){
  const payload={password:$('schoolCodesPassword').value,action};
- if(requestId)payload.requestId=requestId;
+ if(requestId){if(action==='activate-school')payload.schoolId=requestId;else payload.requestId=requestId;}
  const response=await fetch('/api/school-codes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  const result=await response.json();
  if(!response.ok)throw new Error(result.error||'تعذر تحميل بيانات الأكواد.');
@@ -5016,17 +5016,27 @@ async function loadSchoolCodes(){
    reject.onclick=()=>reviewSchoolCodeRequest(request.id,'reject',reject);
    card.append(approve,reject);pending.append(card);
   });
-  codes.append(el('h3','','أكواد المدارس المعتمدة'));
+  codes.append(el('h3','','أكواد المدارس المعتمدة — جميع المدارس'));
   if(!data.codes.length)codes.append(el('div','line','لا توجد أكواد معتمدة بعد.'));
   data.codes.forEach(record=>{
    const line=el('div','line');
-   line.append(el('b','',`${record.code} — ${record.school} (${record.level})`));
+   line.append(el('b','',`${record.school} — ${record.code} (${record.level})`));
+   line.append(el('p','',`${record.dir||''} · ${record.adm||''} · الحالة: ${record.active?'معتمد ومفعّل':'بانتظار تأكيد الدفع'}`));
    const copy=el('button','btn light','نسخ كود المدرسة');copy.type='button';
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(record.code);$('schoolCodesStatus').textContent='تم نسخ كود '+record.school+'.'}catch(error){$('schoolCodesStatus').textContent='تعذر النسخ تلقائيًا؛ الكود هو '+record.code+'.'}};
-   line.append(copy);codes.append(line);
+   line.append(copy);
+   if(!record.active){const activate=el('button','btn gold','تأكيد الدفع وتفعيل الكود');activate.type='button';activate.onclick=()=>activateRegisteredSchoolCode(record.schoolId,activate);line.append(activate)}
+   codes.append(line);
   });
   $('schoolCodesStatus').textContent='تم تحميل البيانات.';
  }catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تحميل بيانات الأكواد.'}
+}
+async function activateRegisteredSchoolCode(schoolId,button){
+ if(!window.confirm('تأكد أولاً من وصول مبلغ ٥٠ جنيهًا إلى محفظة فودافون كاش. هل تريد تفعيل كود هذه المدرسة؟'))return;
+ button.disabled=true;$('schoolCodesStatus').textContent='جارٍ تفعيل كود المدرسة...';
+ try{const result=await requestSchoolCodes('activate-school',schoolId);await loadSchoolCodes();$('schoolCodesStatus').textContent='تم تفعيل الكود '+result.code+'. أرسله لصاحب المدرسة عبر واتساب.'}
+ catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تفعيل الكود.'}
+ finally{button.disabled=false}
 }
 async function reviewSchoolCodeRequest(requestId,action,button){
  if(action==='approve'&&!window.confirm('لا تعتمد الطلب إلا بعد ظهور تحويل ٥٠ جنيهًا فعليًا في محفظة Vodafone Cash رقم 0109 129 7793. هل تحققت من وصول المبلغ؟'))return;

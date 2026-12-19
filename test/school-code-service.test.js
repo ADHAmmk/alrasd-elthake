@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const{
- createFileStore,submitRequest,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin
+ createFileStore,submitRequest,requestStatus,createSchoolAccess,createAdminAccess,authorizeSchoolAccess,reviewRequest,listAdminData,authorizeAdmin,registerSchool,listRegisteredSchools,activateSchoolCode
 }=require('../lib/school-code-service');
 
 class MemoryStore{
@@ -33,7 +33,7 @@ test('manual Vodafone Cash request records a fixed amount and remains pending fo
  assert.match(admin.code,/^\d{4}$/);
  assert.equal((await requestStatus(store,request.token)).paymentMethod,'vodafone-cash');
  assert.deepEqual(await requestStatus(store,request.token),{status:'pending',code:null,paymentMethod:'vodafone-cash'});
- assert.equal((await listAdminData(store)).codes.length,0);
+ assert.equal((await listAdminData(store)).codes.every(record=>record.active===false),true);
 });
 
 test('school code is withheld until manual approval and Sadat receives 3003',async()=>{
@@ -132,7 +132,26 @@ test('duplicate payment references and rejected requests cannot yield a code',as
  const id=(await listAdminData(store)).pending[0].id;
  await reviewRequest(store,id,'reject');
  assert.deepEqual(await requestStatus(store,first.token),{status:'rejected',code:null,paymentMethod:'vodafone-cash'});
- assert.equal((await listAdminData(store)).codes.length,0);
+ assert.equal((await listAdminData(store)).codes.every(record=>record.active===false),true);
+});
+
+
+test('new school registration reserves a unique four-digit code visible only to admin until activation',async()=>{
+ const store=new MemoryStore();
+ const result=await registerSchool(store,{school:other.school});
+ const directory=await listRegisteredSchools(store);
+ assert.equal(directory.length,1);
+ assert.equal(directory[0].sch,other.school.sch);
+ const admin=await listAdminData(store);
+ assert.equal(admin.codes.length,1);
+ assert.match(admin.codes[0].code,/^\d{4}$/);
+ assert.equal(admin.codes[0].active,false);
+ await assert.rejects(createSchoolAccess(store,{school:other.school,code:admin.codes[0].code},'127.0.0.1'),{status:401});
+ const activated=await activateSchoolCode(store,result.schoolId);
+ assert.equal(activated.code,admin.codes[0].code);
+ const access=await createSchoolAccess(store,{school:other.school,code:activated.code},'127.0.0.1');
+ assert.ok(access.token);
+ assert.equal((await listAdminData(store)).codes[0].active,true);
 });
 
 test('admin PIN attempts are rate limited on the server',async()=>{

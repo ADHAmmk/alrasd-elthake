@@ -108,7 +108,7 @@ test('Paymob webhook rejects a tampered payment and does not issue a code',async
  obj.amount_cents=1;
  await assert.rejects(processWebhook(store,{obj,hmac},env),{status:401});
  assert.deepEqual(await requestStatus(store,request.token),{status:'pending',code:null,paymentMethod:'paymob'});
- assert.equal((await listAdminData(store)).codes.length,0);
+ assert.equal((await listAdminData(store)).codes.every(record=>record.active===false),true);
 });
 
 test('Paymob cannot approve the wrong amount or reuse a transaction id',async()=>{
@@ -125,7 +125,7 @@ test('failed Paymob payment stays unapproved and releases the school payment loc
  assert.deepEqual(await requestStatus(store,request.token),{status:'failed',code:null,paymentMethod:'paymob'});
  const retry=await createPaymobRequest(store,{school});
  assert.equal(retry.status,'pending');
- assert.equal((await listAdminData(store)).codes.length,0);
+ assert.equal((await listAdminData(store)).codes.every(record=>record.active===false),true);
 });
 
 test('manual transfer requests cannot race an active Paymob checkout',async()=>{
