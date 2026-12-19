@@ -4506,10 +4506,82 @@ function listenGrade(i,j,max,input,mic){const status=input?$('msg'):q.querySelec
  try{recognition.start()}catch(e){activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;fallback('تعذر بدء الاستماع. تحقق من الميكروفون ثم حاول مجددًا.')}
 }
 function dictate(){tap(true)}
+// Voice command mode: the teacher can dictate several named grade fields for one student.
+function normalizeVoiceText(value){return String(value||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ة]/g,'ه').replace(/[ىي]/g,'ي').replace(/[،؛,.!?؟]/g,' ').replace(/\s+/g,' ').trim()}
+function commandGradeValues(transcript){
+ const text=normalizeVoiceText(transcript),c=cols();
+ const aliases=[
+  ['تقييم','التقييم','اعمال التقييم'],
+  ['كراسه','الكراسه','كراسة','الكراسة','كراسه الواجب'],
+  ['سلوك','السلوك'],
+  ['اختبار','الاختبار','امتحان','الامتحان'],
+  ['اعمال السنه','الاعمال','اعمال'],
+  ['امتحان عملي','العملي']
+ ];
+ const found=[];
+ c.forEach((col,index)=>{
+  const label=normalizeVoiceText(col[0]);
+  const candidates=[label,...(aliases[index]||[])].filter(Boolean).sort((a,b)=>b.length-a.length);
+  let best=-1,chosen='';
+  candidates.forEach(alias=>{const at=text.indexOf(alias);if(at>=0&&(best<0||at<best)){best=at;chosen=alias}});
+  if(best>=0)found.push({index,start:best,end:best+chosen.length,label:col[0],max:col[1]});
+ });
+ found.sort((a,b)=>a.start-b.start);
+ const results=[];
+ found.forEach((item,k)=>{
+  const end=found[k+1]?.start??text.length;
+  const segment=text.slice(item.end,end);
+  const values=parse(segment).filter(v=>typeof v==='number'||v==='غ'||v==='غ*');
+  const value=values.length?values[values.length-1]:null;
+  results.push({...item,value,segment});
+ });
+ return results;
+}
+function commandVoiceScreen(){
+ const c=cols();q.textContent='';const box=el('div','q');q.append(box);head(box);
+ if(at>=N){box.append(el('div','qname','انتهى طلاب الفصل ✓'),b2('مراجعة الكشف','btn gold',closeQ));return}
+ const who=el('div','who');who.append(el('small','','الرصد الصوتي بالأوامر · طالب '+(at+1)+' من '+N),el('div','qname',nm(at)),el('small','', 'قل أسماء الخانات والدرجات في جملة واحدة.'));
+ const cells=el('div','qcells');cells.style.setProperty('--n',c.length);
+ c.forEach((col,j)=>{const b=el('div','');b.append(el('small','',col[0]+' / '+col[1]),el('b','',val(at,j)||'—'));cells.append(b)});
+ const status=el('div','qsub','مثال: اكتب في التقييم عشرة، وفي الكراسة خمسة، وفي السلوك خمسة، وفي الاختبار خمسة وعشرين.');
+ const actions=el('div','qfoot');
+ const listen=b2('🎙 بدء التسجيل','btn gold',()=>listenGradeCommands(status,listen));
+ const skip=b2('التالي بدون رصد','btn light',()=>{at++;tc=0;commandVoiceScreen()});
+ actions.append(listen,skip,b2('إغلاق ✕','btn light',closeQ));
+ box.append(who,cells,status,actions);q.scrollTop=0;
+}
+function listenGradeCommands(status,button){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(activeRecognition){status.textContent='هناك تسجيل آخر يعمل بالفعل.';return}
+ if(!Speech){status.textContent='التعرف الصوتي غير مدعوم في هذا المتصفح. استخدم Chrome مع السماح بالميكروفون.';return}
+ let recognition;try{recognition=new Speech()}catch(e){status.textContent='تعذر تشغيل الميكروفون.';return}
+ if(!('processLocally' in recognition)){status.textContent='هذا المتصفح لا يدعم التعرف الصوتي المحلي. جرّب متصفحًا يدعم المعالجة المحلية لحماية بيانات الطلاب.';return}
+ try{recognition.processLocally=true;recognition.lang='ar-EG';recognition.interimResults=false;recognition.maxAlternatives=1}catch(e){status.textContent='تعذر إعداد التعرف الصوتي العربي.';return}
+ let received=false;activeRecognition=recognition;button.disabled=true;status.textContent='🔴 جاري التسجيل... اذكر اسم كل خانة ثم الدرجة.';setVoiceBusy(true);
+ recognition.onresult=e=>{
+  if(activeRecognition!==recognition)return;received=true;activeRecognition=null;button.disabled=false;setVoiceBusy(false);
+  const transcript=e.results?.[0]?.[0]?.transcript||'';const parsed=commandGradeValues(transcript);const validRows=parsed.filter(x=>x.value!==null&&(x.value==='غ'||x.value==='غ*'||valid(String(x.value),x.max)));
+  status.textContent='سمعت: «'+transcript+'»';
+  const preview=el('div','note');preview.style.marginTop='12px';preview.append(el('b','','مراجعة الدرجات قبل الحفظ'));
+  if(!validRows.length){preview.append(el('p','','لم أتعرف على خانات ودرجات صحيحة. أعد التسجيل واذكر اسم الخانة ثم الدرجة.'));status.after(preview);return}
+  validRows.forEach(row=>preview.append(el('p','',row.label+': '+row.value+(row.value==='غ'||row.value==='غ*'?'':' من '+row.max))));
+  const invalidRows=parsed.filter(x=>x.value!==null&&!validRows.includes(x));
+  invalidRows.forEach(row=>preview.append(el('p','', 'تم تجاهل '+row.label+' لأن الدرجة غير صحيحة أو أكبر من '+row.max)));
+  const confirm=b2('تأكيد وحفظ درجات الطالب ✓','btn gold',()=>{
+   validRows.forEach(row=>put(at,row.index,String(row.value)));
+   if(validRows.some(row=>row.value==='غ*'))sheet().g[at]=c.map(()=> 'غ');
+   at++;tc=0;commandVoiceScreen();
+  });
+  preview.append(confirm);status.after(preview);
+ };
+ recognition.onerror=e=>{if(activeRecognition!==recognition)return;activeRecognition=null;button.disabled=false;setVoiceBusy(false);status.textContent=e.error==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون ثم حاول مجددًا.':'تعذر التعرف على الصوت ('+e.error+').'};
+ recognition.onend=()=>{if(activeRecognition===recognition){activeRecognition=null;button.disabled=false;setVoiceBusy(false);if(!received)status.textContent='انتهى التسجيل دون التقاط كلام.'}};
+ try{recognition.start()}catch(e){activeRecognition=null;button.disabled=false;setVoiceBusy(false);status.textContent='تعذر بدء التسجيل. تحقق من الميكروفون.'}
+}
 const fast=el('div','fast');
 const open=fn=>()=>{if(sheet().sent){$('msg').textContent='الكشف مقفل. أعد فتحه أولاً.';$('msg').scrollIntoView({block:'center'});return}render();q.hidden=false;half=false;at=firstOpen();tc=firstCol(at);fn()};
-const touchModeButton=b2('','btn',open(tap)),voiceModeButton=b2('', 'btn',open(dictate));touchModeButton.innerHTML='<svg class="svg-ico" style="font-size:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg><span>رصد بلمسة</span>';voiceModeButton.innerHTML='<svg class="svg-ico" style="font-size:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>رصد بالإملاء</span>';
-fast.append(touchModeButton,voiceModeButton);
+const touchModeButton=b2('','btn',open(tap)),voiceModeButton=b2('', 'btn',open(dictate)),commandVoiceButton=b2('','btn',open(commandVoiceScreen));touchModeButton.innerHTML='<svg class="svg-ico" style="font-size:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg><span>رصد بلمسة</span>';voiceModeButton.innerHTML='<svg class="svg-ico" style="font-size:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>رصد بالإملاء</span>';
+commandVoiceButton.innerHTML='<span aria-hidden="true">🎙</span><span>رصد بالأوامر الصوتية</span>';fast.append(touchModeButton,voiceModeButton,commandVoiceButton);
 function drawFastModes(){const mode=gradingMode();touchModeButton.className=mode==='pad'?'btn gold':'btn';voiceModeButton.className=mode==='voice'?'btn gold':'btn';
  touchModeButton.setAttribute('aria-pressed',String(mode==='pad'));voiceModeButton.setAttribute('aria-pressed',String(mode==='voice'))}
 drawFastModes();
