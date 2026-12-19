@@ -4845,9 +4845,21 @@ function schoolFormData(){const data={};SF.forEach(k=>data[k]=$('s_'+k).value.tr
 $('saveSchoolDetails').onclick=async()=>{
  const button=$('saveSchoolDetails'),data=schoolFormData(),status=$('schoolSaveStatus');
  if(!validSchoolForm(data)){status.textContent='من فضلك أكمل بيانات المدرسة الخمسة قبل الحفظ.';return}
- button.disabled=true;status.textContent='جارٍ حفظ بيانات المدرسة...';
+ button.disabled=true;status.textContent='جارٍ حفظ بيانات المدرسة وإنشاء كودها...';
  try{
   const id=schoolKey(data);
+  // Register on the server first: this reserves a unique four-digit code for the school.
+  // The code remains inactive until the administrator confirms payment.
+  const response=await fetch('/api/school-registration',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({school:data})
+  });
+  let result={};
+  try{result=await response.json()}catch(error){throw new Error('استجابة الخادم غير مكتملة. حاول مرة أخرى.')}
+  if(!response.ok)throw new Error(result.error||'تعذر إنشاء كود المدرسة على الخادم.');
+  if(!result.registered||result.schoolId!==id)throw new Error('لم يتم تأكيد تسجيل المدرسة وإنشاء كودها.');
+
   let drafts=[];try{drafts=JSON.parse(localStorage.getItem(SCHOOL_DRAFTS_KEY)||'[]')}catch(e){}
   const record={id,...data};
   const index=drafts.findIndex(item=>item.id===id);
@@ -4859,8 +4871,10 @@ $('saveSchoolDetails').onclick=async()=>{
   await refreshSchoolSelect();
   $('schoolSelect').value=id;
   activeSchoolCodeId=id;
-  status.textContent='تم حفظ بيانات المدرسة بنجاح. ستجدها لاحقًا في قائمة «فتح مدرسة محفوظة» على هذا الجهاز.';
- }catch(error){status.textContent='تعذر حفظ البيانات على هذا الجهاز. تأكد من مساحة التخزين ثم حاول مرة أخرى.'}
+  status.textContent='تم حفظ بيانات المدرسة وإنشاء كود خاص بها بنجاح. سيظهر الكود في قسم المسؤول، ويظل غير مفعّل حتى تأكيد دفع الاشتراك.';
+ }catch(error){
+  status.textContent=error.message||'تعذر حفظ بيانات المدرسة أو إنشاء كودها. تحقق من اتصال الخادم ثم حاول مرة أخرى.';
+ }
  finally{button.disabled=false}
 };
 function validSchoolForm(data){return SF.every(k=>data[k])}
