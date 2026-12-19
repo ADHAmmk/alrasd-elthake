@@ -3606,6 +3606,8 @@ body.pad .main { padding-bottom: 290px; }
       <label>اسم المدرسة<input id="s_sch" list="schoolDirectory" autocomplete="off" placeholder="اكتب أو اختر اسم المدرسة"><datalist id="schoolDirectory"></datalist></label>
       <label>المرحلة التعليمية<select id="s_level"><option value="">اختر المرحلة</option><option value="ابتدائي">ابتدائي</option><option value="إعدادي">إعدادي</option><option value="ثانوي">ثانوي</option></select></label>
       <label>مدير المدرسة<input id="s_head" autocomplete="off" placeholder="الاسم الكامل لمدير المدرسة"></label>
+      <button class="btn gold" id="saveSchoolDetails" type="button" style="width:100%;margin-top:10px">حفظ بيانات المدرسة</button>
+      <div id="schoolSaveStatus" role="status" aria-live="polite"></div>
       <div id="smsg" role="status"></div>
      </div>
 
@@ -4106,6 +4108,7 @@ const subs=['اللغة العربية','اللغة الإنجليزية','ال�
 for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
 subs.forEach((s,i)=>$('sub').add(new Option(s,i)));
 const SCHOOL_REGISTRY_KEY='rasd1:schools';
+const SCHOOL_DRAFTS_KEY='rasd1:schoolDrafts';
 const ACTIVE_SCHOOL_KEY='rasd1:activeSchool';
 const SCHOOL_ACCESS_KEY='rasd1:schoolAccess';
 let activatedSchoolId='';
@@ -4813,6 +4816,12 @@ async function refreshSchoolSelect(){
  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
  const serverRegistry=await apiSchools();
  if(serverRegistry.length)registry=serverRegistry;
+ try{
+  const drafts=JSON.parse(localStorage.getItem(SCHOOL_DRAFTS_KEY)||'[]');
+  const map=new Map(registry.map(item=>[item.id,item]));
+  drafts.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));
+  registry=[...map.values()];
+ }catch(e){}
  try{const r=await fetch('/api/school-registration',{cache:'no-store'});if(r.ok){const registered=await r.json();const map=new Map(registry.map(item=>[item.id,item]));registered.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));registry=[...map.values()];}}catch(error){}
  registry.sort((a,b)=>Number(b.sch===FEATURED_SCHOOL)-Number(a.sch===FEATURED_SCHOOL));
  try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
@@ -4833,6 +4842,27 @@ const SCHOOL_CODE_TOKEN_KEY='rasd1:schoolCodeRequestToken';
 let activeSchoolCodeToken='',activeSchoolCodeId='';
 let activationInProgressSchoolId='';
 function schoolFormData(){const data={};SF.forEach(k=>data[k]=$('s_'+k).value.trim());return data}
+$('saveSchoolDetails').onclick=async()=>{
+ const button=$('saveSchoolDetails'),data=schoolFormData(),status=$('schoolSaveStatus');
+ if(!validSchoolForm(data)){status.textContent='من فضلك أكمل بيانات المدرسة الخمسة قبل الحفظ.';return}
+ button.disabled=true;status.textContent='جارٍ حفظ بيانات المدرسة...';
+ try{
+  const id=schoolKey(data);
+  let drafts=[];try{drafts=JSON.parse(localStorage.getItem(SCHOOL_DRAFTS_KEY)||'[]')}catch(e){}
+  const record={id,...data};
+  const index=drafts.findIndex(item=>item.id===id);
+  if(index>=0)drafts[index]=record;else drafts.push(record);
+  localStorage.setItem(SCHOOL_DRAFTS_KEY,JSON.stringify(drafts));
+  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY)||'[]')}catch(e){}
+  const map=new Map(registry.map(item=>[item.id,item]));map.set(id,record);
+  localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify([...map.values()]));
+  await refreshSchoolSelect();
+  $('schoolSelect').value=id;
+  activeSchoolCodeId=id;
+  status.textContent='تم حفظ بيانات المدرسة بنجاح. ستجدها لاحقًا في قائمة «فتح مدرسة محفوظة» على هذا الجهاز.';
+ }catch(error){status.textContent='تعذر حفظ البيانات على هذا الجهاز. تأكد من مساحة التخزين ثم حاول مرة أخرى.'}
+ finally{button.disabled=false}
+};
 function validSchoolForm(data){return SF.every(k=>data[k])}
 async function activateSchoolWithCode(data,code,automatic){
  const id=schoolKey(data);
