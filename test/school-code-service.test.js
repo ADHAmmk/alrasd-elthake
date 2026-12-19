@@ -29,7 +29,8 @@ test('manual Vodafone Cash request records a fixed amount and remains pending fo
  const request=await submitRequest(store,other);
  const admin=(await listAdminData(store)).pending[0];
  assert.equal(admin.reference,other.reference);
- assert.equal(admin.amountCents,6000);
+ assert.equal(admin.amountCents,5000);
+ assert.match(admin.code,/^\d{4}$/);
  assert.equal((await requestStatus(store,request.token)).paymentMethod,'vodafone-cash');
  assert.deepEqual(await requestStatus(store,request.token),{status:'pending',code:null,paymentMethod:'vodafone-cash'});
  assert.equal((await listAdminData(store)).codes.length,0);
@@ -41,7 +42,7 @@ test('school code is withheld until manual approval and Sadat receives 3003',asy
  const admin=await listAdminData(store);
  const id=admin.pending[0].id;
  assert.equal((await reviewRequest(store,id,'approve')).code,'3003');
- assert.deepEqual(await requestStatus(store,request.token),{status:'approved',code:'3003',paymentMethod:'vodafone-cash'});
+ assert.deepEqual(await requestStatus(store,request.token),{status:'approved',code:null,paymentMethod:'vodafone-cash'});
  assert.equal((await listAdminData(store)).codes[0].code,'3003');
 });
 
@@ -50,7 +51,7 @@ test('a school that already has a code cannot submit another transfer request',a
  const id=(await listAdminData(store)).pending[0].id;
  await reviewRequest(store,id,'approve');
  await assert.rejects(submitRequest(store,{...sadat,reference:'VC-3003-002'}),{status:409});
- assert.equal((await requestStatus(store,request.token)).code,'3003');
+ assert.equal((await requestStatus(store,request.token)).code,null);
 });
 
 test('legacy Paymob requests are hidden and cannot be manually approved',async()=>{
@@ -74,13 +75,14 @@ test('new approved schools receive distinct four-digit codes above 3003',async()
  assert.equal((await requestStatus(store,second.token)).status,'approved');
 });
 
-test('simultaneous approvals for one school issue only one code',async()=>{
+test('a school cannot create duplicate manual transfer requests while one is pending',async()=>{
  const store=new MemoryStore();
  await submitRequest(store,other);
- await submitRequest(store,{...other,reference:'VC-OTHER-003'});
+ await assert.rejects(submitRequest(store,{...other,reference:'VC-OTHER-003'}),{status:409});
  const requests=(await listAdminData(store)).pending;
- const results=await Promise.all(requests.map(item=>reviewRequest(store,item.id,'approve')));
- assert.equal(results[0].code,results[1].code);
+ assert.equal(requests.length,1);
+ const approved=await reviewRequest(store,requests[0].id,'approve');
+ assert.match(approved.code,/^\d{4}$/);
  assert.equal((await listAdminData(store)).codes.length,1);
 });
 

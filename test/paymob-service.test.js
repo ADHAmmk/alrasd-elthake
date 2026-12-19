@@ -37,7 +37,7 @@ function sign(obj){
 
 function successfulPayment(request){
  return{
-  amount_cents:6000,created_at:'2026-12-19T10:00:00.000Z',currency:'EGP',error_occured:false,
+  amount_cents:5000,created_at:'2026-12-19T10:00:00.000Z',currency:'EGP',error_occured:false,
   has_parent_transaction:false,id:123456789,integration_id:123456,is_3d_secure:false,is_auth:false,
   is_capture:false,is_refunded:false,is_standalone_payment:true,is_voided:false,
   order:{id:987654,merchant_order_id:request.requestId},owner:123456,pending:false,
@@ -82,7 +82,7 @@ test('Paymob wallet checkout sends the fixed amount and returns a trusted confir
  const result=await startWalletPayment(store,{school,phone:'01012345678'},env,fetchImpl);
  assert.equal(result.redirectUrl,'https://accept.paymob.com/api/acceptance/iframes/123?payment_token=secret');
  assert.equal(calls[0].url,'https://accept.paymob.com/api/auth/tokens');
- assert.equal(calls[1].body.amount_cents,6000);
+ assert.equal(calls[1].body.amount_cents,5000);
  assert.equal(calls[2].body.integration_id,123456);
  assert.equal(calls[3].body.source.identifier,'+201012345678');
  assert.deepEqual(await requestStatus(store,result.token),{status:'pending',code:null,paymentMethod:'paymob'});
@@ -114,9 +114,9 @@ test('Paymob webhook rejects a tampered payment and does not issue a code',async
 test('Paymob cannot approve the wrong amount or reuse a transaction id',async()=>{
  const store=new MemoryStore(),request=await createPaymobRequest(store,{school});
  await assert.rejects(completePaymobRequest(store,request.requestId,{id:'123456789',amountCents:1,currency:'EGP'}),{status:409});
- await completePaymobRequest(store,request.requestId,{id:'123456789',amountCents:6000,currency:'EGP'});
+ await completePaymobRequest(store,request.requestId,{id:'123456789',amountCents:5000,currency:'EGP'});
  const otherRequest=await createPaymobRequest(store,{school:{...school,sch:'مدرسة أخرى'}});
- await assert.rejects(completePaymobRequest(store,otherRequest.requestId,{id:'123456789',amountCents:6000,currency:'EGP'}),{status:409});
+ await assert.rejects(completePaymobRequest(store,otherRequest.requestId,{id:'123456789',amountCents:5000,currency:'EGP'}),{status:409});
 });
 
 test('failed Paymob payment stays unapproved and releases the school payment lock',async()=>{
