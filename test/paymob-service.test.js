@@ -45,6 +45,14 @@ function successfulPayment(request){
  };
 }
 
+test('missing Paymob server settings are named before creating a request',async()=>{
+ const store=new MemoryStore();
+ await assert.rejects(startWalletPayment(store,{school,phone:'01012345678'},{},async()=>{}),error=>
+  error.status===503&&error.code==='PAYMOB_CONFIG'&&error.message.includes('PAYMOB_API_KEY')&&error.message.includes('APP_BASE_URL')
+ );
+ assert.equal(store.values.size,0);
+});
+
 test('Egyptian wallet numbers normalize to international format',()=>{
  assert.equal(normalizeEgyptianMobile('010 1234 5678'),'+201012345678');
  assert.equal(normalizeEgyptianMobile('+20 1012345678'),'+201012345678');
