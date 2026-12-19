@@ -130,6 +130,16 @@ const server=http.createServer(async(req,res)=>{
   return;
  }
 
+ if(p==='/api/voice-command'){
+  const handler=require('./api/voice-command');
+  try{
+   req.body=await readJson(req);
+   const adapter={setHeader:(k,v)=>res.setHeader(k,v),status(code){this.code=code;return this},json(data){send(res,this.code||200,data)}};
+   await handler(req,adapter);
+  }catch(error){if(!res.headersSent)send(res,error.status||500,{error:'تعذر معالجة الأمر الصوتي.'})}
+  return;
+ }
+
  if(p==='/'+'api/schools'&&req.method==='GET'){
   const schools=readSchools();
   const list=Object.entries(schools).map(([id,data])=>({id,...(data.school||{})}));

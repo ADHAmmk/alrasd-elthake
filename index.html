@@ -4628,7 +4628,7 @@ $('nsave').onclick=()=>{const k=$('ncls').value,ownerKey=classNamesKey(k),old=ge
 render();
 
 const q=document.createElement('div');q.id='quick';q.hidden=true;q.setAttribute('dir','rtl');document.body.append(q);
-let at=0,half=false,activeRecognition=null;
+let at=0,half=false,activeRecognition=null,voiceAIQueue=Promise.resolve();
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 const b2=(text,cls,fn)=>{const b=el('button',cls,text);b.onclick=fn;return b};
 let tc=0;
@@ -4662,9 +4662,10 @@ function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q'
  if(voice){
   const record=b2('🎙 بدء التسجيل للخانة المحددة','btn gold',()=>{if(at>=N)return;listenGrade(at,tc,c[tc][1],null,null)});
   record.style.gridColumn='1 / -1';
+  const commands=b2('🎙 تشغيل الأوامر الصوتية الذكية','btn gold',startVoiceCommands);commands.style.gridColumn='1 / -1';
   const stop=b2('■ إيقاف التسجيل','btn light',()=>{if(activeRecognition){const r=activeRecognition;activeRecognition=null;try{r.abort()}catch(e){}setVoiceBusy(false);const st=q.querySelector('.qsub');if(st)st.textContent='تم إيقاف التسجيل.'}});stop.classList.add('qstop');stop.disabled=!activeRecognition;
   const nextVoice=b2('التالي ←','btn',()=>{if(activeRecognition){const st=q.querySelector('.qsub');if(st)st.textContent='أوقف التسجيل أولاً قبل الانتقال.';return}if(tc<c.length-1)tc++;else{tc=0;at++}tap(true)});
-  f.append(record,stop,nextVoice);
+  f.append(record,commands,stop,nextVoice);
  }
  box.append(f,g);q.scrollTop=0}
 const words={'صفر':0,'واحد':1,'واحده':1,'اتنين':2,'اثنين':2,'اثنان':2,'تلاته':3,'ثلاثه':3,'اربعه':4,'خمسه':5,'سته':6,'سبعه':7,'تمانيه':8,'ثمانيه':8,'تسعه':9,'عشره':10,'حداشر':11,'احدعشر':11,'اتناشر':12,'اثناعشر':12,'تلتاشر':13,'اربعتاشر':14,'خمستاشر':15,'ستاشر':16,'سبعتاشر':17,'تمنتاشر':18,'تسعتاشر':19,'عشرين':20,'تلاتين':30,'ثلاثين':30,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'عشرون':20,'ثلاثون':30,'اربعون':40,'خمسون':50,'ستون':60,'سبعون':70};
@@ -4718,6 +4719,76 @@ function listenGrade(i,j,max,input,mic){
  };
  recognition.onend=()=>{if(activeRecognition===recognition){activeRecognition=null;setVoiceBusy(false);if(mic)mic.disabled=false;if(!received)status.textContent='انتهى الاستماع دون إدخال درجة. اضغط مربع الدرجة للمحاولة مجددًا.'}};
  startListening();
+}
+function voiceNorm(s){return String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[،؛,.؟!?]/g,' ').replace(/\s+/g,' ').trim()}
+function voiceNumber(s){const v=parse(voiceNorm(s));return v.length===1&&typeof v[0]==='number'?String(v[0]):null}
+function voiceFieldIndex(text){const t=voiceNorm(text),c=cols();const aliases=[['تقييم','التقييم'],['كراسه','كراسه','كراسة'],['سلوك','السلوك'],['اختبار','الاختبار'],['اعمال السنه','اعمال السنة'],['امتحان عملي','الامتحان العملي']];
+ let best=-1,bestLen=0;c.forEach((x,j)=>{const label=voiceNorm(x[0]);const candidates=[label,...(aliases.find(a=>a.some(k=>label.includes(voiceNorm(k))||voiceNorm(k).includes(label)))||[])];candidates.forEach(a=>{const k=voiceNorm(a);if(k&&t.includes(k)&&k.length>bestLen){best=j;bestLen=k.length}})});return best}
+function applyVoiceCommandLegacy(raw){const t=voiceNorm(raw),status=q.querySelector('.qsub');const say=m=>{if(status)status.textContent=m};
+ if(!t)return;
+ if(/^(وقف التسجيل|اوقف التسجيل|انهاء التسجيل|ايقاف التسجيل|اسكت)$/.test(t)){if(activeRecognition){const r=activeRecognition;activeRecognition=null;try{r.abort()}catch(e){}setVoiceBusy(false)}say('تم إيقاف التسجيل.');return}
+ if(/(امسح درجات الطالب|امسح كل درجات الطالب|احذف درجات الطالب|صفر درجات الطالب)/.test(t)){if(confirm('هل تريد مسح جميع درجات '+nm(at)+'؟')){delete sheet().g[at];delete sheet().a[at];save();tap(true);say('تم مسح درجات الطالب.')}else say('تم إلغاء المسح.');return}
+ if(/(امسح الرقم|امسح رقم|امسح الدرجه|احذف الدرجه|شيل الرقم|شيل رقم|شيل الدرجه|امسح الخانه)/.test(t)){if(!sheet().sent){(sheet().g[at]??=[])[tc]='';save();tap(true);say('تم مسح درجة '+cols()[tc][0]+' للطالب '+nm(at)+'.')}return}
+ if(/^(التالي|الطالب التالي|روح للتالي|انتقل للتالي)$/.test(t)||t.includes('الطالب التالي')){at=Math.min(N,at+1);tc=0;tap(true);say(at>=N?'انتهى طلاب الفصل.':'انتقلت إلى الطالب '+nm(at)+'.');return}
+ if(/^(السابق|الطالب السابق|ارجع للسابق|رجوع)$/.test(t)||t.includes('الطالب السابق')){at=Math.max(0,at-1);tc=0;tap(true);say('رجعت إلى الطالب '+nm(at)+'.');return}
+ if(/^(احفظ|حفظ|احفظ الرصد|احفظ الدرجات|تم الحفظ)$/.test(t)){save();say('تم حفظ الرصد تلقائيًا.');return}
+ if(/^(راجع الدرجات|اعرض الدرجات|مراجعه)$/.test(t)){const c=cols();say('درجات '+nm(at)+': '+c.map((x,j)=>x[0]+' '+(val(at,j)||'لم ترصد')).join('، '));return}
+ if(/^(غائب|غياب|سجل غائب|الطالب غائب)$/.test(t)){put(at,0,'غ*');at=Math.min(N,at+1);tc=0;tap(true);say('تم تسجيل الطالب غائبًا.');return}
+ // One utterance may contain several grade assignments: "اكتب 10 في التقييم و5 في الكراسة".
+ const c=cols();let matches=0;const pattern=/(?:اكتب|حط|سجل|ارصد|خلي|ضع)\s+([\d٠-٩]+(?:[٫.]\d+)?|صفر|واحد|واحده|اتنين|اثنين|تلاته|ثلاثه|اربعه|خمسه|سته|سبعه|تمانيه|ثمانيه|تسعه|عشره|حداشر|اتناشر|تلتاشر|عشرين|تلاتين|خمسين)\s+(?:في|على|بـ?)\s+([^،]+?)(?=\s+و?\s*(?:اكتب|حط|سجل|ارصد|خلي|ضع)\s+|$)/g;
+ let m;while((m=pattern.exec(t))!==null){const j=voiceFieldIndex(m[2]),v=voiceNumber(m[1]);if(j<0||v===null)continue;if(valid(v,c[j][1])){put(at,j,v);tc=j;matches++;}}
+ const reverse=/(?:اكتب|حط|سجل|ارصد|خلي|ضع)?\s*(?:في|على)\s+([^،]+?)\s+([\d٠-٩]+(?:[٫.]\d+)?|صفر|واحد|واحده|اتنين|اثنين|تلاته|ثلاثه|اربعه|خمسه|سته|سبعه|تمانيه|ثمانيه|تسعه|عشره|حداشر|اتناشر|تلتاشر|عشرين|تلاتين|خمسين)(?=\s+و?\s*(?:في|على|اكتب|حط|سجل|ارصد|خلي|ضع)\s+|$)/g;
+ while((m=reverse.exec(t))!==null){const j=voiceFieldIndex(m[1]),v=voiceNumber(m[2]);if(j<0||v===null||!valid(v,c[j][1]))continue;put(at,j,v);tc=j;matches++;}
+ if(matches){tap(true);say('تم تسجيل '+matches+' درجة للطالب '+nm(at)+'. راجع الدرجات قبل الانتقال.');return}
+ // Compact single-field phrasing: "التقييم عشرة" or "في الكراسة خمسة".
+ const j=voiceFieldIndex(t);if(j>=0){const wordsPart=t.replace(/(اكتب|حط|سجل|ارصد|خلي|ضع|في|على|الدرجة|درجه)/g,' ').replace(voiceNorm(c[j][0]),' ').trim();const v=voiceNumber(wordsPart);if(v!==null&&valid(v,c[j][1])){put(at,j,v);tc=j;tap(true);say('تم تسجيل '+v+' في '+c[j][0]+'.');return}}
+ say('لم أفهم الأمر. قل مثلًا: اكتب 10 في التقييم، أو امسح الرقم، أو التالي، أو احفظ.');
+}
+async function applyVoiceCommand(raw){
+ const status=q.querySelector('.qsub'),say=m=>{if(status)status.textContent=m};
+ const utterance=String(raw||'').trim();if(!utterance)return;
+ say('جارٍ فهم كلامك بالذكاء الاصطناعي...');
+ try{
+  const response=await fetch('/api/voice-command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({utterance,student:nm(at),studentCount:N,fields:cols().map(x=>({name:x[0],max:Number(x[1])||0,current:val(at,cols().findIndex(y=>y===x))||''}))})});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||'تعذر فهم الأمر.');
+  if(!Array.isArray(result.actions)||!result.actions.length){say(result.reply||'لم أفهم المطلوب.');return}
+  let changed=false,messages=[];
+  for(const item of result.actions){
+   const action=item.action;
+   if(item.target_student&&voiceNorm(item.target_student)!==voiceNorm(nm(at))){messages.push('لم أغيّر طالبًا آخر؛ انتقل إلى الطالب المطلوب أولًا.');continue}
+   if(action==='set_grade'){
+    if(sheet().sent){messages.push('الكشف مقفل ولا يمكن تعديل الدرجات.');continue}
+    const j=voiceFieldIndex(item.field),c=cols();
+    if(j<0||!Number.isFinite(item.value)||!valid(String(item.value),c[j]?.[1])){messages.push('لم أسجل الدرجة لأن الخانة أو الدرجة غير صحيحة.');continue}
+    put(at,j,String(item.value));tc=j;changed=true;messages.push('تم تسجيل '+item.value+' في '+c[j][0]+' للطالب '+nm(at)+'.');
+   }else if(action==='mark_absent'){
+    if(sheet().sent){messages.push('الكشف مقفل.');continue}put(at,0,'غ*');changed=true;messages.push('تم تسجيل '+nm(at)+' غائبًا.');
+   }else if(action==='clear_grade'){
+    if(sheet().sent){messages.push('الكشف مقفل.');continue}
+    const j=item.field?voiceFieldIndex(item.field):tc;if(j<0){messages.push('لم أحدد خانة الدرجة المطلوب مسحها.');continue}
+    if(confirm('هل تريد مسح درجة '+cols()[j][0]+' للطالب '+nm(at)+'؟')){(sheet().g[at]??=[])[j]='';save();changed=true;messages.push('تم مسح الدرجة.')}else messages.push('تم إلغاء المسح.');
+   }else if(action==='clear_student'){
+    if(sheet().sent){messages.push('الكشف مقفل.');continue}
+    if(confirm('هل تريد مسح جميع درجات '+nm(at)+'؟')){delete sheet().g[at];delete sheet().a[at];save();changed=true;messages.push('تم مسح جميع درجات الطالب.')}else messages.push('تم إلغاء مسح الدرجات.');
+   }else if(action==='next_student'){at=Math.min(N-1,at+1);tc=0;messages.push('الطالب التالي: '+nm(at));}
+   else if(action==='previous_student'){at=Math.max(0,at-1);tc=0;messages.push('الطالب السابق: '+nm(at));}
+   else if(action==='review'){messages.push('درجات '+nm(at)+': '+cols().map((x,j)=>x[0]+' '+(val(at,j)||'لم ترصد')).join('، '));}
+   else if(action==='save'){save();messages.push('تم حفظ الرصد.');}
+   else if(action==='stop'){if(activeRecognition){const r=activeRecognition;activeRecognition=null;try{r.abort()}catch(e){}setVoiceBusy(false)}messages.push('تم إيقاف التسجيل.');}
+   else if(action==='unknown')messages.push(item.explanation||'لم أفهم المطلوب. وضّح الأمر بطريقة أخرى.');
+  }
+  if(changed||result.actions.some(x=>['next_student','previous_student'].includes(x.action)))tap(true);
+  say(messages.join(' ' )||result.reply||'تمت معالجة الأمر.');
+ }catch(error){say((error.message||'تعذر الاتصال بخدمة الذكاء الاصطناعي.')+' يمكنك إعادة المحاولة.');}
+}
+function startVoiceCommands(){const Speech=window.SpeechRecognition||window.webkitSpeechRecognition,status=q.querySelector('.qsub');if(!Speech){if(status)status.textContent='التعرف الصوتي غير مدعوم في هذا المتصفح.';return}if(activeRecognition){if(status)status.textContent='التسجيل يعمل بالفعل.';return}
+ let rec;try{rec=new Speech()}catch(e){if(status)status.textContent='تعذر تشغيل التعرف الصوتي.';return}rec.lang='ar-EG';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=1;let stopped=false;
+ const start=()=>{if(stopped)return;activeRecognition=rec;setVoiceBusy(true);const st=q.querySelector('.qsub');if(st)st.textContent='أنا أسمعك الآن. تحدث بطريقتك واطلب تسجيل درجة أو تعديلها أو الانتقال أو مراجعة الرصد.';try{rec.start()}catch(e){activeRecognition=null;setVoiceBusy(false);if(st)st.textContent='تعذر بدء التسجيل. اسمح بالميكروفون وحاول مرة أخرى.'}};
+ rec.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++){if(e.results[k].isFinal){const phrase=e.results[k][0]?.transcript||'';voiceAIQueue=voiceAIQueue.then(()=>applyVoiceCommand(phrase)).catch(()=>{})}}};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='network'){stopped=true;activeRecognition=null;setVoiceBusy(false);const st=q.querySelector('.qsub');if(st)st.textContent='توقف التعرف الصوتي: '+e.error+'. تحقق من إذن الميكروفون والإنترنت.'}};
+ rec.onend=()=>{if(activeRecognition===rec&&!stopped){activeRecognition=null;setVoiceBusy(false);setTimeout(start,300)}};
+ const originalAbort=rec.abort.bind(rec);rec.abort=()=>{stopped=true;activeRecognition=null;try{originalAbort()}catch(e){}};start();
 }
 function dictate(){tap(true)}
 const fast=el('div','fast');
