@@ -4837,20 +4837,23 @@ function validSchoolForm(data){return SF.every(k=>data[k])}
 async function activateSchoolWithCode(data,code,automatic){
  const id=schoolKey(data);
  if(!validSchoolForm(data)){$('schoolAccessStatus').textContent='أكمل بيانات المدرسة أولاً.';return false}
- if(activatedSchoolId===id&&$('start').hidden)return true;
+ if(automatic&&activatedSchoolId===id&&$('start').hidden)return true;
  if(activationInProgressSchoolId===id)return false;
  activationInProgressSchoolId=id;
  const button=$('unlockProgram');
  if(button)button.disabled=true;
  $('schoolAccessStatus').textContent=automatic?'تم اعتماد الدفع. جارٍ فتح البرنامج...':'جارٍ التحقق من كود المدرسة...';
  try{
-  let access=schoolAccessFor(id);
-  if(!access){
+  let access=null;
+  if(!automatic){
    const response=await fetch('/api/school-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({school:data,code})});
    const result=await response.json();
    if(!response.ok)throw new Error(result.error||'تعذر التحقق من كود المدرسة.');
    access={token:result.token,schoolId:id,expiresAt:result.expiresAt};
    localStorage.setItem(SCHOOL_ACCESS_KEY,JSON.stringify(access));
+  }else{
+   access=schoolAccessFor(id);
+   if(!access)throw new Error('تعذر التحقق من صلاحية المسؤول. سجّل دخول المسؤول مرة أخرى.');
   }
   const serverDb=await apiSchool(id);
   let cached=null;
@@ -4989,7 +4992,8 @@ refreshSchoolSelect().then(()=>{
 setInterval(refreshSchoolCodeStatus,10000);
 async function requestSchoolCodes(action,requestId){
  const payload={password:$('schoolCodesPassword').value,action};
- if(requestId){if(action==='activate-school')payload.schoolId=requestId;else payload.requestId=requestId;}
+ if(requestId&&typeof requestId==='object')Object.assign(payload,requestId);
+ else if(requestId){if(action==='activate-school')payload.schoolId=requestId;else payload.requestId=requestId;}
  const response=await fetch('/api/school-codes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  const result=await response.json();
  if(!response.ok)throw new Error(result.error||'تعذر تحميل بيانات الأكواد.');
@@ -5024,7 +5028,26 @@ async function loadSchoolCodes(){
    line.append(el('p','',`${record.dir||''} · ${record.adm||''} · الحالة: ${record.active?'معتمد ومفعّل':'بانتظار تأكيد الدفع'}`));
    const copy=el('button','btn light','نسخ كود المدرسة');copy.type='button';
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(record.code);$('schoolCodesStatus').textContent='تم نسخ كود '+record.school+'.'}catch(error){$('schoolCodesStatus').textContent='تعذر النسخ تلقائيًا؛ الكود هو '+record.code+'.'}};
-   line.append(copy);
+   const edit=el('button','btn light','تعديل بيانات المدرسة');edit.type='button';
+   edit.onclick=async()=>{
+    const current={dir:record.dir||'',adm:record.adm||'',sch:record.school||'',level:record.level||'ثانوي',head:record.head||''};
+    const values={};
+    for(const [field,label] of [['dir','المديرية'],['adm','الإدارة التعليمية'],['sch','اسم المدرسة'],['level','المرحلة (ابتدائي / إعدادي / ثانوي)'],['head','اسم مدير المدرسة']]){
+     const value=window.prompt('تعديل '+label,current[field]);if(value===null)return;values[field]=value.trim();
+    }
+    if(Object.values(values).some(value=>!value)){alert('كل بيانات المدرسة مطلوبة.');return;}
+    edit.disabled=true;
+    try{await requestSchoolCodes('update-school',{schoolId:record.schoolId,school:values});await refreshSchoolSelect();await loadSchoolCodes();$('schoolCodesStatus').textContent='تم تعديل بيانات المدرسة بنجاح.'}
+    catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تعديل المدرسة.';edit.disabled=false}
+   };
+   const remove=el('button','btn light','حذف المدرسة');remove.type='button';
+   remove.onclick=async()=>{
+    if(!window.confirm('هل أنت متأكد من حذف المدرسة وبياناتها وكودها نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.'))return;
+    remove.disabled=true;
+    try{await requestSchoolCodes('delete-school',{schoolId:record.schoolId});await refreshSchoolSelect();await loadSchoolCodes();$('schoolCodesStatus').textContent='تم حذف المدرسة وبياناتها وكودها.'}
+    catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر حذف المدرسة.';remove.disabled=false}
+   };
+   line.append(copy,edit,remove);
    if(!record.active){const activate=el('button','btn gold','تأكيد الدفع وتفعيل الكود');activate.type='button';activate.onclick=()=>activateRegisteredSchoolCode(record.schoolId,activate);line.append(activate)}
    codes.append(line);
   });

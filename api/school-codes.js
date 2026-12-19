@@ -4,7 +4,9 @@ const {
   listAdminData,
   reviewRequest,
   registerSchool,
-  activateSchoolCode
+  activateSchoolCode,
+  updateRegisteredSchool,
+  deleteRegisteredSchool
 } = require('../lib/school-code-service');
 const { INDEX_KEY, command, pipeline, schoolKey } = require('../lib/redis-store');
 
@@ -57,6 +59,18 @@ module.exports = async function handler(req, res) {
       }
       const result = await activateSchoolCode(store, body.schoolId);
       return res.status(200).json({ status: 'approved', code: result.code });
+    }
+
+    if (body.action === 'update-school') {
+      if (typeof body.schoolId !== 'string' || !body.schoolId || !body.school) return res.status(400).json({ error: 'بيانات المدرسة غير مكتملة.' });
+      const result = await updateRegisteredSchool(store, body.schoolId, { school: body.school });
+      return res.status(200).json(result);
+    }
+
+    if (body.action === 'delete-school') {
+      if (typeof body.schoolId !== 'string' || !body.schoolId) return res.status(400).json({ error: 'المدرسة غير محددة.' });
+      const result = await deleteRegisteredSchool(store, body.schoolId);
+      return res.status(200).json(result);
     }
 
     if (body.action === 'approve' || body.action === 'reject') {
