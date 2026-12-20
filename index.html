@@ -4113,6 +4113,7 @@ table{max-width:100%}
         <label>اسم المعلم<select id="who"></select></label>
         <label>الرمز السري<input id="tpin" type="password" inputmode="numeric" autocomplete="off" placeholder="أدخل الرمز السري"></label>
         <button class="btn gold" id="tlogin">دخول</button>
+        <button class="btn light" id="trecover" type="button">نسيت الرمز؟ استعادة الرمز</button>
         <div id="tmsg" role="status"></div>
       </div>
     </div>
@@ -5007,6 +5008,13 @@ $('gok').onclick=()=>{const kind=gateKind;if(num($('gpin').value)!==code(kind)){
 $('tlogin').onclick=()=>{const t=teachers()[$('who').value],pin=num($('tpin').value);if(!t||pin!==(t.ch===false?t.p:DEF.teacher)){$('tmsg').textContent='الاسم أو الرمز غير صحيح.';return}
  const go=()=>{role={t:t};try{sessionStorage.setItem('activeTeacherId',t.id)}catch(e){}options(t.s,t.c);$('hello').textContent='أهلاً '+t.n+' — الفصول والطلاب المسندة إليك فقط';render();showPage('rasd')};
  if(t.ch===false)go();else forceChange(v=>{t.p=v;t.ch=false},go)};
+$('trecover').onclick=()=>{const t=teachers()[$('who').value];if(!t){$('tmsg').textContent='اختر اسم المعلم أولاً.';return}
+ const recovery=window.prompt('أدخل رقم الاسترداد الافتراضي لاستعادة رمز المعلم '+t.n+'.');
+ if(recovery===null)return;
+ if(num(recovery)!=='7777777'){$('tmsg').textContent='رقم الاسترداد غير صحيح.';return}
+ forceChange(value=>{t.p=value;t.ch=false},()=>{$('tmsg').textContent='تم تغيير رمز المعلم بنجاح. يمكنك الدخول بالرمز الجديد.';$('tpin').value='';basePage('teachers')});
+ $('tmsg').textContent='';
+};
 $('chadmin').onclick=()=>forceChange(v=>db.apin=v,()=>showPage('assign'));
 $('rmgr').onclick=()=>{db.mpin='55555';save();$('cmsg').textContent='عاد رمز المدير إلى 55555.'};
 function checks(box,items){items.forEach(([v,text])=>{const l=el('label'),i=el('input');i.type='checkbox';i.value=v;l.append(i,el('span','',text));$(box).append(l)})}
