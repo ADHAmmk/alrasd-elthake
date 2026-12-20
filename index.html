@@ -4611,7 +4611,7 @@ function setVoiceBusy(busy){q.querySelectorAll('.qcells button,.qfoot button:not
 function head(box){const top=el('div','qtop');let d=0;for(let i=0;i<N;i++)if(info(i).done)d++;
  top.append(el('b','',$('cls').selectedOptions[0].text+' · '+$('sub').selectedOptions[0].text),el('span','',d+' من '+N),b2('إغلاق ✕','btn light',closeQ));box.append(top)}
 function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q');q.append(box);head(box);
- if(at>=N){box.append(el('div','qname','انتهى طلاب الفصل ✓'));box.append(b2('مراجعة الكشف','btn gold',closeQ));return}
+ if(at>=N){box.append(el('div','qname','انتهى رصد جميع طلاب الفصل ✓'));box.append(el('div','qsub','التسجيل الصوتي ما زال مفتوحًا. يمكنك إيقافه يدويًا أو إغلاق نافذة الرصد.'));const endFoot=el('div','qfoot');if(voice){const stopEnd=b2('■ إيقاف التسجيل','btn light',()=>{if(recognitionSessionStop)recognitionSessionStop()});stopEnd.classList.add('qstop');stopEnd.disabled=!activeRecognition;endFoot.append(stopEnd)}endFoot.append(b2('مراجعة الكشف','btn gold',closeQ));box.append(endFoot);return}
  const max=c[tc][1],absent=sheet().a[at];
  const who=el('div','who');who.append(el('small','','طالب '+(at+1)+' من '+N),el('div','qname',nm(at)),el('small','',at+1<N?'التالي: '+nm(at+1):'آخر طالب'));
  const cells=el('div','qcells');cells.style.setProperty('--n',c.length+(sheet().tot?0:1));
@@ -4688,8 +4688,9 @@ function listenGrade(i,j,max,input,mic){
     if(value==='غ'||(typeof value==='number'&&valid(String(value),max))){input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));setStatus('تم رصد '+String(value)+' للطالب '+nm(i)+'. التسجيل ما زال مفتوحًا.');continue}
     setStatus('لم أتعرف على درجة واحدة صحيحة. التسجيل مستمر؛ انطق رقمًا من 0 إلى '+max+' أو اصمت حتى تكون مستعدًا.');continue
    }
-   if(value==='غ*'){put(i,0,'غ*');setStatus('تم تسجيل الطالب غائبًا. التسجيل مستمر.')}
-   else if(value==='غ'||(typeof value==='number'&&valid(String(value),max))){put(i,j,String(value));tap(true);setStatus('تم رصد '+String(value)+' للطالب '+nm(i)+'. التسجيل ما زال مفتوحًا للخانة المحددة.')}
+   if(value==='غ*'){put(at,0,'غ*');at=Math.min(N,at+1);tc=0;tap(true);setStatus('تم تسجيل الطالب غائبًا. انتقلت تلقائيًا للطالب التالي، والتسجيل مستمر.')}
+   else if(value==='غ'){put(at,tc,'غ');if(++tc>=cols().length){tc=0;at++}tap(true);setStatus('تم تسجيل الغياب في الخانة. انتقلت تلقائيًا للخانة التالية، والتسجيل مستمر.')}
+   else if(typeof value==='number'&&valid(String(value),cols()[tc][1])){const currentStudent=at,currentField=tc;put(currentStudent,currentField,String(value));if(++tc>=cols().length){tc=0;at++}tap(true);setStatus('تم رصد '+String(value)+' للطالب '+nm(currentStudent)+'. انتقلت تلقائيًا إلى '+(at<N?'الخانة التالية للطالب '+nm(at):'نهاية طلاب الفصل')+'. التسجيل ما زال مفتوحًا.')}
    else setStatus('لم أتعرف على درجة صحيحة. التسجيل مستمر؛ حاول مرة أخرى عندما تكون مستعدًا.');
   }
  };
