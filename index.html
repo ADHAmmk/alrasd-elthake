@@ -4766,7 +4766,6 @@ function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q'
  if(voice){
   const record=b2('🎙 بدء التسجيل للخانة المحددة','btn gold',()=>{if(at>=N)return;listenGrade(at,tc,c[tc][1],null,null)});
   record.style.gridColumn='1 / -1';
-  const commands=b2('🎙 تشغيل الأوامر الصوتية الذكية','btn gold',startVoiceCommands);commands.style.gridColumn='1 / -1';
   const stop=b2('■ إيقاف التسجيل','btn light',()=>{if(recognitionSessionStop){recognitionSessionStop();return}if(activeRecognition){const r=activeRecognition;activeRecognition=null;try{r.abort()}catch(e){}setVoiceBusy(false)}const st=q.querySelector('.qsub');if(st)st.textContent='تم إيقاف التسجيل.'});stop.classList.add('qstop');stop.disabled=!activeRecognition;
   f.append(record,commands,stop);
   }
