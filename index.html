@@ -4608,12 +4608,12 @@ const firstCol=i=>{const k=cols().findIndex((x,j)=>val(i,j)==='');return k<0?0:k
 function put(i,j,v){const s=sheet();if(v==='غ*')s.g[i]=cols().map(()=>'غ');else(s.g[i]??=[])[j]=v;save()}
 function closeQ(){if(recognitionSessionStop)recognitionSessionStop();else if(activeRecognition){const current=activeRecognition;activeRecognition=null;current.abort()}q.hidden=true;render()}
 function setVoiceBusy(busy){q.querySelectorAll('.qcells button,.qfoot button:not(.qstop)').forEach(button=>button.disabled=busy);const stop=q.querySelector('.qstop');if(stop)stop.disabled=!busy}
-function head(box){const top=el('div','qtop');let d=0;for(let i=0;i<N;i++)if(info(i).done)d++;
+function head(box){const top=el('div','qtop');let d=0;while(d<N&&info(d).done)d++;
  top.append(el('b','',$('cls').selectedOptions[0].text+' · '+$('sub').selectedOptions[0].text),el('span','',d+' من '+N),b2('إغلاق ✕','btn light',closeQ));box.append(top)}
 function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q');q.append(box);head(box);
  if(at>=N){box.append(el('div','qname','انتهى رصد جميع طلاب الفصل ✓'));box.append(el('div','qsub','التسجيل الصوتي ما زال مفتوحًا. يمكنك إيقافه يدويًا أو إغلاق نافذة الرصد.'));const endFoot=el('div','qfoot');if(voice){const stopEnd=b2('■ إيقاف التسجيل','btn light',()=>{if(recognitionSessionStop)recognitionSessionStop()});stopEnd.classList.add('qstop');stopEnd.disabled=!activeRecognition;endFoot.append(stopEnd)}endFoot.append(b2('مراجعة الكشف','btn gold',closeQ));box.append(endFoot);return}
  const max=c[tc][1],absent=sheet().a[at];
- const who=el('div','who');who.append(el('small','','طالب '+(at+1)+' من '+N),el('div','qname',nm(at)),el('small','',at+1<N?'التالي: '+nm(at+1):'آخر طالب'));
+ const who=el('div','who');who.append(el('div','qname',nm(at)));
  const cells=el('div','qcells');cells.style.setProperty('--n',c.length+(sheet().tot?0:1));
  c.forEach((x,j)=>{const b=b2('',j===tc?'on':'',()=>{tc=j;if(voice){tap(true);listenGrade(at,j,x[1])}else tap()});b.setAttribute('aria-label',x[0]+' درجة الطالب '+nm(at));b.append(el('small','',x[0]),el('b','',absent?'غ':val(at,j)||'—'));cells.append(b)});
  const tb=el('div','qsum');tb.append(el('small','','المجموع '+fmax()),el('b','',total(at)));if(!sheet().tot)cells.append(tb);
