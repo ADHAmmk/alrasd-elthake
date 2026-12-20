@@ -5011,7 +5011,7 @@ $('tlogin').onclick=()=>{const t=teachers()[$('who').value],pin=num($('tpin').va
 $('trecover').onclick=()=>{const t=teachers()[$('who').value];if(!t){$('tmsg').textContent='اختر اسم المعلم أولاً.';return}
  const recovery=window.prompt('أدخل رقم الاسترداد الافتراضي لاستعادة رمز المعلم '+t.n+'.');
  if(recovery===null)return;
- if(num(recovery)!=='7777777'){$('tmsg').textContent='رقم الاسترداد غير صحيح.';return}
+ if(num(recovery)!=='666666'){$('tmsg').textContent='رقم الاسترداد غير صحيح.';return}
  forceChange(value=>{t.p=value;t.ch=false},()=>{$('tmsg').textContent='تم تغيير رمز المعلم بنجاح. يمكنك الدخول بالرمز الجديد.';$('tpin').value='';basePage('teachers')});
  $('tmsg').textContent='';
 };
