@@ -4688,6 +4688,7 @@ function listenGrade(i,j,max,input,mic){
     if(value==='غ'||(typeof value==='number'&&valid(String(value),max))){input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));setStatus('تم رصد '+String(value)+' للطالب '+nm(i)+'. التسجيل ما زال مفتوحًا.');continue}
     setStatus('لم أتعرف على درجة واحدة صحيحة. التسجيل مستمر؛ انطق رقمًا من 0 إلى '+max+' أو اصمت حتى تكون مستعدًا.');continue
    }
+   if(at>=N){setStatus('انتهى رصد طلاب هذا الفصل. التسجيل ما زال مفتوحًا؛ اضغط إيقاف التسجيل عند الانتهاء.');continue}
    if(value==='غ*'){put(at,0,'غ*');at=Math.min(N,at+1);tc=0;tap(true);setStatus('تم تسجيل الطالب غائبًا. انتقلت تلقائيًا للطالب التالي، والتسجيل مستمر.')}
    else if(value==='غ'){put(at,tc,'غ');if(++tc>=cols().length){tc=0;at++}tap(true);setStatus('تم تسجيل الغياب في الخانة. انتقلت تلقائيًا للخانة التالية، والتسجيل مستمر.')}
    else if(typeof value==='number'&&valid(String(value),cols()[tc][1])){const currentStudent=at,currentField=tc;put(currentStudent,currentField,String(value));if(++tc>=cols().length){tc=0;at++}tap(true);setStatus('تم رصد '+String(value)+' للطالب '+nm(currentStudent)+'. انتقلت تلقائيًا إلى '+(at<N?'الخانة التالية للطالب '+nm(at):'نهاية طلاب الفصل')+'. التسجيل ما زال مفتوحًا.')}
