@@ -3793,7 +3793,7 @@ progress{transition:all .5s}
        <p>حوّل ٥٠ جنيهًا إلى محفظة فودافون كاش، ثم تواصل مع المسؤول وأرسل له صورة إيصال التحويل على واتساب.</p>
        <div class="wallet-transfer-details">
         <strong>رقم المحفظة التي يتم التحويل إليها</strong>
-        <b dir="ltr">0109 129 7793</b>
+        <b dir="ltr">0101 930 7838</b>
         <button class="btn light" id="copyWalletNumber" type="button">نسخ رقم المحفظة</button>
        </div>
        <div class="wallet-transfer-details">
@@ -5347,8 +5347,8 @@ $('schoolSelect').onchange=async ()=>{
  if(!data)$('smsg').textContent='أكمل بيانات المدرسة، ثم حوّل رسوم الاشتراك إلى محفظة Vodafone Cash وأرسل رقم العملية للمراجعة.';
 };
  $('copyWalletNumber').onclick=async ()=>{
- try{await navigator.clipboard.writeText('01091297793');$('codeRequestStatus').textContent='تم نسخ رقم المحفظة.'}
- catch(error){$('codeRequestStatus').textContent='تعذر النسخ تلقائيًا. انسخ الرقم: 0109 129 7793'}
+ try{await navigator.clipboard.writeText('01019307838');$('codeRequestStatus').textContent='تم نسخ رقم المحفظة.'}
+ catch(error){$('codeRequestStatus').textContent='تعذر النسخ تلقائيًا. انسخ الرقم: 0101 930 7838'}
  };
  $('sendPaymentWhatsapp').onclick=async ()=>{
  const data=schoolFormData(),button=$('sendPaymentWhatsapp');
@@ -5470,7 +5470,7 @@ async function toggleSchoolActivation(schoolId,stop,button){
  catch(error){$('schoolCodesStatus').textContent=error.message||'تعذر تغيير حالة التفعيل.';button.disabled=false}
 }
 async function reviewSchoolCodeRequest(requestId,action,button){
- if(action==='approve'&&!window.confirm('لا تعتمد الطلب إلا بعد ظهور تحويل ٥٠ جنيهًا فعليًا في محفظة Vodafone Cash رقم 0109 129 7793. هل تحققت من وصول المبلغ؟'))return;
+ if(action==='approve'&&!window.confirm('لا تعتمد الطلب إلا بعد ظهور تحويل ٥٠ جنيهًا فعليًا في محفظة Vodafone Cash رقم 0101 930 7838. هل تحققت من وصول المبلغ؟'))return;
  button.disabled=true;$('schoolCodesStatus').textContent='جارٍ تحديث الطلب...';
  try{
   const result=await requestSchoolCodes(action,requestId);
