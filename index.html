@@ -4788,7 +4788,7 @@ showPage=function(id){
  if(['dashboard','teachers','manager'].includes(id))adminOK=false;
  if(guarded&&!adminOK&&!mgrOK)return ask('admin',id);
  if(id==='manager'&&!mgrOK)return ask('mgr',id);
- if(id==='admin-rasd'){role={admin:true};options(allSubs,allCls);$('hello').textContent='رصد الإدارة: جميع المواد';render();id='rasd'}
+ if(id==='admin-rasd'){role={admin:true};options(allSubs,allCls);$('hello').textContent='رصد الإدارة: جميع المواد';render();drawAdminTeacherChoices();apiSchool(schoolKey(db.school)).then(remote=>{if(remote){db=normalizeSchoolDb(remote);drawAdminTeacherChoices()}});id='rasd'}
  if(id!=='rasd'&&id!=='students')role=null;
  if(id==='teachers'){role=null;try{sessionStorage.removeItem('activeTeacherId')}catch(e){}adminOK=false;const w=$('who');w.length=0;teachers().forEach((t,i)=>w.add(new Option(t.n,i)));$('tpin').value='';$('tmsg').textContent=teachers().length?'':'لم يُضف معلمون بعد. يضيفهم المسؤول من إدارة البرنامج ← إدارة المعلمين.'}
  if(id==='assign')drawTeachers();
@@ -4829,7 +4829,9 @@ $('rmgr').onclick=()=>{db.mpin='55555';save();$('cmsg').textContent='عاد رم
 function checks(box,items){items.forEach(([v,text])=>{const l=el('label'),i=el('input');i.type='checkbox';i.value=v;l.append(i,el('span','',text));$(box).append(l)})}
 checks('asubs',allSubs.map(i=>[i,subs[i]]));checks('acls',allCls.map(i=>[i,i+'/1']));
 const picked=id=>[...$(id).querySelectorAll('input:checked')].map(i=>+i.value);
+function drawAdminTeacherChoices(){let box=$('adminTeacherChoices');if(!box){box=el('div','placeholder');box.id='adminTeacherChoices';$('hello').after(box)}box.hidden=false;box.textContent='';box.append(el('b','','عرض رصد المعلمين'));box.append(el('p','note','اختر اسم المعلم لعرض فصوله ودرجات الطلاب التي سجلها، بعد مزامنتها من الخادم.'));if(!teachers().length){box.append(el('div','line','لم تتم إضافة معلمين بعد.'));return}teachers().forEach(t=>{const button=el('button','btn light','عرض رصد '+t.n);button.type='button';button.style.margin='4px';button.onclick=()=>openTeacherPreview(t);box.append(button)})}
 function openTeacherPreview(t){
+ const chooser=$('adminTeacherChoices');if(chooser)chooser.hidden=true;
  role={t:t};
  options(t.s,t.c);
  $('hello').textContent='مساحة المعلم: '+t.n+' — الفصول والمواد المسندة فقط';
