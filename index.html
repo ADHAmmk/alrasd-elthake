@@ -4758,7 +4758,7 @@ function startVoiceCommands(){const Speech=window.SpeechRecognition||window.webk
  let rec;try{rec=new Speech()}catch(e){if(status)status.textContent='تعذر تشغيل التعرف الصوتي.';return}rec.lang='ar-EG';rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=1;let stopped=false;
  const start=()=>{if(stopped)return;activeRecognition=rec;setVoiceBusy(true);const st=q.querySelector('.qsub');if(st)st.textContent='أنا أسمعك الآن. تحدث بطريقتك واطلب تسجيل درجة أو تعديلها أو الانتقال أو مراجعة الرصد.';try{rec.start()}catch(e){activeRecognition=null;setVoiceBusy(false);if(st)st.textContent='تعذر بدء التسجيل. اسمح بالميكروفون وحاول مرة أخرى.'}};
  rec.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++){if(e.results[k].isFinal){const phrase=e.results[k][0]?.transcript||'';voiceAIQueue=voiceAIQueue.then(()=>applyVoiceCommand(phrase)).catch(()=>{})}}};
- rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='network'){stopped=true;activeRecognition=null;setVoiceBusy(false);const st=q.querySelector('.qsub');if(st)st.textContent='توقف التعرف الصوتي: '+e.error+'. تحقق من إذن الميكروفون والإنترنت.'}};
+ rec.onerror=e=>{const st=q.querySelector('.qsub');if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){stopped=true;activeRecognition=null;setVoiceBusy(false);if(st)st.textContent='توقف التعرف الصوتي بسبب '+e.error+'. تحقق من إذن الميكروفون وتوصيله.'}else if(st){st.textContent='انقطع الاتصال الصوتي مؤقتًا؛ سيحاول البرنامج الاستماع مرة أخرى تلقائيًا. اضغط «إيقاف التسجيل» لإنهاء الإملاء.'}};
  rec.onend=()=>{if(activeRecognition===rec&&!stopped){activeRecognition=null;setVoiceBusy(false);setTimeout(start,300)}};
  const originalAbort=rec.abort.bind(rec);rec.abort=()=>{stopped=true;activeRecognition=null;try{originalAbort()}catch(e){}};start();
 }
@@ -4829,12 +4829,33 @@ $('rmgr').onclick=()=>{db.mpin='55555';save();$('cmsg').textContent='عاد رم
 function checks(box,items){items.forEach(([v,text])=>{const l=el('label'),i=el('input');i.type='checkbox';i.value=v;l.append(i,el('span','',text));$(box).append(l)})}
 checks('asubs',allSubs.map(i=>[i,subs[i]]));checks('acls',allCls.map(i=>[i,i+'/1']));
 const picked=id=>[...$(id).querySelectorAll('input:checked')].map(i=>+i.value);
-function drawAdminTeacherChoices(){let box=$('adminTeacherChoices');if(!box){box=el('div','placeholder');box.id='adminTeacherChoices';$('hello').after(box)}box.hidden=false;box.textContent='';box.append(el('b','','عرض رصد المعلمين'));box.append(el('p','note','اختر اسم المعلم لعرض فصوله ودرجات الطلاب التي سجلها، بعد مزامنتها من الخادم.'));if(!teachers().length){box.append(el('div','line','لم تتم إضافة معلمين بعد.'));return}teachers().forEach(t=>{const button=el('button','btn light','عرض رصد '+t.n);button.type='button';button.style.margin='4px';button.onclick=()=>openTeacherPreview(t);box.append(button)})}
-function openTeacherPreview(t){
- const chooser=$('adminTeacherChoices');if(chooser)chooser.hidden=true;
+function drawAdminTeacherChoices(){let box=$('adminTeacherChoices');if(!box){box=el('div','placeholder');box.id='adminTeacherChoices';$('hello').after(box)}box.hidden=false;box.textContent='';box.append(el('b','','عرض رصد المعلمين'));box.append(el('p','note','اختر اسم المعلم لعرض الفصول والمواد والدرجات التي سجلها. يتم تحديث البيانات من الخادم قبل عرضها.'));const status=el('div','note');status.id='adminTeacherChoicesStatus';status.textContent='تُحمّل بيانات المعلم مباشرة من الخادم عند اختياره.';box.append(status);if(!teachers().length){box.append(el('div','line','لم تتم إضافة معلمين بعد.'));return}teachers().forEach(t=>{const button=el('button','btn light','عرض رصد '+t.n);button.type='button';button.style.margin='4px';button.onclick=()=>openTeacherPreview(t);box.append(button)})}
+async function openTeacherPreview(t){
+ const chooser=$('adminTeacherChoices');
+ if(chooser){chooser.hidden=false;chooser.querySelectorAll('button').forEach(button=>button.disabled=true)}
+ const status=$('adminTeacherChoicesStatus');
+ if(status)status.textContent='جارٍ تحميل رصد المعلم من الخادم...';
+ const schoolId=db.school?schoolKey(db.school):'';
+ const remote=schoolId?await apiSchool(schoolId):null;
+ if(!remote){
+  if(status)status.textContent='تعذر تحميل بيانات الخادم. لم يتم عرض نسخة محلية قديمة؛ تحقق من اتصال الخادم ثم أعد المحاولة.';
+  if(chooser)chooser.querySelectorAll('button').forEach(button=>button.disabled=false);
+  return;
+ }
+ db=normalizeSchoolDb(remote);
+ try{localStorage.setItem(schoolStorageKey(schoolId),JSON.stringify(db))}catch(e){}
+ const currentTeacher=teachers().find(item=>item.id===t.id)||teachers().find(item=>item.n===t.n);
+ if(!currentTeacher){
+  if(status)status.textContent='لم يعد هذا المعلم موجودًا في بيانات المدرسة على الخادم.';
+  if(chooser)chooser.querySelectorAll('button').forEach(button=>button.disabled=false);
+  drawAdminTeacherChoices();
+  return;
+ }
+ t=currentTeacher;
+ if(chooser)chooser.hidden=true;
  role={t:t};
  options(t.s,t.c);
- $('hello').textContent='مساحة المعلم: '+t.n+' — الفصول والمواد المسندة فقط';
+ $('hello').textContent='عرض رصد المعلم: '+t.n+' — بيانات محدثة من الخادم';
  showPage('rasd');
 }
 function drawTeachers(){refreshClassOptions();const box=$('tlist');box.textContent='';teachers().forEach((t,k)=>{const r=el('div','row');const b=el('b','',t.n);b.style.cursor='pointer';b.title='فتح طلاب وفصول المعلم ورصد الدرجات';b.onclick=()=>openTeacherPreview(t);b.append(el('small','',t.s.map(i=>subs[i]).join('، ')+' — '+t.c.map(i=>i+'/1').join('، ')));
