@@ -5087,11 +5087,11 @@ async function refreshSchoolSelect(){
  const select=$('schoolSelect');
  select.innerHTML='';
  select.add(new Option('مدرسة جديدة',''));
- visibleRegistry.forEach(s=>select.add(new Option(`${s.sch||'مدرسة'} — ${s.level||'مرحلة غير محددة'} — ${s.adm||''}`,s.id)));
+ visibleRegistry.forEach(s=>select.add(new Option(`${s.sch||'مدرسة'} — ثانوي — ${s.adm||''}`,s.id)));
  const existingIds=new Set(visibleRegistry.map(s=>s.id));
  const suggestions=document.createElement('optgroup');
  suggestions.label='مدارس إدارة السنبلاوين — اختر لتسجيلها';
- SCHOOL_DIRECTORY_ENTRIES.filter(s=>!existingIds.has(s.id)).forEach(s=>suggestions.appendChild(new Option(`${s.important?'⭐ الأهم — ':''}${s.sch} — ${s.level}`,s.id)));
+ SCHOOL_DIRECTORY_ENTRIES.filter(s=>s.level==='ثانوي'&&!existingIds.has(s.id)).forEach(s=>suggestions.appendChild(new Option(`${s.important?'⭐ الأهم — ':''}${s.sch} — ثانوي`,s.id)));
  if(suggestions.childElementCount)select.appendChild(suggestions);
  const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(active) $('schoolSelect').value=active;
