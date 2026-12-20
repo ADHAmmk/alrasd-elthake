@@ -4453,7 +4453,7 @@ function normalizeSchoolDb(raw){
  rebuildSubjectCatalog(raw);
  raw.teachers.forEach((t,i)=>{if(!t.id)t.id='t_'+(i+1)+'_'+Date.now()});
  if(raw.school)raw.school.level='ثانوي';
- raw.apin='121212';
+
  if(!raw.ver||raw.ver!==2){Object.keys(raw).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete raw[k]});raw.ver=2}
  return raw;
 }
@@ -4989,11 +4989,17 @@ let mgrOK=false,gateKind='admin',after=null;
 const code=k=>k==='admin'?db.apin||DEF.admin:db.mpin||DEF.mgr;
 function ask(kind,id){gateKind=kind;want=id;$('gpin').value='';$('gmsg').textContent='';const g=$('gate');g.querySelector('h2').textContent=kind==='admin'?'إدارة البرنامج':'متابعة مدير المدرسة';g.querySelector('p').textContent=kind==='admin'?'اكتب رمز مسؤول البرنامج.':'اكتب رمز مدير المدرسة.';basePage('gate')}
 function forceChange(save1,then){after={save1,then};$('n1').value=$('n2').value='';$('nmsg2').textContent='';basePage('chg')}
-$('nok').onclick=()=>{const a=num($('n1').value),b=num($('n2').value);
- if(!/^\d{4,}$/.test(a))return void($('nmsg2').textContent='الرمز 4 أرقام على الأقل.');
- if(a!==b)return void($('nmsg2').textContent='الرمزان غير متطابقين.');
- if(Object.values(DEF).includes(a))return void($('nmsg2').textContent='اختر رمزاً غير الرموز الافتراضية.');
- const x=after;after=null;if(!x)return;x.save1(a);save();x.then()};
+$('nok').onclick=async()=>{const a=num($('n1').value),b=num($('n2').value);
+  if(!/^\d{4,}$/.test(a))return void($('nmsg2').textContent='الرمز 4 أرقام على الأقل.');
+  if(a!==b)return void($('nmsg2').textContent='الرمزان غير متطابقين.');
+  if(Object.values(DEF).includes(a))return void($('nmsg2').textContent='اختر رمزاً غير الرموز الافتراضية.');
+  const x=after;if(!x)return;
+  $('nok').disabled=true;$('nmsg2').textContent='جارٍ حفظ كلمة المرور الجديدة...';
+  try{x.save1(a);const saved=await save();
+   if(!saved){$('nmsg2').textContent='تعذر تأكيد حفظ كلمة المرور على الخادم. تحقق من الاتصال وحاول مرة أخرى.';return}
+   after=null;x.then();
+  }finally{$('nok').disabled=false}
+ };
 $('recoverPin').onclick=()=>{const recovery=window.prompt('أدخل رقم الاسترداد الافتراضي لاستعادة رمز '+(gateKind==='admin'?'مسؤول البرنامج':'مدير المدرسة')+'.');if(recovery===null)return;if(num(recovery)!=='7777777'){$('gmsg').textContent='رقم الاسترداد غير صحيح.';return}const kind=gateKind;forceChange(value=>{if(kind==='admin')db.apin=value;else db.mpin=value},()=>{if(kind==='admin')adminOK=true;else mgrOK=true;showPage(want)});$('gmsg').textContent='';};
 $('gok').onclick=()=>{const kind=gateKind;if(num($('gpin').value)!==code(kind)){$('gmsg').textContent='الرمز غير صحيح.';return}
  const go=()=>{if(kind==='admin')adminOK=true;else mgrOK=true;showPage(want)};
