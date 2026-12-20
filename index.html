@@ -4764,6 +4764,7 @@ function tap(voice=false){const c=cols();q.textContent='';const box=el('div','q'
  const hb=b2('½ نصف درجة',half?'btn gold':'btn light',()=>{half=!half;tap()});hb.disabled=voice||!!sheet().tot;
  f.append(back,hb,b2('غ في هذه الخانة','btn',()=>{put(at,tc,'غ');half=false;if(++tc>=c.length){tc=0;at++}tap(voice)}),b2('غائب في الكل','btn light',()=>{put(at,0,'غ*');half=false;at++;tc=0;tap(voice)}));
  if(voice){
+  const commands=b2('🎙 تشغيل الأوامر الصوتية الذكية','btn gold',startVoiceCommands);commands.style.gridColumn='1 / -1';
   const record=b2('🎙 بدء التسجيل للخانة المحددة','btn gold',()=>{if(at>=N)return;listenGrade(at,tc,c[tc][1],null,null)});
   record.style.gridColumn='1 / -1';
   const stop=b2('■ إيقاف التسجيل','btn light',()=>{if(recognitionSessionStop){recognitionSessionStop();return}if(activeRecognition){const r=activeRecognition;activeRecognition=null;try{r.abort()}catch(e){}setVoiceBusy(false)}const st=q.querySelector('.qsub');if(st)st.textContent='تم إيقاف التسجيل.'});stop.classList.add('qstop');stop.disabled=!activeRecognition;
