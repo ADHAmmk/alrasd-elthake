@@ -2352,6 +2352,17 @@ input.bad {
   margin: 14px 0;
 }
 
+/* Compact, responsive teacher assignment selectors */
+#assign .form{max-width:none;gap:10px}
+#assign .checks{gap:7px;margin:2px 0 10px}
+#assign .checks label{padding:5px 10px;min-height:34px;font-size:12px;gap:6px;border-width:1px;line-height:1.35}
+#assign .checks input{width:14px;height:14px}
+#assign .checks .section-head{width:100%;margin:12px 0 4px;font-size:13px;padding:7px 10px;border-radius:9px;background:#f1f5fb;border-right:3px solid var(--gold-500)}
+#assign #asave,#assign .form>.btn{min-height:38px;padding:8px 14px;font-size:12.5px}
+#assign #tlist .row{gap:8px;padding:10px 12px;flex-wrap:wrap}
+#assign #tlist .row .abs{min-height:32px;padding:6px 10px;font-size:11.5px}
+@media(max-width:600px){#assign .placeholder{padding:14px}#assign .checks{gap:6px}#assign .checks label{padding:5px 8px;font-size:11.5px}#assign #tlist .row{align-items:flex-start}}
+
 /* Toggle Pill Checkboxes (Teacher Subjects & Classes) */
 .checks {
   display: flex;
@@ -4652,7 +4663,19 @@ async function clearCurrentClassGrades(){
  $('msg').textContent=synced?'تم حذف جميع درجات طلاب الفصل '+cls+'/1 في مادة '+subs[subject]+' بنجاح.':'تم حذف الدرجات على هذا الجهاز، لكن تعذرت مزامنتها مع الخادم.';
 }
 $('clearCurrentClassGrades').onclick=clearCurrentClassGrades;
-$('cls').onchange=$('sub').onchange=()=>render();
+$('cls').onchange=()=>{
+ if(role?.t){
+  const cls=+$('cls').value;
+  if(!role.t.c.includes(cls)){$('cls').value=role.t.c[0];return}
+  const sub=$('sub'),previous=+sub.value;
+  const allowed=subjectsForClass(cls).filter(id=>role.t.s.includes(id));
+  sub.innerHTML='';
+  allowed.forEach(id=>sub.add(new Option(subs[id],id)));
+  if(allowed.includes(previous))sub.value=previous;
+ }
+ render();
+};
+$('sub').onchange=()=>render();
 for(let i=1;i<=7;i++)$('ncls').add(new Option('فصل '+i+'/1',i));
 const loadNames=()=>{$('nlist').value=generalNames($('ncls').value).join('\n');$('nmsg').textContent=''};
 $('ncls').onchange=loadNames;
