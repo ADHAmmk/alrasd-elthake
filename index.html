@@ -4072,7 +4072,7 @@ table{max-width:100%}
       <div class="section-card" onclick="showPage('classes')">
         <div class="bigico"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
         <h4>الفصول الدراسية</h4>
-        <p>إدارة هيكل الفصول السبعة وتفريغها.</p>
+        <p>إدارة فصول المدرسة المحفوظة وتفريغها.</p>
       </div>
       <div class="section-card" onclick="showPage('subjects')">
         <div class="bigico"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
@@ -4487,6 +4487,7 @@ const save=()=>{
   if(!registry.some(x=>x.id===id))registry.push({id,...db.school});
   else registry=registry.map(x=>x.id===id?{id,...db.school}:x);
   localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry));
+  updateDashboardMetrics();
  }catch(e){
   setSyncStatus('تعذر حفظ البيانات على هذا الجهاز. تحقق من مساحة التخزين في المتصفح.');
   return Promise.resolve(false);
@@ -4969,6 +4970,7 @@ function refreshSchoolClassState(){
 const basePage=showPage;
 showPage=function(id){
  refreshSchoolClassState();
+ updateDashboardMetrics();
  if(id==='rasd'&&!role?.t){id=role?'rasd':'admin-rasd'}
  const guarded=['admin','assign','classes','subjects','grading','reports','logs','backup','admin-rasd'].includes(id)||(id==='students'&&!role?.t)||(id==='rasd'&&role?.admin);
  if(['dashboard','teachers','manager'].includes(id))adminOK=false;
@@ -5291,7 +5293,16 @@ function refreshSchoolSuggestions(){
 $('s_level').onchange=refreshSchoolSuggestions;
 function showSchool(){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.disabled=false;i.readOnly=false});refreshSchoolSuggestions();$('smsg').textContent='';
  document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم';if(typeof updateDashboardMetrics==='function')updateDashboardMetrics()}
-function updateDashboardMetrics(){const s=$('wmStudents'),e=$('wmSent');if(!s||!e)return;let n=0,sc=0;[1,2,3,4,5,6,7].forEach(c=>{const a=db['n'+c];if(Array.isArray(a))n+=a.filter(Boolean).length});Object.keys(db).forEach(k=>{if(/^\d+-\d+(?:-t-.+)?$/.test(k)&&db[k]?.sent)sc++});s.textContent=n.toLocaleString('ar-EG');e.textContent=sc.toLocaleString('ar-EG')}
+function updateDashboardMetrics(){
+ const classes=Array.isArray(db.classIds)?[...new Set(db.classIds.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30))]:[];
+ const s=$('wmStudents'),e=$('wmSent'),c=$('wmClasses');
+ let n=0,sc=0;
+ classes.forEach(cls=>{const names=db['n'+cls];if(Array.isArray(names))n+=names.filter(Boolean).length});
+ Object.keys(db).forEach(key=>{if(/^\d+-\d+(?:-t-.+)?$/.test(key)&&db[key]?.sent)sc++});
+ if(c)c.textContent=classes.length.toLocaleString('ar-EG')+' فصول';
+ if(s)s.textContent=n.toLocaleString('ar-EG');
+ if(e)e.textContent=sc.toLocaleString('ar-EG');
+}
 async function refreshSchoolSelect(){
  let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
  const serverRegistry=await apiSchools();
