@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alrasd-elthake.vercel.app/sitemap.xml
