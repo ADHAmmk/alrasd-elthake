@@ -4157,7 +4157,7 @@ table{max-width:100%}
         <tr><td><strong>النشاط الاختياري</strong></td><td><span class="pill">1 مادة</span></td><td>أعمال سنة 70 + امتحان عملي 30 = <strong>100</strong></td></tr>
       </tbody>
     </table>
-    <div class="note">المواد الأساسية: اللغة العربية، اللغة الإنجليزية، الرياضيات، العلوم المتكاملة، التاريخ، الفلسفة، اللغة الثانية، تربية دينية، البرمجة والذكاء.</div>
+    <div class="note">مواد الصف الأول الثانوي كما هي دون تغيير. الصف الثاني بكالوريا: العربية والتاريخ والإنجليزية مواد أساسية، وتظهر مواد التخصص حسب المسار المختار عند إنشاء الفصل.</div>
     <div class="placeholder" style="margin-top:16px"><h3 style="margin-top:0">مواد المدرسة</h3><p>أضف المواد الموجودة في مدرستك أو احذف مادة لم تعد مستخدمة.</p><div id="schoolSubjectsList"></div><div class="form-row" style="margin-top:12px"><input id="newSchoolSubject" placeholder="اسم المادة الجديدة" aria-label="اسم المادة الجديدة"><button type="button" class="btn gold" id="addSchoolSubject">＋ إضافة مادة</button></div><div id="schoolSubjectsMsg" role="status"></div></div>
   </section>
 
@@ -4381,6 +4381,7 @@ function rebuildSubjectCatalog(data){
  subs=[...BASE_SUBJECTS];
  custom.forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  BACC_SPECIALTIES.forEach(name=>{if(!subs.includes(name))subs.push(name)});
+ (Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[]).forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  const disabled=new Set((Array.isArray(data?.disabledSubjects)?data.disabledSubjects:[]).map(Number));
  allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i));
  const select=$('sub');if(select){const keep=select.value;select.innerHTML='';allSubs.forEach(i=>select.add(new Option(subs[i],i)));if(allSubs.includes(+keep))select.value=keep;else if(allSubs.length)select.value=allSubs[0]}
@@ -4747,7 +4748,7 @@ $('addSchoolSubject').onclick=()=>{
  const existing=subs.findIndex(x=>x.toLocaleLowerCase('ar')===name.toLocaleLowerCase('ar'));
  if(existing>=0){if(allSubs.includes(existing)){$('schoolSubjectsMsg').textContent='المادة موجودة بالفعل.';return}
   db.disabledSubjects=(db.disabledSubjects||[]).filter(id=>+id!==existing);rebuildSubjectCatalog(db);save();drawSchoolSubjects();drawTeachers();$('schoolSubjectsMsg').textContent='تمت إعادة تفعيل المادة.';return}
- db.schoolSubjects=Array.isArray(db.schoolSubjects)?db.schoolSubjects:[];db.schoolSubjects.push(name);rebuildSubjectCatalog(db);$('newSchoolSubject').value='';save();drawSchoolSubjects();drawTeachers();$('schoolSubjectsMsg').textContent='تمت إضافة المادة كمواد أساسية في المدرسة والتوزيع.'
+ db.schoolSubjectsAfterBacc=Array.isArray(db.schoolSubjectsAfterBacc)?db.schoolSubjectsAfterBacc:[];db.schoolSubjectsAfterBacc.push(name);rebuildSubjectCatalog(db);$('newSchoolSubject').value='';save();drawSchoolSubjects();drawTeachers();$('schoolSubjectsMsg').textContent='تمت إضافة المادة كمواد أساسية في المدرسة والتوزيع.'
 };
 const q=document.createElement('div');q.id='quick';q.hidden=true;q.setAttribute('dir','rtl');document.body.append(q);
 let at=0,half=false,activeRecognition=null,recognitionSessionStop=null,voiceAIQueue=Promise.resolve();
@@ -5079,7 +5080,7 @@ async function openTeacherPreview(t){
  $('hello').textContent='عرض رصد المعلم: '+t.n+' — بيانات محدثة من الخادم';
  showPage('rasd');
 }
-function drawTeachers(){refreshClassOptions();const subjectBox=$('asubs');if(subjectBox){subjectBox.textContent='';const assignedClasses=editing?teachers().find(t=>t.n===editing)?.c||[]:picked('acls');checks('asubs',subjectChoicesForClasses(assignedClasses).map(i=>[i,subs[i]]))}const box=$('tlist');box.textContent='';teachers().forEach((t,k)=>{const r=el('div','row');const b=el('b','',t.n);b.style.cursor='pointer';b.title='فتح طلاب وفصول المعلم ورصد الدرجات';b.onclick=()=>openTeacherPreview(t);b.append(el('small','',t.s.map(i=>subs[i]).join('، ')+' — '+t.c.map(i=>i+'/1').join('، ')));
+function drawTeachers(){refreshClassOptions();const subjectBox=$('asubs');if(subjectBox){subjectBox.textContent='';const assignedClasses=editing?teachers().find(t=>t.n===editing)?.c||[]:picked('acls');checks('asubs',subjectChoicesForClasses(assignedClasses).map(i=>[i,subs[i]]))}const box=$('tlist');box.textContent='';teachers().forEach((t,k)=>{const r=el('div','row');const b=el('b','',t.n);b.style.cursor='pointer';b.title='فتح طلاب وفصول المعلم ورصد الدرجات';b.onclick=()=>openTeacherPreview(t);b.append(el('small','',t.s.map(i=>subs[i]).join('، ')+' — '+t.c.map(i=>classLabel(i)).join('، ')));
  const z=el('button','abs','إعادة الرمز');z.onclick=()=>{t.ch=true;delete t.p;save();z.textContent='عاد إلى 1111'};
  const d=el('button','abs','حذف المعلم');d.onclick=()=>{if(!confirm('حذف المعلم '+t.n+'؟'))return;db.teachers.splice(k,1);save();drawTeachers()};const ed=el('button','abs','تعديل / إضافة فصل');ed.onclick=()=>editTeacher(t);r.append(b,ed,z,d);box.append(r)})}
 function classLabel(c){const m=classMeta(c);return `فصل ${c}/1 · ${m.grade==='الثاني بكالوريا'?'الثاني بكالوريا':'الأول الثانوي'}${m.path?' · '+m.path:''}`}
