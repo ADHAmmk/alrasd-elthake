@@ -4397,8 +4397,14 @@ const BACC_PATH_SUBJECTS={'طب وعلوم الحياة':['الفيزياء','ا
 function classMeta(cls){db.classMeta=db.classMeta&&typeof db.classMeta==='object'?db.classMeta:{};const level=db.school?.level||'ثانوي';return db.classMeta[String(cls)]||{grade:level==='إعدادي'?'الأول الإعدادي':level==='ابتدائي'?'الأول الابتدائي':'الأول الثانوي',path:''}}
 function subjectsForClass(cls){
  const meta=classMeta(cls),disabled=new Set((Array.isArray(db.disabledSubjects)?db.disabledSubjects:[]).map(Number));
- if(db.school?.level==='إعدادي'){const wanted=[...(JUNIOR_GRADE_SUBJECTS[meta.grade]||JUNIOR_CORE_IDS),...JUNIOR_OPTIONAL_IDS()];
- if(meta.grade==='الثاني بكالوريا'){const wanted=[...BACC_CORE_IDS,...(BACC_PATH_SUBJECTS[meta.path]||[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)];return wanted.filter(i=>!disabled.has(i))}
+ if(db.school?.level==='إعدادي'){
+  const core=JUNIOR_GRADE_SUBJECTS[meta.grade]||JUNIOR_CORE_IDS;
+  return [...new Set([...core,...JUNIOR_OPTIONAL_IDS()])].filter(i=>i>=0&&i<subs.length&&!disabled.has(i));
+ }
+ if(meta.grade==='الثاني بكالوريا'){
+  const wanted=[...BACC_CORE_IDS,...(BACC_PATH_SUBJECTS[meta.path]||[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)];
+  return wanted.filter(i=>!disabled.has(i));
+ }
  return allSubs.filter(i=>!BACC_SPECIALTIES.includes(subs[i])&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[i]));
 }
 function subjectChoicesForClasses(classes){const ids=new Set();(classes||[]).forEach(c=>subjectsForClass(c).forEach(i=>ids.add(i)));return [...ids].sort((a,b)=>a-b)}
