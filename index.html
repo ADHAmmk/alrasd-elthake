@@ -4409,7 +4409,7 @@ function rebuildSubjectCatalog(data){
  (Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[]).forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  const disabled=new Set((Array.isArray(data?.disabledSubjects)?data.disabledSubjects:[]).map(Number));
  const juniorAllowed=new Set([...JUNIOR_CORE_IDS,7,subs.indexOf('التكنولوجيا'),...(Array.isArray(data?.schoolSubjects)?data.schoolSubjects:[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)]);
- allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i)&&(data?.school?.level!=='إعدادي'||juniorAllowed.has(i)));
+ allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i)&&(data?.school?.level==='إعدادي'?juniorAllowed.has(i):!JUNIOR_EXTRA_SUBJECTS.includes(subs[i])));
  const select=$('sub');if(select){const keep=select.value;select.innerHTML='';allSubs.forEach(i=>select.add(new Option(subs[i],i)));if(allSubs.includes(+keep))select.value=keep;else if(allSubs.length)select.value=allSubs[0]}
 }
 for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
