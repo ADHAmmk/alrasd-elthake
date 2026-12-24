@@ -4541,7 +4541,8 @@ const save=()=>{
  pendingSave=pendingSave.then(write,write);
  return pendingSave;
 };
-const baseCols=s=>db['c'+s]||(s>8&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[s])?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
+const isPreparatoryStage=()=>db.school?.level==='إعدادي';
+const baseCols=s=>isPreparatoryStage()?[['تقييمات',20],['غياب وسلوك',10],['كراسة واجب',10],['اختبارات الشهر',30]]:(db['c'+s]||(s>8&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[s])?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]));
 const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s).reduce((a,x)=>a+x[1],0)]]:baseCols(+s);
 const cols=()=>colsFor($('cls').value,$('sub').value);
 const teacherKey=()=>role?.t?(role.t.id||encodeURIComponent(role.t.n.trim().toLowerCase().replace(/\s+/g,'_'))):'';
@@ -4623,7 +4624,7 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
     entry.append(inp,mic);target=entry;
    }
    if(col<0){const l=document.createElement('label');l.append(el('span','',c[j][0]+' '+max),target);box.append(l)}else box.append(target)});
-  if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
+  if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;if(isPreparatoryStage()){const v=cols().slice(0,3).map((x,j)=>val(i,j));const partial=v.some(x=>x!=='')?String(Math.round(v.reduce((a,x)=>a+(+x||0),0)*100)/100):'—';l.append(el('span','','المجموع الأول (40)'),el('b','',partial),el('span','','اختبارات الشهر (30)'),el('span','','المجموع النهائي (70)'),b)}else l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
   list.append(row)}
  drawMode();actions();config();summary()}
 function set(inp,i,j,max){clearTimeout(timer);const s=sheet(),v=num(inp.value);inp.value=v;(s.g[i]??=[])[j]=v;save();const ok=valid(v,max);
