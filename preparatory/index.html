@@ -5422,7 +5422,8 @@ async function refreshSchoolSelect(){
   registry=[...map.values()];
  }catch(e){}
  try{const r=await fetch('/api/school-registration',{cache:'no-store'});if(r.ok){const registered=await r.json();const map=new Map(registry.map(item=>[item.id,item]));registered.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));registry=[...map.values()];}}catch(error){}
- registry=registry.filter(item=>item?.level==='إعدادي');\n registry.sort((a,b)=>String(a.sch||'').localeCompare(String(b.sch||''),'ar'));
+ registry=registry.filter(item=>item?.level==='إعدادي');
+ registry.sort((a,b)=>String(a.sch||'').localeCompare(String(b.sch||''),'ar'));
  try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
  const visibleRegistry=registry;
  const select=$('schoolSelect');
