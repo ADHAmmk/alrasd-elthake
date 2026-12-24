@@ -122,7 +122,9 @@ const server=http.createServer(async(req,res)=>{
   try{
    const body=await readJson(req),forwarded=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'unknown').split(',')[0].trim();
    await authorizeAdmin(schoolCodeStore,body.password,forwarded,process.env.SCHOOL_CODES_PASSWORD);
-   if(body.action==='list'){send(res,200,await listAdminData(schoolCodeStore));return}
+   const level=body.level==null?null:String(body.level);
+   if(level&&!['إعدادي','ثانوي','ابتدائي'].includes(level)){send(res,400,{error:'المرحلة التعليمية غير صحيحة.'});return}
+   if(body.action==='list'){send(res,200,await listAdminData(schoolCodeStore,level));return}
    if(!['approve','reject'].includes(body.action)||typeof body.requestId!=='string'||!/^[a-f0-9]{32}$/.test(body.requestId)){send(res,400,{error:'طلب غير صالح.'});return}
    const request=await reviewRequest(schoolCodeStore,body.requestId,body.action);
    send(res,200,{status:request.status,code:request.code||null});
@@ -141,8 +143,10 @@ const server=http.createServer(async(req,res)=>{
  }
 
  if(p==='/'+'api/schools'&&req.method==='GET'){
+  const level=url.searchParams.get('level');
+  if(level&&!['إعدادي','ثانوي','ابتدائي'].includes(level)){send(res,400,{error:'المرحلة التعليمية غير صحيحة.'});return}
   const schools=readSchools();
-  const list=Object.entries(schools).map(([id,data])=>({id,...(data.school||{})}));
+  const list=Object.entries(schools).map(([id,data])=>({id,...(data.school||{})})).filter(school=>!level||school.level===level);
   send(res,200,list);return;
  }
 
