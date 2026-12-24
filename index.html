@@ -5020,6 +5020,14 @@ $('list').before(fast);
 
 let adminOK=false,want='admin';
 const teachers=()=>db.teachers||[];
+function ensureJuniorOptionalSubjects(t){
+ if(db.school?.level!=='إعدادي'||!t)return;
+ const assigned=Array.isArray(t.c)?t.c.filter(c=>allCls.includes(+c)):[];
+ if(!assigned.length)return;
+ const disabled=new Set((db.disabledSubjects||[]).map(Number));
+ const optional=JUNIOR_OPTIONAL_IDS().filter(i=>i>=0&&i<subs.length&&!disabled.has(i));
+ t.s=[...new Set([...(Array.isArray(t.s)?t.s:[]).map(Number),...optional])];
+}
 function options(subIds,clsIds){const c=$('cls'),s=$('sub');c.length=0;s.length=0;
  const allowedClasses=role?.t&&Array.isArray(role.t.c)?[...new Set(role.t.c.map(Number).filter(i=>Number.isInteger(i)&&allCls.includes(i)))]:clsIds.map(Number);
  allowedClasses.forEach(i=>c.add(new Option(classLabel(i),i)));
@@ -5089,7 +5097,7 @@ $('gok').onclick=()=>{const kind=gateKind;if(num($('gpin').value)!==code(kind)){
  const go=()=>{if(kind==='admin')adminOK=true;else mgrOK=true;showPage(want)};
  go()};
 $('tlogin').onclick=()=>{const t=teachers()[$('who').value],pin=num($('tpin').value);if(!t||pin!==(t.ch===false?t.p:DEF.teacher)){$('tmsg').textContent='الاسم أو الرمز غير صحيح.';return}
- const go=()=>{t.c=Array.isArray(t.c)?[...new Set(t.c.map(Number).filter(Number.isInteger))]:[];t.s=Array.isArray(t.s)?[...new Set(t.s.map(Number).filter(Number.isInteger))]:[];role={t:t};try{sessionStorage.setItem('activeTeacherId',t.id)}catch(e){}options(t.s,t.c);$('hello').textContent='أهلاً '+t.n+' — الفصول والطلاب المسندة إليك فقط';render();showPage('rasd')};
+ const go=()=>{t.c=Array.isArray(t.c)?[...new Set(t.c.map(Number).filter(Number.isInteger))]:[];t.s=Array.isArray(t.s)?[...new Set(t.s.map(Number).filter(Number.isInteger))]:[];ensureJuniorOptionalSubjects(t);role={t:t};save();try{sessionStorage.setItem('activeTeacherId',t.id)}catch(e){}options(t.s,t.c);$('hello').textContent='أهلاً '+t.n+' — الفصول والطلاب المسندة إليك فقط';render();showPage('rasd')};
  if(t.ch===false)go();else forceChange(v=>{t.p=v;t.ch=false},go)};
 $('trecover').onclick=()=>{const t=teachers()[$('who').value];if(!t){$('tmsg').textContent='اختر اسم المعلم أولاً.';return}
  const recovery=window.prompt('أدخل رقم الاسترداد الافتراضي لاستعادة رمز المعلم '+t.n+'.');
@@ -5140,8 +5148,10 @@ async function openTeacherPreview(t){
   return;
  }
  t=currentTeacher;
+ ensureJuniorOptionalSubjects(t);
  if(chooser)chooser.hidden=true;
  role={t:t};
+ save();
  options(t.s,t.c);
  $('hello').textContent='عرض رصد المعلم: '+t.n+' — بيانات محدثة من الخادم';
  showPage('rasd');
@@ -5205,7 +5215,7 @@ async function clearClassGrades(cls,button){if(!confirm('تفريغ جميع د�
  }finally{button.disabled=false}}
 let editing=null;
 const tick=(id,list)=>$(id).querySelectorAll('input').forEach(i=>i.checked=list.includes(+i.value));
-function editTeacher(t){editing=t.n;$('an').value=t.n;tick('acls',t.c);const subjectBox=$('asubs');subjectBox.textContent='';groupedChecks('asubs',subjectGroups(t.c));tick('asubs',t.s);$('asave').textContent='حفظ التعديل';$('amsg').textContent='تعدّل الآن: '+t.n+'. حدد الفصل الجديد ثم احفظ.';$('an').scrollIntoView({block:'center'})}
+function editTeacher(t){ensureJuniorOptionalSubjects(t);editing=t.n;$('an').value=t.n;tick('acls',t.c);const subjectBox=$('asubs');subjectBox.textContent='';groupedChecks('asubs',subjectGroups(t.c));tick('asubs',t.s);$('asave').textContent='حفظ التعديل';$('amsg').textContent='تعدّل الآن: '+t.n+'. حدد الفصل الجديد ثم احفظ.';$('an').scrollIntoView({block:'center'})}
 function newTeacher(){editing=null;$('an').value='';tick('asubs',[]);tick('acls',[]);const subjectBox=$('asubs');subjectBox.textContent='';$('asave').textContent='حفظ المعلم';$('amsg').textContent='اختر الفصول أولاً لعرض مواد الصفوف ومساراتها.'}
 $('asave').onclick=()=>{const n=$('an').value.trim(),s=[...new Set(picked('asubs'))],c=[...new Set(picked('acls'))];
  if(!n||!s.length||!c.length){$('amsg').textContent='اكتب الاسم، واختر مادة وفصلاً على الأقل.';return}
