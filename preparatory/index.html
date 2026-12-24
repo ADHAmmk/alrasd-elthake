@@ -4451,13 +4451,14 @@ function setSyncStatus(message,online=false){
  status.dataset.state=online?'online':'offline';
 }
 async function apiSchools(){
+ const level='إعدادي';
  try{
-  const r=await fetch('/api/schools',{cache:'no-store'});
+  const r=await fetch('/api/schools?level='+encodeURIComponent(level),{cache:'no-store'});
   if(!r.ok)throw new Error('HTTP '+r.status);
   const schools=await r.json();
   if(!Array.isArray(schools))throw new Error('Invalid school list');
   setSyncStatus('متصل بالخادم — بيانات المدارس مشتركة بين الأجهزة.',true);
-  return schools;
+  return schools.filter(school=>school?.level===level);
  }catch(e){
   setSyncStatus('غير متصل بالخادم — أي بيانات تحفظها الآن ستبقى على هذا الجهاز فقط.');
   return [];
@@ -5447,7 +5448,7 @@ function refreshSchoolSuggestions(){
 }
 document.querySelectorAll('[data-school-entry][data-stage]').forEach(link=>link.addEventListener('click',()=>{$('s_level').value=link.dataset.stage;refreshSchoolSuggestions()}));
 $('s_level').onchange=refreshSchoolSuggestions;
-function showSchool(){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.disabled=false;i.readOnly=false});$('s_level').value='إعدادي';refreshSchoolSuggestions();$('smsg').textContent='';
+function showSchool(){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.disabled=false;i.readOnly=false});$('s_level').value='إعدادي';$('s_level').disabled=true;refreshSchoolSuggestions();$('smsg').textContent='';
  document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم';if(typeof updateDashboardMetrics==='function')updateDashboardMetrics()}
 function updateDashboardMetrics(){
  const classes=Array.isArray(db.classIds)?[...new Set(db.classIds.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30))]:[];
@@ -5469,7 +5470,7 @@ async function refreshSchoolSelect(){
   drafts.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));
   registry=[...map.values()];
  }catch(e){}
- try{const r=await fetch('/api/school-registration',{cache:'no-store'});if(r.ok){const registered=await r.json();const map=new Map(registry.map(item=>[item.id,item]));registered.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));registry=[...map.values()];}}catch(error){}
+ try{const r=await fetch('/api/school-registration?level=%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A',{cache:'no-store'});if(r.ok){const registered=await r.json();const map=new Map(registry.map(item=>[item.id,item]));registered.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));registry=[...map.values()];}}catch(error){}
  registry=registry.filter(item=>item?.level==='إعدادي');
  registry.sort((a,b)=>String(a.sch||'').localeCompare(String(b.sch||''),'ar'));
  try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
@@ -5481,7 +5482,7 @@ async function refreshSchoolSelect(){
  const existingIds=new Set(visibleRegistry.map(s=>s.id));
  const suggestions=document.createElement('optgroup');
  suggestions.label='مدارس المرحلة الإعدادية — اختر لتسجيلها';
- SCHOOL_DIRECTORY_ENTRIES.filter(s=>s.level==='إعدادي'&&!existingIds.has(s.id)).forEach(s=>suggestions.appendChild(new Option(`${s.important?'⭐ الأهم — ':''}${s.sch} — ثانوي`,s.id)));
+ SCHOOL_DIRECTORY_ENTRIES.filter(s=>s.level==='إعدادي'&&!existingIds.has(s.id)).forEach(s=>suggestions.appendChild(new Option(`${s.important?'⭐ الأهم — ':''}${s.sch} — إعدادي`,s.id)));
  if(suggestions.childElementCount)select.appendChild(suggestions);
  const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(active) $('schoolSelect').value=active;
