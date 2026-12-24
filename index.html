@@ -4399,7 +4399,7 @@ function subjectsForClass(cls){
  const meta=classMeta(cls),disabled=new Set((Array.isArray(db.disabledSubjects)?db.disabledSubjects:[]).map(Number));
  if(db.school?.level==='إعدادي'){
   const core=JUNIOR_GRADE_SUBJECTS[meta.grade]||JUNIOR_CORE_IDS;
-  return [...new Set([...core,...JUNIOR_OPTIONAL_IDS()])].filter(i=>i>=0&&i<subs.length&&!disabled.has(i));
+  const optionalIds=new Set(JUNIOR_OPTIONAL_IDS());return [...new Set([...core,...optionalIds])].filter(i=>i>=0&&i<subs.length&&(optionalIds.has(i)||!disabled.has(i)));
  }
  if(meta.grade==='الثاني بكالوريا'){
   const wanted=[...BACC_CORE_IDS,...(BACC_PATH_SUBJECTS[meta.path]||[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)];
@@ -4420,7 +4420,7 @@ function rebuildSubjectCatalog(data){
  (Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[]).forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  const disabled=new Set((Array.isArray(data?.disabledSubjects)?data.disabledSubjects:[]).map(Number));
  const juniorAllowed=new Set([...JUNIOR_CORE_IDS,...JUNIOR_OPTIONAL_IDS(),...(Array.isArray(data?.schoolSubjects)?data.schoolSubjects:[]),...(Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[])].map(value=>typeof value==='number'?value:subs.indexOf(value)).filter(i=>i>=0));
- allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i)&&(data?.school?.level==='إعدادي'?juniorAllowed.has(i):!JUNIOR_EXTRA_SUBJECTS.includes(subs[i])&&!JUNIOR_SUBJECT_NAMES.includes(subs[i])&&!JUNIOR_OPTIONAL_SUBJECTS.includes(subs[i])));
+ const optionalIds=new Set(JUNIOR_OPTIONAL_IDS());allSubs=subs.map((_,i)=>i).filter(i=>(optionalIds.has(i)||!disabled.has(i))&&(data?.school?.level==='إعدادي'?juniorAllowed.has(i):!JUNIOR_EXTRA_SUBJECTS.includes(subs[i])&&!JUNIOR_SUBJECT_NAMES.includes(subs[i])&&!JUNIOR_OPTIONAL_SUBJECTS.includes(subs[i])));
  const select=$('sub');if(select){const keep=select.value;select.innerHTML='';allSubs.forEach(i=>select.add(new Option(subs[i],i)));if(allSubs.includes(+keep))select.value=keep;else if(allSubs.length)select.value=allSubs[0]}
 }
 for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
@@ -5024,8 +5024,7 @@ function ensureJuniorOptionalSubjects(t){
  if(db.school?.level!=='إعدادي'||!t)return;
  const assigned=Array.isArray(t.c)?t.c.filter(c=>allCls.includes(+c)):[];
  if(!assigned.length)return;
- const disabled=new Set((db.disabledSubjects||[]).map(Number));
- const optional=JUNIOR_OPTIONAL_IDS().filter(i=>i>=0&&i<subs.length&&!disabled.has(i));
+ const optional=JUNIOR_OPTIONAL_IDS().filter(i=>i>=0&&i<subs.length);
  t.s=[...new Set([...(Array.isArray(t.s)?t.s:[]).map(Number),...optional])];
 }
 function options(subIds,clsIds){const c=$('cls'),s=$('sub');c.length=0;s.length=0;
