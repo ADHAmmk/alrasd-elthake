@@ -4624,9 +4624,16 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
     entry.append(inp,mic);target=entry;
    }
    if(col<0){const l=document.createElement('label');l.append(el('span','',c[j][0]+' '+max),target);box.append(l)}else box.append(target)});
-  if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;if(isPreparatoryStage()){const v=cols().slice(0,3).map((x,j)=>val(i,j));const partial=v.some(x=>x!=='')?String(Math.round(v.reduce((a,x)=>a+(+x||0),0)*100)/100):'—';l.append(el('span','','المجموع الأول (40)'),el('b','',partial),el('span','','اختبارات الشهر (30)'),el('span','','المجموع النهائي (70)'),b)}else l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
+  if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;if(isPreparatoryStage()){const v=cols().slice(0,3).map((x,j)=>val(i,j));const partial=v.some(x=>x!=='')?String(Math.round(v.reduce((a,x)=>a+(+x||0),0)*100)/100):'—';const monthValue=val(i,3)===''?'—':val(i,3);const finalValue=total(i);const firstCard=el('div','sum-card');firstCard.append(el('span','','المجموع الأول'),el('b','',partial),el('small','','من 40'));const monthCard=el('div','sum-card');monthCard.append(el('span','','اختبارات الشهر'),el('b','',monthValue),el('small','','من 30'));const finalCard=el('div','sum-card');finalCard.append(el('span','','المجموع النهائي'),b,el('small','','من 70'));l.classList.add('sum-cards');l.append(firstCard,monthCard,finalCard)}else l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
   list.append(row)}
  drawMode();actions();config();summary()}
+
+.sum.sum-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.sum-cards .sum-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:10px 7px;border:1px solid var(--line,#dbe3ec);border-radius:12px;background:var(--surface,#fff);text-align:center}
+.sum-cards .sum-card span{font-size:12px;font-weight:700}
+.sum-cards .sum-card b{font-size:20px;font-weight:800}
+.sum-cards .sum-card small{font-size:11px;opacity:.7}
+@media(max-width:520px){.sum.sum-cards{grid-template-columns:1fr}}
 function set(inp,i,j,max){clearTimeout(timer);const s=sheet(),v=num(inp.value);inp.value=v;(s.g[i]??=[])[j]=v;save();const ok=valid(v,max);
  inp.classList.toggle('bad',!ok);$('msg').textContent=ok?'':'الدرجة يجب أن تكون من 0 إلى '+max;summary();
  if(ok&&$('auto').checked&&v!==''&&!v.endsWith('.')&&(+v*10>max||v.includes('.')||v==='0'||v==='غ'))timer=setTimeout(()=>next(inp),700)}
