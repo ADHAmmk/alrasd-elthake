@@ -5830,7 +5830,7 @@ function selectedReportTeacher(){const index=$('xteacher')?.value??'';return ind
 function reportTeacherClasses(t){return [...new Set((Array.isArray(t?.c)?t.c:[]).map(Number))].filter(id=>allCls.includes(id))}
 function reportTeacherSubjects(t,classes){
  const assigned=new Set((Array.isArray(t?.s)?t.s:[]).map(Number)),allowed=new Set();
- (classes||[]).forEach(c=>subjectsForClass(c).forEach(id=>{if(assigned.has(id)||(db.school?.level==='إعدادي'&&JUNIOR_ADDITIONAL_CORE_IDS().includes(id)))allowed.add(id)}));
+ (classes||[]).forEach(c=>subjectsForClass(c).forEach(id=>{if(assigned.has(id))allowed.add(id)}));
  return [...allowed].filter(id=>allSubs.includes(id)).sort((a,b)=>a-b)
 }
 function refreshReportOptions(reset=false){
