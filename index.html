@@ -4541,7 +4541,7 @@ const save=()=>{
  pendingSave=pendingSave.then(write,write);
  return pendingSave;
 };
-const baseCols=s=>db['c'+s]||(s>8?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
+const baseCols=s=>db['c'+s]||(s>8&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[s])?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
 const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s).reduce((a,x)=>a+x[1],0)]]:baseCols(+s);
 const cols=()=>colsFor($('cls').value,$('sub').value);
 const teacherKey=()=>role?.t?(role.t.id||encodeURIComponent(role.t.n.trim().toLowerCase().replace(/\s+/g,'_'))):'';
