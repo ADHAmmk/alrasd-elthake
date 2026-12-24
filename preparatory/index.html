@@ -4395,7 +4395,7 @@ function subjectsForClass(cls){
  if(meta.grade==='الثاني بكالوريا'){const wanted=[...BACC_CORE_IDS,...(BACC_PATH_SUBJECTS[meta.path]||[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)];return wanted.filter(i=>!disabled.has(i))}
  return allSubs.filter(i=>!BACC_SPECIALTIES.includes(subs[i])&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[i]));
 }
-function subjectChoicesForClasses(classes){const ids=new Set();(classes||[]).forEach(c=>subjectsForClass(c).forEach(i=>ids.add(i)));return [...ids].sort((a,b)=>a-b)}
+function subjectChoicesForClasses(classes){const ids=new Set();(classes||[]).forEach(c=>subjectsForClass(c).forEach(i=>ids.add(i)));if(db.school?.level==='إعدادي')JUNIOR_OPTIONAL_SUBJECTS.forEach(name=>{const i=subs.indexOf(name);if(i>=0)ids.add(i)});return [...ids].sort((a,b)=>a-b)}
 function rebuildSubjectCatalog(data){
  const custom=Array.isArray(data?.schoolSubjects)?data.schoolSubjects.map(normalizeJuniorOptionalName):[];
  if(data&&Array.isArray(data.schoolSubjects))data.schoolSubjects=custom;
@@ -5090,7 +5090,7 @@ function classGroups(ids){
 }
 function subjectGroups(classes){
  const level=db.school?.level||'ثانوي';
- if(level==='إعدادي')return ['الأول الإعدادي','الثاني الإعدادي'].map(grade=>{const ids=classes.filter(id=>classMeta(id).grade===grade);return{title:'مواد '+grade,items:[...new Set(ids.flatMap(id=>subjectsForClass(id)))].map(id=>[id,subs[id]])}});
+ if(level==='إعدادي'){const groups=['الأول الإعدادي','الثاني الإعدادي'].map(grade=>{const ids=classes.filter(id=>classMeta(id).grade===grade);return{title:'مواد '+grade,items:[...new Set(ids.flatMap(id=>subjectsForClass(id)))].map(id=>[id,subs[id]])}});groups.push({title:'المواد غير المضافة',items:JUNIOR_OPTIONAL_SUBJECTS.map(name=>[subs.indexOf(name),name]).filter(([id])=>id>=0)});return groups;}
  if(level==='ابتدائي')return [{title:'مواد المرحلة الابتدائية',items:[...new Set(classes.flatMap(id=>subjectsForClass(id)))].map(id=>[id,subs[id]])}];
  const first=classes.filter(id=>classMeta(id).grade!=='الثاني بكالوريا'),second=classes.filter(id=>classMeta(id).grade==='الثاني بكالوريا');return [{title:'مواد الصف الأول الثانوي',items:[...new Set(first.flatMap(id=>subjectsForClass(id)))].map(id=>[id,subs[id]])},{title:'مواد الصف الثاني بكالوريا',items:[...new Set(second.flatMap(id=>subjectsForClass(id)))].map(id=>[id,subs[id]])}]
 }
