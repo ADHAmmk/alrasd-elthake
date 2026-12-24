@@ -4387,8 +4387,9 @@ const BACC_SPECIALTIES=['الفيزياء','البرمجة','الكيمياء','
 const JUNIOR_EXTRA_SUBJECTS=['التكنولوجيا'];
 const JUNIOR_SUBJECT_NAMES=['اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم','الدراسات الاجتماعية'];
 const JUNIOR_OPTIONAL_SUBJECTS=['الحاسب الآلي','التربية الفنية','التربية الدينية'];
-let subs=[...BASE_SUBJECTS,...JUNIOR_SUBJECT_NAMES.filter(name=>!BASE_SUBJECTS.includes(name))],allSubs=subs.map((_,i)=>i),baseSubjectCount=BASE_SUBJECTS.length;
+let subs=[...BASE_SUBJECTS,...JUNIOR_SUBJECT_NAMES.filter(name=>!BASE_SUBJECTS.includes(name)),...JUNIOR_OPTIONAL_SUBJECTS],allSubs=subs.map((_,i)=>i),baseSubjectCount=BASE_SUBJECTS.length;
 const JUNIOR_CORE_IDS=JUNIOR_SUBJECT_NAMES.map(name=>subs.indexOf(name)).filter(index=>index>=0);
+const JUNIOR_OPTIONAL_IDS=JUNIOR_OPTIONAL_SUBJECTS.map(name=>subs.indexOf(name)).filter(index=>index>=0);
 const JUNIOR_GRADE_SUBJECTS={'الأول الإعدادي':[...JUNIOR_CORE_IDS],'الثاني الإعدادي':[...JUNIOR_CORE_IDS]};
 const SECONDARY_CORE_IDS=[0,1,2,3,4,5,6,7,8,9,10];
 const BACC_CORE_IDS=[0,1,4];
@@ -4409,10 +4410,11 @@ function rebuildSubjectCatalog(data){
  custom.forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  BACC_SPECIALTIES.forEach(name=>{if(!subs.includes(name))subs.push(name)});
  JUNIOR_EXTRA_SUBJECTS.forEach(name=>{if(!subs.includes(name))subs.push(name)});
+ JUNIOR_OPTIONAL_SUBJECTS.forEach(name=>{if(!subs.includes(name))subs.push(name)});
  (Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[]).forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  const disabled=new Set((Array.isArray(data?.disabledSubjects)?data.disabledSubjects:[]).map(Number));
- const juniorAllowed=new Set([...JUNIOR_CORE_IDS,...(Array.isArray(data?.schoolSubjects)?data.schoolSubjects:[]),...(Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[])].map(value=>typeof value==='number'?value:subs.indexOf(value)).filter(i=>i>=0));
- allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i)&&(data?.school?.level==='إعدادي'?juniorAllowed.has(i):!JUNIOR_EXTRA_SUBJECTS.includes(subs[i])&&!JUNIOR_SUBJECT_NAMES.includes(subs[i])));
+ const juniorAllowed=new Set([...JUNIOR_CORE_IDS,...JUNIOR_OPTIONAL_IDS,...(Array.isArray(data?.schoolSubjects)?data.schoolSubjects:[]),...(Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[])].map(value=>typeof value==='number'?value:subs.indexOf(value)).filter(i=>i>=0));
+ allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i)&&(data?.school?.level==='إعدادي'?juniorAllowed.has(i):!JUNIOR_EXTRA_SUBJECTS.includes(subs[i])&&!JUNIOR_SUBJECT_NAMES.includes(subs[i])&&!JUNIOR_OPTIONAL_SUBJECTS.includes(subs[i])));
  const select=$('sub');if(select){const keep=select.value;select.innerHTML='';allSubs.forEach(i=>select.add(new Option(subs[i],i)));if(allSubs.includes(+keep))select.value=keep;else if(allSubs.length)select.value=allSubs[0]}
 }
 for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
@@ -5331,7 +5333,7 @@ function drawManagerStudents(box){
     else{
      td.textContent=g.value;
      td.title=subs[s]+': '+g.detail+' — '+g.status;
-     if(typeof g.value==='number'){numeric+=g.value;count++}
+     if(typeof g.value==='number'&&!JUNIOR_OPTIONAL_SUBJECTS.includes(subs[allSubs[s]]))
     }
     tr.append(td);
    });
