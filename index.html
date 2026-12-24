@@ -4394,7 +4394,7 @@ const BACC_PATH_SUBJECTS={'طب وعلوم الحياة':['الفيزياء','ا
 function classMeta(cls){db.classMeta=db.classMeta&&typeof db.classMeta==='object'?db.classMeta:{};const level=db.school?.level||'ثانوي';return db.classMeta[String(cls)]||{grade:level==='إعدادي'?'الأول الإعدادي':level==='ابتدائي'?'الأول الابتدائي':'الأول الثانوي',path:''}}
 function subjectsForClass(cls){
  const meta=classMeta(cls),disabled=new Set((Array.isArray(db.disabledSubjects)?db.disabledSubjects:[]).map(Number));
- if(db.school?.level==='إعدادي'){const wanted=JUNIOR_GRADE_SUBJECTS[meta.grade]||JUNIOR_CORE_IDS;return wanted.filter(i=>!disabled.has(i))}
+ if(db.school?.level==='إعدادي'){const wanted=meta.grade==='الأول الإعدادي'?[...JUNIOR_CORE_IDS,subs.indexOf('التكنولوجيا')]:JUNIOR_GRADE_SUBJECTS[meta.grade]||JUNIOR_CORE_IDS;return wanted.filter(i=>i>=0&&!disabled.has(i))}
  if(meta.grade==='الثاني بكالوريا'){const wanted=[...BACC_CORE_IDS,...(BACC_PATH_SUBJECTS[meta.path]||[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)];return wanted.filter(i=>!disabled.has(i))}
  return allSubs.filter(i=>!BACC_SPECIALTIES.includes(subs[i])&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[i]));
 }
@@ -4408,7 +4408,8 @@ function rebuildSubjectCatalog(data){
  JUNIOR_EXTRA_SUBJECTS.forEach(name=>{if(!subs.includes(name))subs.push(name)});
  (Array.isArray(data?.schoolSubjectsAfterBacc)?data.schoolSubjectsAfterBacc:[]).forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  const disabled=new Set((Array.isArray(data?.disabledSubjects)?data.disabledSubjects:[]).map(Number));
- allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i));
+ const juniorAllowed=new Set([...JUNIOR_CORE_IDS,7,subs.indexOf('التكنولوجيا'),...(Array.isArray(data?.schoolSubjects)?data.schoolSubjects:[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)]);
+ allSubs=subs.map((_,i)=>i).filter(i=>!disabled.has(i)&&(data?.school?.level!=='إعدادي'||juniorAllowed.has(i)));
  const select=$('sub');if(select){const keep=select.value;select.innerHTML='';allSubs.forEach(i=>select.add(new Option(subs[i],i)));if(allSubs.includes(+keep))select.value=keep;else if(allSubs.length)select.value=allSubs[0]}
 }
 for(let i=1;i<=7;i++)$('cls').add(new Option('فصل '+i+'/1',i));
