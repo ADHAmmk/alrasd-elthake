@@ -5037,7 +5037,7 @@ showPage=function(id){
   $('nsave').hidden=teacherMode;
   ['openPdfNames','openTextNames','openDriveNames','namesFile'].forEach(id=>{$(id).hidden=teacherMode});
  }
- if(id==='reports')refreshTeacherReport();
+ if(id==='reports'){refreshTeacherReport();refreshReportOptions()}
  if(id==='backup')drawBackup();
  if(id==='grading')drawGradingSettings();
  if(id==='manager'){drawManager();apiSchool(schoolKey(db.school)).then(remote=>{if(remote){db=normalizeSchoolDb(remote);try{localStorage.setItem(schoolStorageKey(schoolKey(db.school)),JSON.stringify(db))}catch(e){}drawManager()}})}
@@ -5751,12 +5751,12 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
  const wb=new ExcelJS.Workbook(),school=db.school||{};
  for(const [c,s] of pairs){const k=colsFor(c,s,selectedTeacher),sh=db[sheetKey(c,s,selectedTeacher)],tot=!!sh?.tot,N2=generalNames(c).length||0;
   const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')'],n=heads.length;
-  const ws=wb.addWorksheet((c+'-1 '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
+  const ws=wb.addWorksheet((classLabel(c)+' '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
   ws.columns=heads.map((h,i)=>({width:i===0?5:tot?[0,44,18,22][i]:i===1?30:n>6?11.5:15}));
   const thin={style:'thin'},box={top:thin,left:thin,bottom:thin,right:thin},mid={horizontal:'center',vertical:'middle',wrapText:true,readingOrder:'rtl'};
   const line=(text,size,bold)=>{const r=ws.addRow([text]);ws.mergeCells(r.number,1,r.number,n);const x=r.getCell(1);x.font={size,bold};x.alignment=mid;r.height=size*1.7};
   line('وزارة التربية والتعليم والتعليم الفني',13,true);if(school.dir)line(dirTitle(school.dir),11,true);if(school.adm)line(admTitle(school.adm),11,true);line(school.sch||'',12,true);
-  line('كشف رصد درجات مادة '+subs[s]+' — فصل '+c+'/1',14,true);line('حالة الكشف: '+(sh?.sent?'مُرسل للاعتماد':'مسودة'),10,false);
+  line('كشف رصد درجات مادة '+subs[s]+' — فصل '+classLabel(c),14,true);line('حالة الكشف: '+(sh?.sent?'مُرسل للاعتماد':'مسودة'),10,false);
   const hr=ws.addRow(heads);hr.height=30;hr.eachCell(x=>{x.font={bold:true};x.alignment=mid;x.border=box;x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}}});
   ws.pageSetup.printTitlesRow=hr.number+':'+hr.number;
   for(let i=0;i<N2;i++){const v=k.map((x,j)=>{const a=sh?.g?.[i]?.[j]||'';return a===''?null:a==='غ'?'غ':Number(a)});
@@ -5787,8 +5787,8 @@ refreshTeacherReport();refreshReportOptions();
 $('xgo').onclick=()=>{const cs=$('xc').value==='all'?allCls:[+$('xc').value],ss=$('xs').value==='all'?allSubs:[+$('xs').value],pairs=[];if(!cs.length||!ss.length){$('xmsg').textContent='أضف الفصول والمواد أولاً من إدارة البرنامج.';return}cs.forEach(c=>ss.forEach(s=>pairs.push([c,s])));
  const selectedIndex=$('xteacher').value,selectedTeacher=selectedIndex===''?null:teachers()[+selectedIndex];
  if(!selectedTeacher){$('xmsg').textContent='اختر المعلم أولاً.';return}
- exportSheets(pairs,'كشف المعلم '+selectedTeacher.n+' - '+($('xc').value==='all'?'كل الفصول':'فصل '+cs[0]+'-1')+' - '+($('xs').value==='all'?'كل المواد':subs[ss[0]])+'.xlsx','xmsg',selectedTeacher)};
-$('xone').onclick=()=>{const c=+$('cls').value,s=+$('sub').value;exportSheets([[c,s]],'كشف رصد - فصل '+c+'-1 - '+subs[s]+'.xlsx','xmsg1',role?.t||null)};
+ exportSheets(pairs,'كشف المعلم '+selectedTeacher.n+' - '+($('xc').value==='all'?'كل الفصول':'فصل '+classLabel(cs[0]))+' - '+($('xs').value==='all'?'كل المواد':subs[ss[0]])+'.xlsx','xmsg',selectedTeacher)};
+$('xone').onclick=()=>{const c=+$('cls').value,s=+$('sub').value;exportSheets([[c,s]],'كشف رصد - فصل '+classLabel(c)+' - '+subs[s]+'.xlsx','xmsg1',role?.t||null)};
 
 let pending=null;
 const when=t=>new Date(t).toLocaleString('ar-EG');
