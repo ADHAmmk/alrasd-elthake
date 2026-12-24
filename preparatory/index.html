@@ -5422,17 +5422,17 @@ async function refreshSchoolSelect(){
   registry=[...map.values()];
  }catch(e){}
  try{const r=await fetch('/api/school-registration',{cache:'no-store'});if(r.ok){const registered=await r.json();const map=new Map(registry.map(item=>[item.id,item]));registered.forEach(item=>map.set(item.id,{...map.get(item.id),...item}));registry=[...map.values()];}}catch(error){}
- registry.sort((a,b)=>Number(b.sch===FEATURED_SCHOOL)-Number(a.sch===FEATURED_SCHOOL));
+ registry=registry.filter(item=>item?.level==='إعدادي');\n registry.sort((a,b)=>String(a.sch||'').localeCompare(String(b.sch||''),'ar'));
  try{localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry))}catch(e){}
  const visibleRegistry=registry;
  const select=$('schoolSelect');
  select.innerHTML='';
  select.add(new Option('مدرسة جديدة',''));
- visibleRegistry.forEach(s=>select.add(new Option(`${s.sch||'مدرسة'} — ${s.level||'ثانوي'} — ${s.adm||''}`,s.id)));
+ visibleRegistry.forEach(s=>select.add(new Option(`${s.sch||'مدرسة'} — إعدادي — ${s.adm||''}`,s.id)));
  const existingIds=new Set(visibleRegistry.map(s=>s.id));
  const suggestions=document.createElement('optgroup');
- suggestions.label='مدارس إدارة السنبلاوين — اختر لتسجيلها';
- SCHOOL_DIRECTORY_ENTRIES.filter(s=>s.level==='ثانوي'&&!existingIds.has(s.id)).forEach(s=>suggestions.appendChild(new Option(`${s.important?'⭐ الأهم — ':''}${s.sch} — ثانوي`,s.id)));
+ suggestions.label='مدارس المرحلة الإعدادية — اختر لتسجيلها';
+ SCHOOL_DIRECTORY_ENTRIES.filter(s=>s.level==='إعدادي'&&!existingIds.has(s.id)).forEach(s=>suggestions.appendChild(new Option(`${s.important?'⭐ الأهم — ':''}${s.sch} — ثانوي`,s.id)));
  if(suggestions.childElementCount)select.appendChild(suggestions);
  const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(active) $('schoolSelect').value=active;
