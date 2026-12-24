@@ -4597,7 +4597,7 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
  if(role?.t){
   const cls=$('cls'), sub=$('sub');
   if(!role.t.c.includes(+cls.value) && role.t.c.length) cls.value=role.t.c[0];
-  if(!role.t.s.includes(+sub.value) && role.t.s.length) sub.value=role.t.s[0];
+  if(!role.t.s.includes(+sub.value) && role.t.s.length && !(db.school?.level==='إعدادي'&&JUNIOR_OPTIONAL_IDS().includes(+sub.value))) sub.value=role.t.s[0];
  }
  c=cols();
  s=sheet();
@@ -5029,11 +5029,12 @@ function ensureJuniorOptionalSubjects(t){
 }
 function options(subIds,clsIds){const c=$('cls'),s=$('sub');c.length=0;s.length=0;
  const allowedClasses=role?.t&&Array.isArray(role.t.c)?[...new Set(role.t.c.map(Number).filter(i=>Number.isInteger(i)&&allCls.includes(i)))]:clsIds.map(Number);
+ const teacherSubjects=()=>{const ids=new Set((subIds||[]).map(Number));if(role?.t&&db.school?.level==='إعدادي'&&allowedClasses.length)JUNIOR_OPTIONAL_IDS().forEach(i=>ids.add(i));return ids};
  allowedClasses.forEach(i=>c.add(new Option(classLabel(i),i)));
- const fillSubjects=()=>{const allowed=subjectsForClass(c.value),keep=s.value;s.innerHTML='';allowed.filter(i=>subIds.includes(i)).forEach(i=>s.add(new Option(subs[i],i)));if([...s.options].some(o=>o.value===keep))s.value=keep};
+ const fillSubjects=()=>{const allowed=subjectsForClass(c.value),assigned=teacherSubjects(),keep=s.value;s.innerHTML='';allowed.filter(i=>assigned.has(i)).forEach(i=>s.add(new Option(subs[i],i)));if([...s.options].some(o=>o.value===keep))s.value=keep;else if(s.options.length)s.selectedIndex=0};
  fillSubjects();
- c.onchange=()=>{if(role?.t&&!role.t.c.includes(+c.value)){c.value=role.t.c[0];return}fillSubjects();render()};
- s.onchange=()=>{if(role?.t&&!role.t.s.includes(+s.value)){s.value=role.t.s[0];return}render()};
+ c.onchange=()=>{if(role?.t&&!role.t.c.map(Number).includes(+c.value)){c.value=role.t.c[0];return}fillSubjects();render()};
+ s.onchange=()=>{if(role?.t&&!teacherSubjects().has(+s.value)){s.value=s.options[0]?.value||'';return}render()};
 }
 let allCls=Array.isArray(db.classIds)&&db.classIds.length?db.classIds.map(Number).filter(Number.isInteger).sort((a,b)=>a-b):[1,2,3,4,5,6,7];db.classIds=[...allCls];
 // حمّل قائمة الفصول من بيانات المدرسة النشطة نفسها عند كل انتقال بين المدارس.
