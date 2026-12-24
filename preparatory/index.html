@@ -4381,8 +4381,8 @@ const BACC_SPECIALTIES=['الفيزياء','البرمجة','الكيمياء','
 const JUNIOR_EXTRA_SUBJECTS=['التكنولوجيا'];
 const JUNIOR_SUBJECT_NAMES=['اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم','الدراسات الاجتماعية'];
 const JUNIOR_OPTIONAL_SUBJECTS=['الحاسب الآلي','التربية الفنية','التربية الدينية'];
-let subs=[...BASE_SUBJECTS],allSubs=subs.map((_,i)=>i),baseSubjectCount=BASE_SUBJECTS.length;
-const JUNIOR_CORE_IDS=JUNIOR_SUBJECT_NAMES.map(name=>{const index=subs.indexOf(name);return index>=0?index:-1}).filter(index=>index>=0);
+let subs=[...BASE_SUBJECTS,...JUNIOR_SUBJECT_NAMES.filter(name=>!BASE_SUBJECTS.includes(name))],allSubs=subs.map((_,i)=>i),baseSubjectCount=BASE_SUBJECTS.length;
+const JUNIOR_CORE_IDS=JUNIOR_SUBJECT_NAMES.map(name=>subs.indexOf(name)).filter(index=>index>=0);
 const JUNIOR_GRADE_SUBJECTS={'الأول الإعدادي':[...JUNIOR_CORE_IDS],'الثاني الإعدادي':[...JUNIOR_CORE_IDS]};
 const SECONDARY_CORE_IDS=[0,1,2,3,4,5,6,7,8,9,10];
 const BACC_CORE_IDS=[0,1,4];
