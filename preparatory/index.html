@@ -4191,8 +4191,7 @@ table{max-width:100%}
           <svg class="svg-ico" style="font-size:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           <span>Google Drive</span>
         </button>
-        <input type="file" id="pdfNamesFile" accept=".pdf,application/pdf" hidden>
-        <input type="file" id="textNamesFile" accept=".txt,.csv,text/plain,text/csv" hidden>
+        <input type="file" id="namesFile" accept=".pdf,.txt,.csv,application/pdf,text/plain,text/csv" hidden>
       </div>
       <textarea id="nlist" rows="12" placeholder="اكتب اسم كل طالب في سطر مستقل..."></textarea>
       <button class="btn gold" id="nsave">حفظ الأسماء</button>
@@ -4381,7 +4380,7 @@ const BACC_SPECIALTIES=['الفيزياء','البرمجة','الكيمياء','
 const JUNIOR_EXTRA_SUBJECTS=['التكنولوجيا'];
 const JUNIOR_SUBJECT_NAMES=['اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم','الدراسات الاجتماعية'];
 const JUNIOR_OPTIONAL_SUBJECTS=['الحاسب الآلي','التربية الفنية','التربية الدينية'];
-let subs=[...BASE_SUBJECTS,...JUNIOR_SUBJECT_NAMES.filter(name=>!BASE_SUBJECTS.includes(name))],allSubs=subs.map((_,i)=>i),baseSubjectCount=BASE_SUBJECTS.length;
+let subs=[...BASE_SUBJECTS,...JUNIOR_SUBJECT_NAMES.filter(name=>!BASE_SUBJECTS.includes(name)),...JUNIOR_OPTIONAL_SUBJECTS.filter(name=>!BASE_SUBJECTS.includes(name)&&!JUNIOR_SUBJECT_NAMES.includes(name))],allSubs=subs.map((_,i)=>i),baseSubjectCount=BASE_SUBJECTS.length;
 const JUNIOR_CORE_IDS=JUNIOR_SUBJECT_NAMES.map(name=>subs.indexOf(name)).filter(index=>index>=0);
 const JUNIOR_GRADE_SUBJECTS={'الأول الإعدادي':[...JUNIOR_CORE_IDS],'الثاني الإعدادي':[...JUNIOR_CORE_IDS]};
 const SECONDARY_CORE_IDS=[0,1,2,3,4,5,6,7,8,9,10];
@@ -4390,7 +4389,7 @@ const BACC_PATH_SUBJECTS={'طب وعلوم الحياة':['الفيزياء','ا
 function classMeta(cls){db.classMeta=db.classMeta&&typeof db.classMeta==='object'?db.classMeta:{};const level=db.school?.level||'ثانوي';return db.classMeta[String(cls)]||{grade:level==='إعدادي'?'الأول الإعدادي':level==='ابتدائي'?'الأول الابتدائي':'الأول الثانوي',path:''}}
 function subjectsForClass(cls){
  const meta=classMeta(cls),disabled=new Set((Array.isArray(db.disabledSubjects)?db.disabledSubjects:[]).map(Number));
- if(db.school?.level==='إعدادي'){const wanted=JUNIOR_GRADE_SUBJECTS[meta.grade]||JUNIOR_CORE_IDS;return wanted.filter(i=>i>=0&&!disabled.has(i))}
+ if(db.school?.level==='إعدادي'){const selected=[...(Array.isArray(db.schoolSubjects)?db.schoolSubjects:[]),...(Array.isArray(db.schoolSubjectsAfterBacc)?db.schoolSubjectsAfterBacc:[])];const optional=JUNIOR_OPTIONAL_SUBJECTS.map(name=>subs.indexOf(name)).filter(i=>i>=0&&selected.some(value=>(typeof value==='number'?value:subs.indexOf(value))===i));return [...new Set([...JUNIOR_CORE_IDS,...optional])].filter(i=>i>=0&&!disabled.has(i))}
  if(meta.grade==='الثاني بكالوريا'){const wanted=[...BACC_CORE_IDS,...(BACC_PATH_SUBJECTS[meta.path]||[]).map(name=>subs.indexOf(name)).filter(i=>i>=0)];return wanted.filter(i=>!disabled.has(i))}
  return allSubs.filter(i=>!BACC_SPECIALTIES.includes(subs[i])&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[i]));
 }
@@ -4713,27 +4712,19 @@ function extractNames(text){
  return names;
 }
 
-$('openPdfNames').onclick=()=>{$('pdfNamesFile').click()};
-$('openTextNames').onclick=()=>{$('textNamesFile').click()};
+$('openPdfNames').onclick=()=>{$('namesFile').click()};
+$('openTextNames').onclick=()=>{$('namesFile').click()};
 $('openDriveNames').onclick=()=>{
  window.open('https://drive.google.com/drive/my-drive','_blank','noopener');
  $('nmsg').textContent='افتح Google Drive، نزّل ملف الأسماء على جهازك، ثم استخدم زر استيراد PDF أو Text.';
 };
 
-$('textNamesFile').onchange=async()=>{
- const file=$('textNamesFile').files[0];
+$('namesFile').onchange=async()=>{
+ const file=$('namesFile').files[0];
  if(!file)return;
- try{
-  const text=await file.text();
-  const names=extractNames(text);
-  if(!names.length){$('nmsg').textContent='لم يتم العثور على أسماء صالحة في الملف النصي.';return}
-  $('nlist').value=names.join('\n');
-  $('nmsg').textContent='تم قراءة '+names.length+' اسمًا. راجعها ثم اضغط حفظ الأسماء.';
- }catch(e){$('nmsg').textContent='تعذر قراءة الملف النصي.'}
-};
+ const isPdf=file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf');
+ if(!isPdf){try{const text=await file.text();const names=extractNames(text);if(!names.length){$('nmsg').textContent='لم يتم العثور على أسماء صالحة في الملف النصي.';return}$('nlist').value=names.join('\n');$('nmsg').textContent='تم قراءة '+names.length+' اسمًا. راجعها ثم اضغط حفظ الأسماء.'}catch(e){$('nmsg').textContent='تعذر قراءة الملف النصي.'}return}
 
-$('pdfNamesFile').onchange=async()=>{
- const file=$('pdfNamesFile').files[0];
  if(!file)return;
  if(!window.pdfjsLib){$('nmsg').textContent='تعذر تحميل قارئ PDF. اتصل بالإنترنت وحاول مرة أخرى.';return}
  try{
@@ -4770,10 +4761,11 @@ $('nsave').onclick=()=>{const k=$('ncls').value,ownerKey=classNamesKey(k),old=ge
 render();
 function drawSchoolSubjects(){
  const box=$('schoolSubjectsList'),msg=$('schoolSubjectsMsg');if(!box)return;box.textContent='';msg.textContent='';
+ if(db.school?.level==='إعدادي'){const active=new Set((db.schoolSubjects||[]).map(value=>typeof value==='number'?subs[value]:value));box.append(el('div','section-head','مواد اختيارية مشتركة بين الصفين'));JUNIOR_OPTIONAL_SUBJECTS.forEach(name=>{const row=el('div','row'),label=el('b','',name),button=el('button','btn light',active.has(name)?'مضافة للصفين':'＋ إضافة للصفين');button.type='button';button.disabled=active.has(name);button.onclick=()=>{db.schoolSubjects=Array.isArray(db.schoolSubjects)?db.schoolSubjects:[];db.schoolSubjects.push(name);rebuildSubjectCatalog(db);save();drawSchoolSubjects();drawTeachers();msg.textContent='تمت إضافة '+name+' مرة واحدة، وأصبحت متاحة للصفين.'};row.append(label,button);box.append(row)})}
  if(!allSubs.length)box.append(el('div','note','لا توجد مواد مفعّلة حاليًا.'));
  allSubs.forEach(id=>{const name=subs[id],row=el('div','row'),label=el('b','',name),del=el('button','btn light','حذف المادة');
   del.type='button';del.onclick=()=>{if(!confirm('حذف مادة '+name+'؟ ستختفي من توزيع المواد والرصد، ولن تُحذف الدرجات القديمة المحفوظة.'))return;
-   db.disabledSubjects=Array.isArray(db.disabledSubjects)?db.disabledSubjects:[];if(!db.disabledSubjects.includes(id))db.disabledSubjects.push(id);
+   if(db.school?.level==='إعدادي'&&JUNIOR_OPTIONAL_SUBJECTS.includes(name)){db.schoolSubjects=(db.schoolSubjects||[]).filter(value=>value!==name&&value!==id);db.schoolSubjectsAfterBacc=(db.schoolSubjectsAfterBacc||[]).filter(value=>value!==name&&value!==id)}else{db.disabledSubjects=Array.isArray(db.disabledSubjects)?db.disabledSubjects:[];if(!db.disabledSubjects.includes(id))db.disabledSubjects.push(id)}
    (db.teachers||[]).forEach(t=>{t.s=(t.s||[]).filter(subjectId=>subjectId!==id)});db.teachers=(db.teachers||[]).filter(t=>t.s.length&&t.c?.length);
    rebuildSubjectCatalog(db);save();drawSchoolSubjects();drawTeachers();msg.textContent='تم حذف المادة من مواد المدرسة والتوزيع.'};row.append(label,del);box.append(row)
  });
@@ -4783,7 +4775,7 @@ $('addSchoolSubject').onclick=()=>{
  const existing=subs.findIndex(x=>x.toLocaleLowerCase('ar')===name.toLocaleLowerCase('ar'));
  if(existing>=0){if(allSubs.includes(existing)){$('schoolSubjectsMsg').textContent='المادة موجودة بالفعل.';return}
   db.disabledSubjects=(db.disabledSubjects||[]).filter(id=>+id!==existing);rebuildSubjectCatalog(db);save();drawSchoolSubjects();drawTeachers();$('schoolSubjectsMsg').textContent='تمت إعادة تفعيل المادة.';return}
- db.schoolSubjectsAfterBacc=Array.isArray(db.schoolSubjectsAfterBacc)?db.schoolSubjectsAfterBacc:[];db.schoolSubjectsAfterBacc.push(name);rebuildSubjectCatalog(db);$('newSchoolSubject').value='';save();drawSchoolSubjects();drawTeachers();$('schoolSubjectsMsg').textContent='تمت إضافة المادة كمواد أساسية في المدرسة والتوزيع.'
+ if(db.school?.level==='إعدادي'){if(!JUNIOR_OPTIONAL_SUBJECTS.includes(name)){$('schoolSubjectsMsg').textContent='المواد الاختيارية المتاحة: الحاسب الآلي، التربية الفنية، التربية الدينية.';return}db.schoolSubjects=Array.isArray(db.schoolSubjects)?db.schoolSubjects:[];db.schoolSubjects.push(name)}else{db.schoolSubjectsAfterBacc=Array.isArray(db.schoolSubjectsAfterBacc)?db.schoolSubjectsAfterBacc:[];db.schoolSubjectsAfterBacc.push(name)}rebuildSubjectCatalog(db);$('newSchoolSubject').value='';save();drawSchoolSubjects();drawTeachers();$('schoolSubjectsMsg').textContent='تمت إضافة المادة كمواد أساسية في المدرسة والتوزيع.'
 };
 const q=document.createElement('div');q.id='quick';q.hidden=true;q.setAttribute('dir','rtl');document.body.append(q);
 let at=0,half=false,activeRecognition=null,recognitionSessionStop=null,voiceAIQueue=Promise.resolve();
@@ -5014,16 +5006,15 @@ function options(subIds,clsIds){const c=$('cls'),s=$('sub');c.length=0;s.length=
  c.onchange=()=>{if(role?.t&&!role.t.c.includes(+c.value)){c.value=role.t.c[0];return}fillSubjects();render()};
  s.onchange=()=>{if(role?.t&&!role.t.s.includes(+s.value)){s.value=role.t.s[0];return}render()};
 }
-let allCls=Array.isArray(db.classIds)&&db.classIds.length?db.classIds.map(Number).filter(Number.isInteger).sort((a,b)=>a-b):[1,2,3,4,5,6,7];db.classIds=[...allCls];
+let allCls=db.school?.level==='إعدادي'?(Array.isArray(db.classIds)?db.classIds.map(Number).filter(Number.isInteger).sort((a,b)=>a-b):[]):(Array.isArray(db.classIds)&&db.classIds.length?db.classIds.map(Number).filter(Number.isInteger).sort((a,b)=>a-b):[1,2,3,4,5,6,7]);db.classIds=[...allCls];
 // حمّل قائمة الفصول من بيانات المدرسة النشطة نفسها عند كل انتقال بين المدارس.
 function refreshSchoolClassState(){
  const level=db.school?.level||'ثانوي';
- if(!Array.isArray(db.classIds)||!db.classIds.length){
-  if(level==='إعدادي'){db.classIds=[1,2];db.classMeta={...(db.classMeta||{}),'1':{grade:'الأول الإعدادي'},'2':{grade:'الثاني الإعدادي'}}}
-  else if(level==='ابتدائي'){db.classIds=[1,2,3,4,5,6];db.classMeta=db.classMeta||{};db.classIds.forEach(id=>db.classMeta[String(id)]={grade:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'][id-1]})}
- }
- const stored=Array.isArray(db.classIds)?db.classIds:(level==='إعدادي'?[1,2]:[1,2,3,4,5,6,7]),valid=[...new Set(stored.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30&&!(level==='إعدادي'&&db.classMeta?.[String(n)]?.grade==='الثالث الإعدادي')))].sort((a,b)=>a-b);
- allCls=valid.length?valid:(level==='إعدادي'?[1,2]:[1,2,3,4,5,6,7]);db.classIds=[...allCls];
+ if(level==='إعدادي'&&!db.preparatoryClassesManuallyConfigured){db.classIds=[];db.preparatoryClassesManuallyConfigured=true;save()}
+ if(!Array.isArray(db.classIds))db.classIds=level==='إعدادي'?[]:level==='ابتدائي'?[1,2,3,4,5,6]:[1,2,3,4,5,6,7];
+ if(level==='ابتدائي'&&!db.classIds.length){db.classIds=[1,2,3,4,5,6];db.classMeta=db.classMeta||{};db.classIds.forEach(id=>db.classMeta[String(id)]={grade:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'][id-1]})}
+ const stored=db.classIds,valid=[...new Set(stored.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30&&!(level==='إعدادي'&&db.classMeta?.[String(n)]?.grade==='الثالث الإعدادي')))].sort((a,b)=>a-b);
+ allCls=level==='إعدادي'?valid:(valid.length?valid:[1,2,3,4,5,6,7]);db.classIds=[...allCls];
  if(typeof refreshClassOptions==='function')refreshClassOptions();
 }
 const basePage=showPage;
@@ -5044,9 +5035,9 @@ showPage=function(id){
   const teacherMode=!!role?.t;
   $('nlist').readOnly=teacherMode;
   $('nsave').hidden=teacherMode;
-  ['openPdfNames','openTextNames','openDriveNames','pdfNamesFile','textNamesFile'].forEach(id=>{$(id).hidden=teacherMode});
+  ['openPdfNames','openTextNames','openDriveNames','namesFile'].forEach(id=>{$(id).hidden=teacherMode});
  }
- if(id==='reports')refreshTeacherReport();
+ if(id==='reports'){refreshTeacherReport();refreshReportOptions()}
  if(id==='backup')drawBackup();
  if(id==='grading')drawGradingSettings();
  if(id==='manager'){drawManager();apiSchool(schoolKey(db.school)).then(remote=>{if(remote){db=normalizeSchoolDb(remote);try{localStorage.setItem(schoolStorageKey(schoolKey(db.school)),JSON.stringify(db))}catch(e){}drawManager()}})}
@@ -5137,7 +5128,7 @@ function drawTeachers(){refreshClassOptions();const assignedClasses=editing?teac
  const d=el('button','abs','حذف المعلم');d.onclick=()=>{if(!confirm('حذف المعلم '+t.n+'؟'))return;db.teachers.splice(k,1);save();drawTeachers()};const ed=el('button','abs','تعديل / إضافة فصل');ed.onclick=()=>editTeacher(t);r.append(b,ed,z,d);box.append(r)})}
 function classLabel(c){
  const m=classMeta(c),level=db.school?.level||'ثانوي';
- if(level==='إعدادي'||level==='ابتدائي'){const grade=m.grade||'الصف',number=allCls.filter(id=>classMeta(id).grade===grade).indexOf(c)+1;return `${grade} · فصل ${number}`}
+ if(level==='إعدادي'){const grade=m.grade||'الأول الإعدادي',number=allCls.filter(id=>classMeta(id).grade===grade).indexOf(c)+1;return `${grade==='الأول الإعدادي'?'1':'2'}/${number}`}if(level==='ابتدائي'){const grade=m.grade||'الصف',number=allCls.filter(id=>classMeta(id).grade===grade).indexOf(c)+1;return `${grade} · فصل ${number}`}
  const isBacc=m.grade==='الثاني بكالوريا',sameGrade=allCls.filter(id=>(classMeta(id).grade==='الثاني بكالوريا')===isBacc),number=sameGrade.indexOf(c)+1;return `${isBacc?'2':'1'}/${number}${isBacc?' · الثاني بكالوريا':' · الأول الثانوي'}${m.path?' · '+m.path:''}`
 }
 function refreshClassOptions(){
@@ -5158,7 +5149,7 @@ function refreshClassOptions(){
  }
  if($('acls'))groupedChecks('acls',classGroups(allCls));
 }
-function drawClassTools(){const box=$('classTools');if(!box)return;box.textContent='';$('classToolsMsg').textContent='';allCls.forEach(c=>{const row=el('div','row'),name=el('b','',classLabel(c)),button=el('button','btn light','تفريغ درجات الفصل'),del=el('button','btn light','حذف الفصل');button.type=del.type='button';button.onclick=()=>clearClassGrades(c,button);del.onclick=()=>deleteClass(c);row.append(name,button,del);box.append(row)});const add=el('button','btn gold','＋ إضافة فصل دراسي');add.type='button';add.style.marginTop='14px';add.onclick=addClass;box.append(add)}
+function drawClassTools(){const box=$('classTools');if(!box)return;box.textContent='';$('classToolsMsg').textContent='';if(!allCls.length)box.append(el('div','note','لا توجد فصول مضافة بعد. اضغط «إضافة فصل دراسي» لإنشاء الفصول بنفسك.'));allCls.forEach(c=>{const row=el('div','row'),name=el('b','',classLabel(c)),button=el('button','btn light','تفريغ درجات الفصل'),del=el('button','btn light','حذف الفصل');button.type=del.type='button';button.onclick=()=>clearClassGrades(c,button);del.onclick=()=>deleteClass(c);row.append(name,button,del);box.append(row)});const add=el('button','btn gold','＋ إضافة فصل دراسي');add.type='button';add.style.marginTop='14px';add.onclick=addClass;box.append(add)}
 async function addClass(){
  if(allCls.length>=30){$('classToolsMsg').textContent='وصلت إلى الحد الأقصى وهو 30 فصلًا.';return}
  const level=db.school?.level||'ثانوي';let grade='',path='';
@@ -5174,7 +5165,7 @@ async function addClass(){
  }
  const next=Math.max(0,...allCls)+1;db.classMeta=db.classMeta||{};db.classMeta[String(next)]={grade,path};allCls.push(next);allCls.sort((a,b)=>a-b);db.classIds=[...allCls];refreshClassOptions();drawClassTools();$('classToolsMsg').textContent='جارٍ حفظ '+classLabel(next)+'...';const saved=await save();drawClassTools();$('classToolsMsg').textContent=saved?'تمت إضافة '+classLabel(next)+' وحفظه في بيانات المدرسة.':'تمت إضافة الفصل محليًا، لكن تعذرت مزامنته مع الخادم.'
 }
-function deleteClass(cls){if(allCls.length<=1){$('classToolsMsg').textContent='يجب أن يبقى فصل واحد على الأقل.';return}if(!confirm('حذف الفصل '+cls+'/1؟ سيتم حذف أسماء طلابه ودرجاته وإسنادات المعلمين المرتبطة به نهائيًا.'))return;Object.keys(db).forEach(key=>{if(key==='n'+cls||key.startsWith('n'+cls+'-t-')||new RegExp('^'+cls+'-\\d+(?:-t-.+)?$').test(key))delete db[key]});(db.teachers||[]).forEach(t=>t.c=(t.c||[]).filter(c=>c!==cls));db.teachers=(db.teachers||[]).filter(t=>t.c.length&&t.s.length);allCls=allCls.filter(c=>c!==cls);db.classIds=[...allCls];refreshClassOptions();save();drawClassTools();$('classToolsMsg').textContent='تم حذف الفصل '+cls+'/1.'}
+function deleteClass(cls){if(!confirm('حذف الفصل '+classLabel(cls)+'؟ سيتم حذف أسماء طلابه ودرجاته وإسنادات المعلمين المرتبطة به نهائيًا.'))return;Object.keys(db).forEach(key=>{if(key==='n'+cls||key.startsWith('n'+cls+'-t-')||new RegExp('^'+cls+'-\\d+(?:-t-.+)?$').test(key))delete db[key]});(db.teachers||[]).forEach(t=>t.c=(t.c||[]).filter(c=>c!==cls));db.teachers=(db.teachers||[]).filter(t=>t.c.length&&t.s.length);allCls=allCls.filter(c=>c!==cls);db.classIds=[...allCls];refreshClassOptions();save();drawClassTools();$('classToolsMsg').textContent='تم حذف الفصل '+cls+'/1.'}
 async function clearClassGrades(cls,button){if(!confirm('تفريغ جميع درجات كل المواد والمعلمين في الفصل '+cls+'/1؟ سيتم فك اعتماد الكشوف، مع الاحتفاظ بأسماء الطلاب وتوزيعات المعلمين.'))return;
  const sheets=Object.keys(db).map(key=>({key,match:key.match(/^(\d+)-(\d+)(?:-t-.+)?$/)}))
   .filter(x=>x.match&&+x.match[1]===cls&&+x.match[2]<allSubs.length)
@@ -5760,12 +5751,12 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
  const wb=new ExcelJS.Workbook(),school=db.school||{};
  for(const [c,s] of pairs){const k=colsFor(c,s,selectedTeacher),sh=db[sheetKey(c,s,selectedTeacher)],tot=!!sh?.tot,N2=generalNames(c).length||0;
   const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')'],n=heads.length;
-  const ws=wb.addWorksheet((c+'-1 '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
+  const ws=wb.addWorksheet((classLabel(c)+' '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
   ws.columns=heads.map((h,i)=>({width:i===0?5:tot?[0,44,18,22][i]:i===1?30:n>6?11.5:15}));
   const thin={style:'thin'},box={top:thin,left:thin,bottom:thin,right:thin},mid={horizontal:'center',vertical:'middle',wrapText:true,readingOrder:'rtl'};
   const line=(text,size,bold)=>{const r=ws.addRow([text]);ws.mergeCells(r.number,1,r.number,n);const x=r.getCell(1);x.font={size,bold};x.alignment=mid;r.height=size*1.7};
   line('وزارة التربية والتعليم والتعليم الفني',13,true);if(school.dir)line(dirTitle(school.dir),11,true);if(school.adm)line(admTitle(school.adm),11,true);line(school.sch||'',12,true);
-  line('كشف رصد درجات مادة '+subs[s]+' — فصل '+c+'/1',14,true);line('حالة الكشف: '+(sh?.sent?'مُرسل للاعتماد':'مسودة'),10,false);
+  line('كشف رصد درجات مادة '+subs[s]+' — فصل '+classLabel(c),14,true);line('حالة الكشف: '+(sh?.sent?'مُرسل للاعتماد':'مسودة'),10,false);
   const hr=ws.addRow(heads);hr.height=30;hr.eachCell(x=>{x.font={bold:true};x.alignment=mid;x.border=box;x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}}});
   ws.pageSetup.printTitlesRow=hr.number+':'+hr.number;
   for(let i=0;i<N2;i++){const v=k.map((x,j)=>{const a=sh?.g?.[i]?.[j]||'';return a===''?null:a==='غ'?'غ':Number(a)});
@@ -5786,19 +5777,18 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
  if(window.claude?.use){const d=await claude.use('downloads');if(!d)return say('التنزيل غير متاح هنا. افتح ملف البرنامج المحفوظ على جهازك وصدّر منه.');await d.save({filename,data})}
  else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}
  say('تم تجهيز الملف.')}catch(e){say(e?.code==='declined'?'أُلغي التنزيل.':(e?.message&&e.message.includes('مكتبة Excel')?e.message:'تعذر التصدير. حاول مرة أخرى.'))}}
-$('xc').add(new Option('كل الفصول','all'));allCls.forEach(c=>$('xc').add(new Option('فصل '+c+'/1',c)));
-$('xs').add(new Option('كل المواد','all'));allSubs.forEach(s=>$('xs').add(new Option(subs[s],s)));$('xc').value=1;
+function refreshReportOptions(){const classSelect=$('xc'),subjectSelect=$('xs');if(!classSelect||!subjectSelect)return;const keepClass=classSelect.value,keepSubject=subjectSelect.value;classSelect.innerHTML='';classSelect.add(new Option('كل الفصول','all'));allCls.forEach(id=>classSelect.add(new Option(classLabel(id),id)));classSelect.value=allCls.some(id=>String(id)===keepClass)?keepClass:'all';subjectSelect.innerHTML='';subjectSelect.add(new Option('كل المواد','all'));allSubs.forEach(id=>subjectSelect.add(new Option(subs[id],id)));subjectSelect.value=allSubs.some(id=>String(id)===keepSubject)?keepSubject:'all'}
 function refreshTeacherReport(){
  const previous=$('xteacher')?.value||'';
  $('xteacher').innerHTML='<option value="">اختر المعلم</option>'+teachers().map((t,i)=>`<option value="${i}">${t.n}</option>`).join('');
  if(previous!=='' && teachers()[+previous]) $('xteacher').value=previous;
 }
-refreshTeacherReport();
-$('xgo').onclick=()=>{const cs=$('xc').value==='all'?allCls:[+$('xc').value],ss=$('xs').value==='all'?allSubs:[+$('xs').value],pairs=[];cs.forEach(c=>ss.forEach(s=>pairs.push([c,s])));
+refreshTeacherReport();refreshReportOptions();
+$('xgo').onclick=()=>{const cs=$('xc').value==='all'?allCls:[+$('xc').value],ss=$('xs').value==='all'?allSubs:[+$('xs').value],pairs=[];if(!cs.length||!ss.length){$('xmsg').textContent='أضف الفصول والمواد أولاً من إدارة البرنامج.';return}cs.forEach(c=>ss.forEach(s=>pairs.push([c,s])));
  const selectedIndex=$('xteacher').value,selectedTeacher=selectedIndex===''?null:teachers()[+selectedIndex];
  if(!selectedTeacher){$('xmsg').textContent='اختر المعلم أولاً.';return}
- exportSheets(pairs,'كشف المعلم '+selectedTeacher.n+' - '+($('xc').value==='all'?'كل الفصول':'فصل '+cs[0]+'-1')+' - '+($('xs').value==='all'?'كل المواد':subs[ss[0]])+'.xlsx','xmsg',selectedTeacher)};
-$('xone').onclick=()=>{const c=+$('cls').value,s=+$('sub').value;exportSheets([[c,s]],'كشف رصد - فصل '+c+'-1 - '+subs[s]+'.xlsx','xmsg1',role?.t||null)};
+ exportSheets(pairs,'كشف المعلم '+selectedTeacher.n+' - '+($('xc').value==='all'?'كل الفصول':'فصل '+classLabel(cs[0]))+' - '+($('xs').value==='all'?'كل المواد':subs[ss[0]])+'.xlsx','xmsg',selectedTeacher)};
+$('xone').onclick=()=>{const c=+$('cls').value,s=+$('sub').value;exportSheets([[c,s]],'كشف رصد - فصل '+classLabel(c)+' - '+subs[s]+'.xlsx','xmsg1',role?.t||null)};
 
 let pending=null;
 const when=t=>new Date(t).toLocaleString('ar-EG');
