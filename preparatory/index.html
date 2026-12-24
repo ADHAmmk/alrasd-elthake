@@ -4507,7 +4507,12 @@ function normalizeSchoolDb(raw){
  rebuildSubjectCatalog(raw);
  if(raw.school?.level==='إعدادي'){
   raw.disabledSubjects=raw.disabledSubjects.filter(id=>!JUNIOR_CORE_IDS.includes(+id));
-
+  // Remove the three subjects that the previous version auto-assigned to every teacher.
+  if(!raw.juniorOptionalTeacherMigrationV1){
+   const optionalIds=new Set(JUNIOR_ADDITIONAL_CORE_IDS());
+   raw.teachers.forEach(t=>{t.s=(Array.isArray(t.s)?t.s:[]).map(Number).filter(id=>!optionalIds.has(id))});
+   raw.juniorOptionalTeacherMigrationV1=true;
+  }
  }
  raw.teachers.forEach((t,i)=>{if(!t.id)t.id='t_'+(i+1)+'_'+Date.now()});
  if(raw.school&&!['ثانوي','إعدادي','ابتدائي'].includes(raw.school.level))raw.school.level='ثانوي';
@@ -4529,6 +4534,7 @@ try{
  db=normalizeSchoolDb(JSON.parse(localStorage.getItem(schoolStorageKey(active)))||legacy);
  if(active)localStorage.setItem(ACTIVE_SCHOOL_KEY,active);
 }catch(e){db=normalizeSchoolDb({})}
+try{const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);if(active&&db.juniorOptionalTeacherMigrationV1)localStorage.setItem(schoolStorageKey(active),JSON.stringify(db))}catch(e){}
 if(db.ver!==2){Object.keys(db).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete db[k]});db.ver=2}
 Object.keys(db).forEach(k=>{const m=k.match(/^\d+-(\d+)$/),s=db[k];if(!m||!s.a)return;const n=db['c'+m[1]]?.length||(+m[1]>8?2:4);Object.keys(s.a).forEach(i=>{if(s.a[i])s.g[i]=Array(n).fill('غ')});s.a={}});
 let pendingSave=Promise.resolve(true);
