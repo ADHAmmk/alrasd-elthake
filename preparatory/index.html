@@ -4380,7 +4380,6 @@ const BACC_SPECIALTIES=['الفيزياء','البرمجة','الكيمياء','
 const JUNIOR_EXTRA_SUBJECTS=['التكنولوجيا'];
 const JUNIOR_SUBJECT_NAMES=['اللغة العربية','اللغة الإنجليزية','الرياضيات','العلوم','الدراسات الاجتماعية'];
 const JUNIOR_OPTIONAL_SUBJECTS=['الحاسب الآلي','التربية الفنية','التربية الدينية'];
-const JUNIOR_OPTIONAL_SUBJECTS=['الحاسب الآلي','التربية الفنية','التربية الدينية'];
 let subs=[...BASE_SUBJECTS,...JUNIOR_SUBJECT_NAMES.filter(name=>!BASE_SUBJECTS.includes(name)),...JUNIOR_OPTIONAL_SUBJECTS.filter(name=>!BASE_SUBJECTS.includes(name)&&!JUNIOR_SUBJECT_NAMES.includes(name))],allSubs=subs.map((_,i)=>i),baseSubjectCount=BASE_SUBJECTS.length;
 const JUNIOR_CORE_IDS=JUNIOR_SUBJECT_NAMES.map(name=>subs.indexOf(name)).filter(index=>index>=0);
 const JUNIOR_GRADE_SUBJECTS={'الأول الإعدادي':[...JUNIOR_CORE_IDS],'الثاني الإعدادي':[...JUNIOR_CORE_IDS]};
@@ -5036,7 +5035,7 @@ showPage=function(id){
   const teacherMode=!!role?.t;
   $('nlist').readOnly=teacherMode;
   $('nsave').hidden=teacherMode;
-  ['openPdfNames','openTextNames','openDriveNames','pdfNamesFile','textNamesFile'].forEach(id=>{$(id).hidden=teacherMode});
+  ['openPdfNames','openTextNames','openDriveNames','namesFile'].forEach(id=>{$(id).hidden=teacherMode});
  }
  if(id==='reports')refreshTeacherReport();
  if(id==='backup')drawBackup();
