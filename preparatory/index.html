@@ -4402,6 +4402,7 @@ function rebuildSubjectCatalog(data){
  const seen=new Set(BASE_SUBJECTS.map(x=>x.trim().toLocaleLowerCase('ar')));
  subs=[...BASE_SUBJECTS];
  JUNIOR_SUBJECT_NAMES.forEach(name=>{if(!subs.includes(name))subs.push(name)});
+ JUNIOR_OPTIONAL_SUBJECTS.forEach(name=>{if(!subs.includes(name))subs.push(name)});
  custom.forEach(value=>{const name=String(value||'').trim(),key=name.toLocaleLowerCase('ar');if(name&&!seen.has(key)){seen.add(key);subs.push(name)}});
  BACC_SPECIALTIES.forEach(name=>{if(!subs.includes(name))subs.push(name)});
  JUNIOR_EXTRA_SUBJECTS.forEach(name=>{if(!subs.includes(name))subs.push(name)});
