@@ -5255,6 +5255,35 @@ function drawManager(){const box=$('mbody');box.textContent='';const pairs=[];al
  });
  drawManagerStudents(box);
  head2(box,'آخر العمليات');const l=el('div');box.append(l);drawLog(l)}
+function juniorGrandTotal(cls,studentIndex){
+ if(db.school?.level!=='إعدادي')return null;
+ const studentName=generalNames(cls)?.[studentIndex];if(!studentName)return '—';
+ let numeric=0,count=0;
+ allSubs.forEach(subject=>{
+  let value=null;
+  const assigned=teachers().filter(t=>t.c?.includes(+cls)&&t.s?.includes(subject));
+  if(assigned.length){
+   for(const teacher of assigned){
+    const namesForTeacher=generalNames(cls),index=namesForTeacher.indexOf(studentName);
+    if(index<0)continue;
+    const sh=db[sheetKey(cls,subject,teacher)],k=colsFor(cls,subject,teacher);
+    const vals=k.map((x,j)=>sh?.g?.[index]?.[j]||'');
+    const absent=vals.length>0&&vals.every(v=>v==='غ');
+    const recorded=vals.some(v=>v!==''&&v!=='غ');
+    if(absent||recorded){value=absent?'غ':vals.reduce((a,v)=>a+(+v||0),0);break}
+   }
+  }else{
+   const index=(db['n'+cls]||[]).indexOf(studentName),sh=db[`${cls}-${subject}`];
+   if(index>=0&&sh){
+    const k=colsFor(cls,subject),vals=k.map((x,j)=>sh?.g?.[index]?.[j]||'');
+    const absent=vals.length>0&&vals.every(v=>v==='غ');
+    if(absent||vals.some(v=>v!==''&&v!=='غ'))value=absent?'غ':vals.reduce((a,v)=>a+(+v||0),0);
+   }
+  }
+  if(typeof value==='number'){numeric+=value;count++}
+ });
+ return count?Math.round(numeric*100)/100:'—';
+}
 function drawManagerStudents(box){
  head2(box,'أسماء الطلاب بفصولهم ودرجاتهم');
  const tools=el('div','manager-student-tools');
@@ -5769,7 +5798,8 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
  try{if(typeof ExcelJS==='undefined')throw new Error('مكتبة Excel غير محملة. تحقق من الاتصال بالإنترنت.');
  const wb=new ExcelJS.Workbook(),school=db.school||{};
  for(const [c,s] of pairs){const k=colsFor(c,s,selectedTeacher),sh=db[sheetKey(c,s,selectedTeacher)],tot=!!sh?.tot,N2=generalNames(c).length||0;
-  const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')'],n=heads.length;
+  const junior=db.school?.level==='إعدادي';
+  const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')',...(junior?['المجموع العام لكل المواد']:[])],n=heads.length;
   const ws=wb.addWorksheet((classLabel(c)+' '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
   ws.columns=heads.map((h,i)=>({width:i===0?5:tot?[0,44,18,22][i]:i===1?30:n>6?11.5:15}));
   const thin={style:'thin'},box={top:thin,left:thin,bottom:thin,right:thin},mid={horizontal:'center',vertical:'middle',wrapText:true,readingOrder:'rtl'};
@@ -5779,10 +5809,10 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
   const hr=ws.addRow(heads);hr.height=30;hr.eachCell(x=>{x.font={bold:true};x.alignment=mid;x.border=box;x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}}});
   ws.pageSetup.printTitlesRow=hr.number+':'+hr.number;
   for(let i=0;i<N2;i++){const v=k.map((x,j)=>{const a=sh?.g?.[i]?.[j]||'';return a===''?null:a==='غ'?'غ':Number(a)});
-   const r=ws.addRow([i+1,generalNames(c)[i]||'',...v]);r.height=18;
+   const r=ws.addRow([i+1,generalNames(c)[i]||'',...v,...(junior?[juniorGrandTotal(c,i)]:[])]);r.height=18;
    if(!tot){const rg=ws.getCell(r.number,3).address+':'+ws.getCell(r.number,2+k.length).address;
     const res=v.every(a=>a===null)?'':v.every(a=>a==='غ')?'غ':v.reduce((a,b)=>a+(typeof b==='number'?b:0),0);
-    r.getCell(n).value={formula:`IF(COUNTA(${rg})=0,"",IF(COUNTIF(${rg},"غ")=${k.length},"غ",SUM(${rg})))`,result:res};r.getCell(n).font={bold:true}}
+    const subjectTotalCol=n-(junior?1:0);r.getCell(subjectTotalCol).value={formula:`IF(COUNTA(${rg})=0,"",IF(COUNTIF(${rg},"غ")=${k.length},"غ",SUM(${rg})))`,result:res};r.getCell(subjectTotalCol).font={bold:true}}
    for(let j=1;j<=n;j++){const x=r.getCell(j);x.border=box;x.alignment=j===2?{horizontal:'right',vertical:'middle',readingOrder:'rtl'}:mid}}
   const who=selectedTeacher?.n||(role?.t?role.t.n:'');
   const signs=[['المعلم',who],['رئيس لجنة النظام والمراقبة',''],['وكيلة المدرسة',''],['مدير المدرسة','']];
