@@ -31,6 +31,8 @@ module.exports = async function handler(req, res) {
     const forwarded = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown')
       .split(',')[0].trim();
     await authorizeAdmin(store, body.password, forwarded, process.env.SCHOOL_CODES_PASSWORD);
+    const requestedLevel = body.level == null ? null : String(body.level);
+    if (requestedLevel !== null && !['إعدادي','ثانوي','ابتدائي'].includes(requestedLevel)) return res.status(400).json({ error: 'المرحلة التعليمية غير صحيحة.' });
 
     if (body.action === 'list') {
       // Synchronize schools already present in the shared school directory with the code ledger.
@@ -51,10 +53,11 @@ module.exports = async function handler(req, res) {
           }
         }
       }
-      return res.status(200).json(await listAdminData(store));
+      return res.status(200).json(await listAdminData(store, requestedLevel));
     }
 
     if (body.action === 'activate-school') {
+      if (requestedLevel && !(await listAdminData(store, requestedLevel)).codes.some(item => item.schoolId === body.schoolId)) return res.status(404).json({ error: 'المدرسة غير موجودة في هذه المرحلة.' });
       if (typeof body.schoolId !== 'string' || !body.schoolId) {
         return res.status(400).json({ error: 'المدرسة غير محددة.' });
       }
@@ -63,6 +66,7 @@ module.exports = async function handler(req, res) {
     }
 
     if (body.action === 'deactivate-school' || body.action === 'reactivate-school') {
+      if (requestedLevel && !(await listAdminData(store, requestedLevel)).codes.some(item => item.schoolId === body.schoolId)) return res.status(404).json({ error: 'المدرسة غير موجودة في هذه المرحلة.' });
       if (typeof body.schoolId !== 'string' || !body.schoolId) return res.status(400).json({ error: 'المدرسة غير محددة.' });
       const suspended = body.action === 'deactivate-school';
       const result = await setSchoolCodeSuspended(store, body.schoolId, suspended);
@@ -70,18 +74,21 @@ module.exports = async function handler(req, res) {
     }
 
     if (body.action === 'update-school') {
+      if (requestedLevel && !(await listAdminData(store, requestedLevel)).codes.some(item => item.schoolId === body.schoolId)) return res.status(404).json({ error: 'المدرسة غير موجودة في هذه المرحلة.' });
       if (typeof body.schoolId !== 'string' || !body.schoolId || !body.school) return res.status(400).json({ error: 'بيانات المدرسة غير مكتملة.' });
       const result = await updateRegisteredSchool(store, body.schoolId, { school: body.school });
       return res.status(200).json(result);
     }
 
     if (body.action === 'delete-school') {
+      if (requestedLevel && !(await listAdminData(store, requestedLevel)).codes.some(item => item.schoolId === body.schoolId)) return res.status(404).json({ error: 'المدرسة غير موجودة في هذه المرحلة.' });
       if (typeof body.schoolId !== 'string' || !body.schoolId) return res.status(400).json({ error: 'المدرسة غير محددة.' });
       const result = await deleteRegisteredSchool(store, body.schoolId);
       return res.status(200).json(result);
     }
 
     if (body.action === 'approve' || body.action === 'reject') {
+      if (requestedLevel && !(await listAdminData(store, requestedLevel)).pending.some(item => item.id === body.requestId)) return res.status(404).json({ error: 'طلب التحويل غير موجود في هذه المرحلة.' });
       if (typeof body.requestId !== 'string' || !/^[a-f0-9]{32}$/.test(body.requestId)) {
         return res.status(400).json({ error: 'طلب غير صالح.' });
       }
