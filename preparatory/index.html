@@ -4766,7 +4766,7 @@ function drawSchoolSubjects(){
  if(!allSubs.length)box.append(el('div','note','لا توجد مواد مفعّلة حاليًا.'));
  allSubs.forEach(id=>{const name=subs[id],row=el('div','row'),label=el('b','',name),del=el('button','btn light','حذف المادة');
   del.type='button';del.onclick=()=>{if(!confirm('حذف مادة '+name+'؟ ستختفي من توزيع المواد والرصد، ولن تُحذف الدرجات القديمة المحفوظة.'))return;
-   db.disabledSubjects=Array.isArray(db.disabledSubjects)?db.disabledSubjects:[];if(!db.disabledSubjects.includes(id))db.disabledSubjects.push(id);
+   if(db.school?.level==='إعدادي'&&JUNIOR_OPTIONAL_SUBJECTS.includes(name)){db.schoolSubjects=(db.schoolSubjects||[]).filter(value=>value!==name&&value!==id);db.schoolSubjectsAfterBacc=(db.schoolSubjectsAfterBacc||[]).filter(value=>value!==name&&value!==id)}else{db.disabledSubjects=Array.isArray(db.disabledSubjects)?db.disabledSubjects:[];if(!db.disabledSubjects.includes(id))db.disabledSubjects.push(id)}
    (db.teachers||[]).forEach(t=>{t.s=(t.s||[]).filter(subjectId=>subjectId!==id)});db.teachers=(db.teachers||[]).filter(t=>t.s.length&&t.c?.length);
    rebuildSubjectCatalog(db);save();drawSchoolSubjects();drawTeachers();msg.textContent='تم حذف المادة من مواد المدرسة والتوزيع.'};row.append(label,del);box.append(row)
  });
@@ -5011,6 +5011,7 @@ let allCls=db.school?.level==='إعدادي'?(Array.isArray(db.classIds)?db.clas
 // حمّل قائمة الفصول من بيانات المدرسة النشطة نفسها عند كل انتقال بين المدارس.
 function refreshSchoolClassState(){
  const level=db.school?.level||'ثانوي';
+ if(level==='إعدادي'&&!db.preparatoryClassesManuallyConfigured){db.classIds=[];db.preparatoryClassesManuallyConfigured=true;save()}
  if(!Array.isArray(db.classIds))db.classIds=level==='إعدادي'?[]:level==='ابتدائي'?[1,2,3,4,5,6]:[1,2,3,4,5,6,7];
  if(level==='ابتدائي'&&!db.classIds.length){db.classIds=[1,2,3,4,5,6];db.classMeta=db.classMeta||{};db.classIds.forEach(id=>db.classMeta[String(id)]={grade:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'][id-1]})}
  const stored=db.classIds,valid=[...new Set(stored.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30&&!(level==='إعدادي'&&db.classMeta?.[String(n)]?.grade==='الثالث الإعدادي')))].sort((a,b)=>a-b);
