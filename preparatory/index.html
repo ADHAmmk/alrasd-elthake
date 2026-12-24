@@ -3658,6 +3658,12 @@ progress{transition:all .5s}
 .sidebar .logo,.brand .logo,.row,.line,.pv{animation:none!important}
 .main{animation:none}
 @media(max-width:720px){#start .st-stage{min-height:600px}#start .st-waves{display:none}}
+.sum.sum-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.sum-cards .sum-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:10px 7px;border:1px solid var(--line,#dbe3ec);border-radius:12px;background:var(--surface,#fff);text-align:center}
+.sum-cards .sum-card span{font-size:12px;font-weight:700}
+.sum-cards .sum-card b{font-size:20px;font-weight:800}
+.sum-cards .sum-card small{font-size:11px;opacity:.7}
+@media(max-width:520px){.sum.sum-cards{grid-template-columns:1fr}}
 </style>
 
 <style id="responsive-device-fix">
@@ -4628,12 +4634,6 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
   list.append(row)}
  drawMode();actions();config();summary()}
 
-.sum.sum-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-.sum-cards .sum-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:10px 7px;border:1px solid var(--line,#dbe3ec);border-radius:12px;background:var(--surface,#fff);text-align:center}
-.sum-cards .sum-card span{font-size:12px;font-weight:700}
-.sum-cards .sum-card b{font-size:20px;font-weight:800}
-.sum-cards .sum-card small{font-size:11px;opacity:.7}
-@media(max-width:520px){.sum.sum-cards{grid-template-columns:1fr}}
 function set(inp,i,j,max){clearTimeout(timer);const s=sheet(),v=num(inp.value);inp.value=v;(s.g[i]??=[])[j]=v;save();const ok=valid(v,max);
  inp.classList.toggle('bad',!ok);$('msg').textContent=ok?'':'الدرجة يجب أن تكون من 0 إلى '+max;summary();
  if(ok&&$('auto').checked&&v!==''&&!v.endsWith('.')&&(+v*10>max||v.includes('.')||v==='0'||v==='غ'))timer=setTimeout(()=>next(inp),700)}
