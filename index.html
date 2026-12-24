@@ -5354,7 +5354,7 @@ function drawManagerStudents(box){
     else{
      td.textContent=g.value;
      td.title=subs[s]+': '+g.detail+' — '+g.status;
-     if(typeof g.value==='number'&&!JUNIOR_OPTIONAL_SUBJECTS.includes(subs[allSubs[s]])){numeric+=g.value;count++}
+     if(typeof g.value==='number'){numeric+=g.value;count++}
     }
     tr.append(td);
    });
