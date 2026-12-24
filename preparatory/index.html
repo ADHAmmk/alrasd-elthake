@@ -3658,12 +3658,12 @@ progress{transition:all .5s}
 .sidebar .logo,.brand .logo,.row,.line,.pv{animation:none!important}
 .main{animation:none}
 @media(max-width:720px){#start .st-stage{min-height:600px}#start .st-waves{display:none}}
-.sum.sum-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-.sum-cards .sum-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:10px 7px;border:1px solid var(--line,#dbe3ec);border-radius:12px;background:var(--surface,#fff);text-align:center}
-.sum-cards .sum-card span{font-size:12px;font-weight:700}
-.sum-cards .sum-card b{font-size:20px;font-weight:800}
-.sum-cards .sum-card small{font-size:11px;opacity:.7}
-@media(max-width:520px){.sum.sum-cards{grid-template-columns:1fr}}
+.sum.sum-cards{display:grid;flex:0 0 100%;width:100%;max-width:100%;box-sizing:border-box;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;margin-top:2px}
+.sum-cards .sum-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:100px;box-sizing:border-box;padding:12px 8px;border:1.5px solid var(--line-strong,var(--line,#cbd5e1));border-radius:14px;background:var(--surface,#fff);text-align:center}
+.sum-cards .sum-card span{font-size:13px;font-weight:800;color:var(--muted)}
+.sum-cards .sum-card b{font-size:22px;font-weight:900;line-height:1.2}
+.sum-cards .sum-card small{font-size:12px;font-weight:700;opacity:.75}
+@media(max-width:520px){.sum.sum-cards{grid-template-columns:1fr}.sum-cards .sum-card{min-height:76px}}
 </style>
 
 <style id="responsive-device-fix">
