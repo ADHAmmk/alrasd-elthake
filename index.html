@@ -4507,6 +4507,8 @@ function normalizeSchoolDb(raw){
  if(!Array.isArray(raw.teachers))raw.teachers=[];
  if(!Array.isArray(raw.schoolSubjects))raw.schoolSubjects=[];
  if(!Array.isArray(raw.disabledSubjects))raw.disabledSubjects=[];
+ // One-time migration: make Arabic available by default in secondary schools, while preserving later manual deletions.
+ if(raw.school?.level==='ثانوي'&&!raw.arabicSubjectDefaultMigrationV1){raw.disabledSubjects=raw.disabledSubjects.filter(id=>Number(id)!==0);raw.arabicSubjectDefaultMigrationV1=true}
  if(raw.school?.level==='إعدادي'){const legacyCoreIds=JUNIOR_ADDITIONAL_CORE_IDS();raw.disabledSubjects=raw.disabledSubjects.filter(id=>!legacyCoreIds.includes(Number(id)))}
  if(!raw.classMeta||typeof raw.classMeta!=='object'||Array.isArray(raw.classMeta))raw.classMeta={};
  rebuildSubjectCatalog(raw);
