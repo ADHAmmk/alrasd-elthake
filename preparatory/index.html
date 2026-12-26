@@ -4538,6 +4538,7 @@ try{
 try{const active=localStorage.getItem(ACTIVE_SCHOOL_KEY);if(active&&db.juniorOptionalTeacherMigrationV1)localStorage.setItem(schoolStorageKey(active),JSON.stringify(db))}catch(e){}
 if(db.ver!==2){Object.keys(db).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete db[k]});db.ver=2}
 Object.keys(db).forEach(k=>{const m=k.match(/^\d+-(\d+)$/),s=db[k];if(!m||!s.a)return;const n=db['c'+m[1]]?.length||(+m[1]>8?2:4);Object.keys(s.a).forEach(i=>{if(s.a[i])s.g[i]=Array(n).fill('غ')});s.a={}});
+let localRevision=0;
 let pendingSave=Promise.resolve(true);
 const save=()=>{
  if(!db.school)return Promise.resolve(false);
@@ -4552,6 +4553,7 @@ const save=()=>{
   else registry=registry.map(x=>x.id===id?{id,...db.school}:x);
   localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry));
   updateDashboardMetrics();
+  localRevision++;
  }catch(e){
   setSyncStatus('تعذر حفظ البيانات على هذا الجهاز. تحقق من مساحة التخزين في المتصفح.');
   return Promise.resolve(false);
@@ -5040,7 +5042,7 @@ function refreshSchoolClassState(){
  if(level==='إعدادي'&&!db.preparatoryClassesManuallyConfigured){db.classIds=[];db.preparatoryClassesManuallyConfigured=true;save()}
  if(!Array.isArray(db.classIds))db.classIds=level==='إعدادي'?[]:level==='ابتدائي'?[1,2,3,4,5,6]:[1,2,3,4,5,6,7];
  if(level==='ابتدائي'&&!db.classIds.length){db.classIds=[1,2,3,4,5,6];db.classMeta=db.classMeta||{};db.classIds.forEach(id=>db.classMeta[String(id)]={grade:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'][id-1]})}
- const stored=db.classIds,valid=[...new Set(stored.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30))].sort((a,b)=>a-b);
+ const stored=db.classIds,valid=[...new Set(stored.map(Number).filter(n=>Number.isInteger(n)&&n>=1))].sort((a,b)=>a-b);
  allCls=level==='إعدادي'?valid:(valid.length?valid:[1,2,3,4,5,6,7]);db.classIds=[...allCls];
  if(typeof refreshClassOptions==='function')refreshClassOptions();
 }
@@ -5053,7 +5055,7 @@ showPage=function(id){
  if(['dashboard','teachers','manager'].includes(id))adminOK=false;
  if(guarded&&!adminOK&&!mgrOK)return ask('admin',id);
  if(id==='manager'&&!mgrOK)return ask('mgr',id);
- if(id==='admin-rasd'){role={admin:true};options(allSubs,allCls);$('hello').textContent='رصد الإدارة: جميع المواد';render();drawAdminTeacherChoices();apiSchool(schoolKey(db.school)).then(remote=>{if(remote){db=normalizeSchoolDb(remote);drawAdminTeacherChoices()}});id='rasd'}
+ if(id==='admin-rasd'){role={admin:true};options(allSubs,allCls);$('hello').textContent='رصد الإدارة: جميع المواد';render();drawAdminTeacherChoices();(async()=>{await pendingSave;const revisionAtRequest=localRevision;const remote=await apiSchool(schoolKey(db.school));if(remote&&revisionAtRequest===localRevision){db=normalizeSchoolDb(remote);drawAdminTeacherChoices()}})();id='rasd'}
  if(id!=='rasd'&&id!=='students')role=null;
  if(id==='teachers'){role=null;try{sessionStorage.removeItem('activeTeacherId')}catch(e){}adminOK=false;const w=$('who');w.length=0;teachers().forEach((t,i)=>w.add(new Option(t.n,i)));$('tpin').value='';$('tmsg').textContent=teachers().length?'':'لم يُضف معلمون بعد. يضيفهم المسؤول من إدارة البرنامج ← إدارة المعلمين.'}
  if(id==='assign')drawTeachers();
@@ -5067,7 +5069,7 @@ showPage=function(id){
  if(id==='reports'){refreshTeacherReport();refreshReportOptions()}
  if(id==='backup')drawBackup();
  if(id==='grading')drawGradingSettings();
- if(id==='manager'){drawManager();apiSchool(schoolKey(db.school)).then(remote=>{if(remote){db=normalizeSchoolDb(remote);try{localStorage.setItem(schoolStorageKey(schoolKey(db.school)),JSON.stringify(db))}catch(e){}drawManager()}})}
+ if(id==='manager'){drawManager();(async()=>{await pendingSave;const revisionAtRequest=localRevision;const remote=await apiSchool(schoolKey(db.school));if(remote&&revisionAtRequest===localRevision){db=normalizeSchoolDb(remote);try{localStorage.setItem(schoolStorageKey(schoolKey(db.school)),JSON.stringify(db))}catch(e){}drawManager()}})()}
  if(id==='logs')drawLog($('logbox'));
  basePage(id);
  const home=id==='rasd'?(role?.t?'teachers':'admin'):['assign','students','classes','subjects','grading','reports','logs','backup'].includes(id)?'admin':id;
@@ -5178,7 +5180,6 @@ function refreshClassOptions(){
 }
 function drawClassTools(){const box=$('classTools');if(!box)return;box.textContent='';$('classToolsMsg').textContent='';if(!allCls.length)box.append(el('div','note','لا توجد فصول مضافة بعد. اضغط «إضافة فصل دراسي» لإنشاء الفصول بنفسك.'));allCls.forEach(c=>{const row=el('div','row'),name=el('b','',classLabel(c)),button=el('button','btn light','تفريغ درجات الفصل'),del=el('button','btn light','حذف الفصل');button.type=del.type='button';button.onclick=()=>clearClassGrades(c,button);del.onclick=()=>deleteClass(c);row.append(name,button,del);box.append(row)});const add=el('button','btn gold','＋ إضافة فصل دراسي');add.type='button';add.style.marginTop='14px';add.onclick=addClass;box.append(add)}
 async function addClass(){
- if(allCls.length>=30){$('classToolsMsg').textContent='وصلت إلى الحد الأقصى وهو 30 فصلًا.';return}
  const level=db.school?.level||'ثانوي';let grade='',path='';
  if(level==='إعدادي'||level==='ابتدائي'){
   const choices=level==='إعدادي'?['الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي']:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'];
@@ -5192,7 +5193,19 @@ async function addClass(){
  }
  const next=Math.max(0,...allCls)+1;db.classMeta=db.classMeta||{};db.classMeta[String(next)]={grade,path};allCls.push(next);allCls.sort((a,b)=>a-b);db.classIds=[...allCls];refreshClassOptions();drawClassTools();$('classToolsMsg').textContent='جارٍ حفظ '+classLabel(next)+'...';const saved=await save();drawClassTools();$('classToolsMsg').textContent=saved?'تمت إضافة '+classLabel(next)+' وحفظه في بيانات المدرسة.':'تمت إضافة الفصل محليًا، لكن تعذرت مزامنته مع الخادم.'
 }
-function deleteClass(cls){if(!confirm('حذف الفصل '+classLabel(cls)+'؟ سيتم حذف أسماء طلابه ودرجاته وإسنادات المعلمين المرتبطة به نهائيًا.'))return;Object.keys(db).forEach(key=>{if(key==='n'+cls||key.startsWith('n'+cls+'-t-')||new RegExp('^'+cls+'-\\d+(?:-t-.+)?$').test(key))delete db[key]});(db.teachers||[]).forEach(t=>t.c=(t.c||[]).filter(c=>c!==cls));db.teachers=(db.teachers||[]).filter(t=>t.c.length&&t.s.length);allCls=allCls.filter(c=>c!==cls);db.classIds=[...allCls];refreshClassOptions();save();drawClassTools();$('classToolsMsg').textContent='تم حذف الفصل '+cls+'/1.'}
+async function deleteClass(cls){
+ const label=classLabel(cls);
+ if(allCls.length<=1){$('classToolsMsg').textContent='يجب أن يبقى فصل واحد على الأقل.';return}
+ if(!confirm('حذف الفصل '+classLabel(cls)+'؟ سيتم حذف أسماء طلابه ودرجاته وإسنادات المعلمين المرتبطة به نهائيًا.'))return;
+ Object.keys(db).forEach(key=>{if(key==='n'+cls||key.startsWith('n'+cls+'-t-')||new RegExp('^'+cls+'-\\d+(?:-t-.+)?$').test(key))delete db[key]});
+ (db.teachers||[]).forEach(t=>t.c=(t.c||[]).filter(c=>c!==cls));
+ db.teachers=(db.teachers||[]).filter(t=>t.c.length&&t.s.length);
+ allCls=allCls.filter(c=>c!==cls);db.classIds=[...allCls];
+ refreshClassOptions();drawClassTools();
+ $('classToolsMsg').textContent='جارٍ حفظ حذف الفصل '+label+'...';
+ const saved=await save();
+ $('classToolsMsg').textContent=saved?'تم حذف الفصل '+label+' وحفظ الحذف على الخادم.':'تم حذف الفصل محليًا، لكن تعذرت مزامنته. لم يتم تأكيد الحذف على الخادم؛ أعد المحاولة عند عودة الاتصال.';
+}
 async function clearClassGrades(cls,button){if(!confirm('تفريغ جميع درجات كل المواد والمعلمين في الفصل '+cls+'/1؟ سيتم فك اعتماد الكشوف، مع الاحتفاظ بأسماء الطلاب وتوزيعات المعلمين.'))return;
  const sheets=Object.keys(db).map(key=>({key,match:key.match(/^(\d+)-(\d+)(?:-t-.+)?$/)}))
   .filter(x=>x.match&&+x.match[1]===cls&&+x.match[2]<allSubs.length)
@@ -5451,7 +5464,7 @@ $('s_level').onchange=refreshSchoolSuggestions;
 function showSchool(){const d=db.school||{};SF.forEach(k=>{const i=$('s_'+k);i.value=d[k]||'';i.disabled=false;i.readOnly=false});$('s_level').value='إعدادي';$('s_level').disabled=true;refreshSchoolSuggestions();$('smsg').textContent='';
  document.querySelector('.brand small').textContent=d.sch||'الإدارة المدرسية والتحكم';if(typeof updateDashboardMetrics==='function')updateDashboardMetrics()}
 function updateDashboardMetrics(){
- const classes=Array.isArray(db.classIds)?[...new Set(db.classIds.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=30))]:[];
+ const classes=Array.isArray(db.classIds)?[...new Set(db.classIds.map(Number).filter(n=>Number.isInteger(n)&&n>=1))]:[];
  const s=$('wmStudents'),e=$('wmSent'),c=$('wmClasses');
  let n=0,sc=0;
  classes.forEach(cls=>{const names=db['n'+cls];if(Array.isArray(names))n+=names.filter(Boolean).length});
@@ -5779,8 +5792,10 @@ async function syncActiveSchool(){
  const id=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(!id)return;
  if(!schoolAccessFor(id)){clearSchoolAccess(id);return}
+ await pendingSave;
+ const revisionAtRequest=localRevision;
  const serverDb=await apiSchool(id);
- if(serverDb){db=normalizeSchoolDb(serverDb);refreshSchoolClassState();save();showSchool(!db.school)}
+ if(serverDb&&revisionAtRequest===localRevision){db=normalizeSchoolDb(serverDb);refreshSchoolClassState();save();showSchool(!db.school)}
  else if(db.school&&schoolKey(db.school)===id)await save();
 }
 syncActiveSchool();
@@ -5788,8 +5803,10 @@ setInterval(async ()=>{
  const id=localStorage.getItem(ACTIVE_SCHOOL_KEY);
  if(!id)return;
  if(!schoolAccessFor(id)){clearSchoolAccess(id);return}
+ await pendingSave;
+ const revisionAtRequest=localRevision;
  const serverDb=await apiSchool(id);
- if(serverDb){
+ if(serverDb&&revisionAtRequest===localRevision){
   const serverJson=JSON.stringify(serverDb);
   if(serverJson!==JSON.stringify(db)){
    db=normalizeSchoolDb(serverDb);
