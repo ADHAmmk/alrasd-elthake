@@ -5163,7 +5163,7 @@ function refreshClassOptions(){
 }
 function drawClassTools(){const box=$('classTools');if(!box)return;box.textContent='';$('classToolsMsg').textContent='';allCls.forEach(c=>{const row=el('div','row'),name=el('b','',classLabel(c)),button=el('button','btn light','تفريغ درجات الفصل'),del=el('button','btn light','حذف الفصل');button.type=del.type='button';button.onclick=()=>clearClassGrades(c,button);del.onclick=()=>deleteClass(c);row.append(name,button,del);box.append(row)});const add=el('button','btn gold','＋ إضافة فصل دراسي');add.type='button';add.style.marginTop='14px';add.onclick=addClass;box.append(add)}
 async function addClass(){
- if(allCls.length>=30){$('classToolsMsg').textContent='وصلت إلى الحد الأقصى وهو 30 فصلًا.';return}
+ 
  const level=db.school?.level||'ثانوي';let grade='',path='';
  if(level==='إعدادي'||level==='ابتدائي'){
   const choices=level==='إعدادي'?['الأول الإعدادي','الثاني الإعدادي','الثالث الإعدادي']:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'];
