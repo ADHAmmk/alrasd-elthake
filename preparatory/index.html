@@ -5864,7 +5864,7 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
   const hr=ws.addRow(heads);hr.height=30;hr.eachCell(x=>{x.font={bold:true};x.alignment=mid;x.border=box;x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}}});
   ws.pageSetup.printTitlesRow=hr.number+':'+hr.number;
   for(let i=0;i<N2;i++){const v=k.map((x,j)=>{const a=sh?.g?.[i]?.[j]||'';return a===''?null:a==='غ'?'غ':Number(a)});
-   const r=ws.addRow([i+1,generalNames(c)[i]||'',...v,...(junior?[juniorGrandTotal(c,i)]:[])]);r.height=18;
+   const r=ws.addRow([i+1,generalNames(c)[i]||'',...v,'',...(junior?[juniorGrandTotal(c,i)]:[])]);r.height=18;
    if(!tot){const rg=ws.getCell(r.number,3).address+':'+ws.getCell(r.number,2+k.length).address;
     const res=v.every(a=>a===null)?'':v.every(a=>a==='غ')?'غ':v.reduce((a,b)=>a+(typeof b==='number'?b:0),0);
     const subjectTotalCol=n-(junior?1:0);r.getCell(subjectTotalCol).value={formula:`IF(COUNTA(${rg})=0,"",IF(COUNTIF(${rg},"غ")=${k.length},"غ",SUM(${rg})))`,result:res};r.getCell(subjectTotalCol).font={bold:true}}
