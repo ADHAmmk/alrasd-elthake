@@ -5855,7 +5855,8 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
  for(const [c,s] of pairs){const k=colsFor(c,s,selectedTeacher),sh=db[sheetKey(c,s,selectedTeacher)],tot=!!sh?.tot,N2=generalNames(c).length||0;
   const junior=db.school?.level==='إعدادي';
   const heads=['م','اسم الطالب',...k.map(x=>x[0]+' ('+x[1]+')'),tot?'ملاحظات':'المجموع ('+k.reduce((a,x)=>a+x[1],0)+')',...(junior?['المجموع العام لكل المواد']:[])],n=heads.length;
-  const ws=wb.addWorksheet((classLabel(c)+' '+subs[s]).slice(0,31),{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
+  const sheetName=(classLabel(c)+' '+subs[s]).replace(/[\\*?:/\[\]]/g,'-').replace(/^'+|'+$/g,'').slice(0,31)||'كشف الدرجات';
+  const ws=wb.addWorksheet(sheetName,{views:[{rightToLeft:true}],pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:N2<=50?1:0,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.5,header:.2,footer:.2}}});
   ws.columns=heads.map((h,i)=>({width:i===0?5:tot?[0,44,18,22][i]:i===1?30:n>6?11.5:15}));
   const thin={style:'thin'},box={top:thin,left:thin,bottom:thin,right:thin},mid={horizontal:'center',vertical:'middle',wrapText:true,readingOrder:'rtl'};
   const line=(text,size,bold)=>{const r=ws.addRow([text]);ws.mergeCells(r.number,1,r.number,n);const x=r.getCell(1);x.font={size,bold};x.alignment=mid;r.height=size*1.7};
