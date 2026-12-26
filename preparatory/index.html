@@ -3744,6 +3744,32 @@ table{max-width:100%}
  .sidebar .nav{grid-template-columns:1fr}
  #start .st-nav-brand{max-width:55%}
 }
+
+/* Final responsive safeguards for the preparatory site */
+.app,.app>* ,.main,.sidebar,.content-page,.dashboard,.panel,.section-card,
+.form-row,.form-grid,.filters,.toolbar,.welcome-hero,.welcome-metrics{min-width:0}
+.brand .logo{overflow:hidden;flex:0 0 auto}
+.brand .logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+#start .st-nav-brand img{display:block;flex:0 0 auto;width:clamp(38px,5vw,54px);height:clamp(38px,5vw,54px);object-fit:contain}
+@media (max-width:768px){
+ .app{grid-template-columns:minmax(0,1fr)!important}
+ .main,.sidebar{float:none}
+ .main>*{min-width:0;max-width:100%}
+ table{display:block;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ .welcome-hero,.page-title,.topbar{flex-wrap:wrap}
+ .page-title>* ,.topbar>*{min-width:0;max-width:100%}
+ .actions,.top-actions{flex-wrap:wrap}
+ .actions>* ,.top-actions>*{min-width:0;max-width:100%}
+ #start .st-nav{flex-wrap:wrap}
+ #start .st-nav-brand{max-width:100%}
+}
+@media (max-width:380px){
+ .sidebar .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sidebar .nav button{font-size:10.5px;padding:8px 4px}
+ .main{padding-inline:8px!important}
+ .welcome-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 
 </head>
