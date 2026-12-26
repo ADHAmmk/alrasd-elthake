@@ -4363,7 +4363,7 @@ table{max-width:100%}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" onerror="(function(){var urls=['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js'];function load(i){if(i>=urls.length)return;var x=document.createElement('script');x.src=urls[i];x.onerror=function(){load(i+1)};document.head.appendChild(x)}load(0)})()"></script>
+<!-- ExcelJS is loaded on demand by the preparatory export workflow. -->
 <script>
  function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
@@ -5824,8 +5824,33 @@ setInterval(async ()=>{
 
 function dirTitle(v){let x=v.trim().replace(/^(ال)?مديرية\s*/,'');const full=/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/.test(x);x=x.replace(/^(ال)?تربية\s+و\s*(ال)?تعليم\s*/,'');x=x.replace(full?/^ب\s*ـ?\s*/:/^ب(ـ|\s+|(?=ال))\s*/,'');return 'مديرية التربية والتعليم ب'+x}
 function admTitle(v){return 'إدارة '+v.trim().replace(/^(ال)?[إا]دارة\s*/,'').replace(/\s*(ال)?تعليمية$/,'')+' التعليمية'}
+let excelJsLoadPromise=null;
+async function ensureExcelJS(){
+ if(window.ExcelJS)return window.ExcelJS;
+ if(excelJsLoadPromise)return excelJsLoadPromise;
+ excelJsLoadPromise=(async()=>{
+  const urls=['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js'];
+  let lastError=null;
+  for(const src of urls){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     const timer=setTimeout(()=>{script.remove();reject(new Error('انتهت مهلة تحميل مكتبة Excel'))},15000);
+     script.src=src;script.async=true;script.crossOrigin='anonymous';
+     script.onload=()=>{clearTimeout(timer);window.ExcelJS?resolve():reject(new Error('لم يتم تهيئة مكتبة Excel'))};
+     script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('تعذر تحميل مكتبة Excel'))};
+     document.head.appendChild(script);
+    });
+    if(window.ExcelJS)return window.ExcelJS;
+   }catch(error){lastError=error}
+  }
+  excelJsLoadPromise=null;
+  throw lastError||new Error('تعذر تحميل مكتبة Excel. تحقق من الاتصال بالإنترنت.');
+ })();
+ return excelJsLoadPromise;
+}
 async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(out).textContent=t};say('جارٍ تجهيز الملف...');
- try{if(typeof ExcelJS==='undefined')throw new Error('مكتبة Excel غير محملة. تحقق من الاتصال بالإنترنت.');
+ try{const ExcelJS=await ensureExcelJS();
  const wb=new ExcelJS.Workbook(),school=db.school||{};
  for(const [c,s] of pairs){const k=colsFor(c,s,selectedTeacher),sh=db[sheetKey(c,s,selectedTeacher)],tot=!!sh?.tot,N2=generalNames(c).length||0;
   const junior=db.school?.level==='إعدادي';
@@ -5853,9 +5878,13 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
    ws.addRow([])}
   ws.pageSetup.printArea='A1:'+ws.getColumn(n).letter+ws.rowCount;ws.headerFooter.oddFooter='&C&P / &N'}
  const data=new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
- if(window.claude?.use){const d=await claude.use('downloads');if(!d)return say('التنزيل غير متاح هنا. افتح ملف البرنامج المحفوظ على جهازك وصدّر منه.');await d.save({filename,data})}
- else{const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
- say('تم تجهيز الملف.')}catch(e){say(e?.code==='declined'?'أُلغي التنزيل.':(e?.message&&e.message.includes('مكتبة Excel')?e.message:'تعذر التصدير. حاول مرة أخرى.'))}}
+ if(window.navigator?.msSaveOrOpenBlob){window.navigator.msSaveOrOpenBlob(data,filename)}
+ else{
+  const url=URL.createObjectURL(data),a=document.createElement('a');
+  a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }
+ say('تم تجهيز ملف Excel وبدء تنزيله.')}catch(e){console.error('Preparatory Excel export failed:',e);say(e?.code==='declined'?'أُلغي التنزيل.':(e?.message&&/Excel|مكتبة/i.test(e.message)?e.message:'تعذر التصدير. '+(e?.message||'حاول مرة أخرى.')))}}
 function selectedReportTeacher(){const index=$('xteacher')?.value??'';return index===''?null:teachers()[+index]||null}
 function reportTeacherClasses(t){return [...new Set((Array.isArray(t?.c)?t.c:[]).map(Number))].filter(id=>allCls.includes(id))}
 function reportTeacherSubjects(t,classes){
