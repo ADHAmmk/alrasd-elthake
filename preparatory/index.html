@@ -4363,7 +4363,7 @@ table{max-width:100%}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" onerror="(function(){var urls=['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js'];function load(i){if(i>=urls.length)return;var x=document.createElement('script');x.src=urls[i];x.onerror=function(){load(i+1)};document.head.appendChild(x)}load(0)})()"></script>
 <script>
  function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
@@ -4678,10 +4678,15 @@ $('usepad').onchange=()=>{const mode=$('usepad').checked?'pad':'kb';if(!saveGrad
 function drawGradingSettings(){document.querySelectorAll('#grading [data-grading-mode]').forEach(card=>{card.setAttribute('aria-pressed',String(card.dataset.gradingMode===gradingMode()));
  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(card.dataset.gradingMode)}}})}
 function pick(mode){if(!saveGradingMode(mode))return;$('usepad').checked=mode==='pad';drawGradingSettings();drawFastModes();render();$('gradingMsg').textContent='تم حفظ إعداد الرصد: '+({pad:'لوحة اللمس الرقمية',kb:'لوحة المفاتيح',voice:'الرصد بالصوت'})[mode]+'.'}
-$('copyBtn').onclick=()=>{const c=cols();const rows=[['م','الطالب',...c.map(x=>x[0]),'المجموع']];
+$('copyBtn').onclick=async()=>{const c=cols();const rows=[['م','الطالب',...c.map(x=>x[0]),'المجموع']];
  for(let i=0;i<N;i++){const sum=info(i).t.replace('المجموع ','');rows.push([i+1,nm(i),...c.map((x,j)=>sheet().a[i]?'غ':val(i,j)),sum])}
- const fail=()=>{$('msg').textContent='تعذر النسخ على هذا الجهاز.'};
- try{navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n')).then(()=>{$('msg').textContent='تم النسخ. الصقه في Excel.'},fail)}catch(e){fail()}};
+ const text=rows.map(r=>r.join('\\t')).join('\\n');
+ try{
+  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text)}
+  else{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('copy failed')}
+  $('msg').textContent='تم النسخ. الصقه في Excel.';
+ }catch(e){$('msg').textContent='تعذر النسخ تلقائيًا. يمكنك استخدام زر تصدير الكشف (Excel).'}
+};
 async function clearCurrentClassGrades(){
  const sh=sheet(),cls=+$('cls').value,subject=+$('sub').value,studentCount=names().length;
  if(sh.sent){$('msg').textContent='الكشف مُرسل ومقفل. أعد فتحه أولاً قبل حذف الدرجات.';return}
@@ -5849,7 +5854,7 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
   ws.pageSetup.printArea='A1:'+ws.getColumn(n).letter+ws.rowCount;ws.headerFooter.oddFooter='&C&P / &N'}
  const data=new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
  if(window.claude?.use){const d=await claude.use('downloads');if(!d)return say('التنزيل غير متاح هنا. افتح ملف البرنامج المحفوظ على جهازك وصدّر منه.');await d.save({filename,data})}
- else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove()}
+ else{const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
  say('تم تجهيز الملف.')}catch(e){say(e?.code==='declined'?'أُلغي التنزيل.':(e?.message&&e.message.includes('مكتبة Excel')?e.message:'تعذر التصدير. حاول مرة أخرى.'))}}
 function selectedReportTeacher(){const index=$('xteacher')?.value??'';return index===''?null:teachers()[+index]||null}
 function reportTeacherClasses(t){return [...new Set((Array.isArray(t?.c)?t.c:[]).map(Number))].filter(id=>allCls.includes(id))}
