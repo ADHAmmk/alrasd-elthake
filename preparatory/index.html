@@ -5097,13 +5097,12 @@ showPage=function(id){
  updateDashboardMetrics();
  if(id==='rasd'&&!role?.t){id=role?'rasd':'admin-rasd'}
  const guarded=['admin','assign','classes','subjects','grading','logs','backup','admin-rasd'].includes(id)||(id==='reports'&&!role?.t)||(id==='students'&&!role?.t)||(id==='rasd'&&role?.admin);
- if(['dashboard','teachers','manager'].includes(id))adminOK=false;
  if(guarded&&!adminOK&&!mgrOK)return ask('admin',id);
  if(id==='manager'&&!mgrOK)return ask('mgr',id);
  if(id==='admin-rasd'){role={admin:true};options(allSubs,allCls);$('hello').textContent='رصد الإدارة: جميع المواد';render();drawAdminTeacherChoices();(async()=>{if(!await pendingSave)return;const revisionAtRequest=localRevision;const remote=await apiSchool(schoolKey(db.school));if(remote&&revisionAtRequest===localRevision){db=normalizeSchoolDb(remote);drawAdminTeacherChoices()}})();id='rasd'}
  if(id!=='rasd'&&id!=='students'&&id!=='reports')role=null;
   $('teacherReportsButton').hidden=!role?.t;
- if(id==='teachers'){role=null;try{sessionStorage.removeItem('activeTeacherId')}catch(e){}adminOK=false;const w=$('who');w.length=0;teachers().forEach((t,i)=>w.add(new Option(t.n,i)));$('tpin').value='';$('tmsg').textContent=teachers().length?'':'لم يُضف معلمون بعد. يضيفهم المسؤول من إدارة البرنامج ← إدارة المعلمين.'}
+ if(id==='teachers'){role=null;try{sessionStorage.removeItem('activeTeacherId')}catch(e){}const w=$('who');w.length=0;teachers().forEach((t,i)=>w.add(new Option(t.n,i)));$('tpin').value='';$('tmsg').textContent=teachers().length?'':'لم يُضف معلمون بعد. يضيفهم المسؤول من إدارة البرنامج ← إدارة المعلمين.'}
  if(id==='assign')drawTeachers();
  if(id==='students'){
   loadNames();
