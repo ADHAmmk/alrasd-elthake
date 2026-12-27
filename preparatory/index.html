@@ -4287,7 +4287,7 @@ table{max-width:100%}
 
   <!-- Reports -->
   <section class="content-page" id="reports">
-    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <button class="btn light back" onclick="showPage(role?.t?'rasd':'admin')">→ العودة</button>
     <div class="page-title"><div><h2>التقارير والتصدير</h2><p>اختيار المعلم والفصل والمادة لتصدير كشف رسمي (Excel).</p></div></div>
     <div class="placeholder">
       <div class="form">
@@ -4360,6 +4360,7 @@ table{max-width:100%}
   <section class="content-page" id="rasd">
     <h3 id="hello"></h3>
     <button class="btn light" id="noNames" onclick="openNames()">＋ أضف أسماء طلاب هذا الفصل</button>
+    <button class="btn light" id="teacherReportsButton" type="button" hidden onclick="showPage('reports')">📊 التقارير والتصدير</button>
     <div class="pick">
       <label>الفصل<select id="cls"></select></label>
       <label>المادة<select id="sub"></select></label>
@@ -5086,12 +5087,13 @@ showPage=function(id){
  refreshSchoolClassState();
  updateDashboardMetrics();
  if(id==='rasd'&&!role?.t){id=role?'rasd':'admin-rasd'}
- const guarded=['admin','assign','classes','subjects','grading','reports','logs','backup','admin-rasd'].includes(id)||(id==='students'&&!role?.t)||(id==='rasd'&&role?.admin);
+ const guarded=['admin','assign','classes','subjects','grading','logs','backup','admin-rasd'].includes(id)||(id==='reports'&&!role?.t)||(id==='students'&&!role?.t)||(id==='rasd'&&role?.admin);
  if(['dashboard','teachers','manager'].includes(id))adminOK=false;
  if(guarded&&!adminOK&&!mgrOK)return ask('admin',id);
  if(id==='manager'&&!mgrOK)return ask('mgr',id);
  if(id==='admin-rasd'){role={admin:true};options(allSubs,allCls);$('hello').textContent='رصد الإدارة: جميع المواد';render();drawAdminTeacherChoices();(async()=>{if(!await pendingSave)return;const revisionAtRequest=localRevision;const remote=await apiSchool(schoolKey(db.school));if(remote&&revisionAtRequest===localRevision){db=normalizeSchoolDb(remote);drawAdminTeacherChoices()}})();id='rasd'}
- if(id!=='rasd'&&id!=='students')role=null;
+ if(id!=='rasd'&&id!=='students'&&id!=='reports')role=null;
+  $('teacherReportsButton').hidden=!role?.t;
  if(id==='teachers'){role=null;try{sessionStorage.removeItem('activeTeacherId')}catch(e){}adminOK=false;const w=$('who');w.length=0;teachers().forEach((t,i)=>w.add(new Option(t.n,i)));$('tpin').value='';$('tmsg').textContent=teachers().length?'':'لم يُضف معلمون بعد. يضيفهم المسؤول من إدارة البرنامج ← إدارة المعلمين.'}
  if(id==='assign')drawTeachers();
  if(id==='students'){
@@ -5916,7 +5918,7 @@ async function exportSheets(pairs,filename,out,selectedTeacher){const say=t=>{$(
   a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
  }
  say('تم تجهيز ملف Excel وبدء تنزيله.')}catch(e){console.error('Preparatory Excel export failed:',e);say(e?.code==='declined'?'أُلغي التنزيل.':(e?.message&&/Excel|مكتبة/i.test(e.message)?e.message:'تعذر التصدير. '+(e?.message||'حاول مرة أخرى.')))}}
-function selectedReportTeacher(){const index=$('xteacher')?.value??'';return index===''?null:teachers()[+index]||null}
+function selectedReportTeacher(){if(role?.t)return teachers().find(t=>t.id===role.t.id)||role.t;const index=$('xteacher')?.value??'';return index===''?null:teachers()[+index]||null}
 function reportTeacherClasses(t){return [...new Set((Array.isArray(t?.c)?t.c:[]).map(Number))].filter(id=>allCls.includes(id))}
 function reportTeacherSubjects(t,classes){
  const assigned=new Set((Array.isArray(t?.s)?t.s:[]).map(Number)),allowed=new Set();
@@ -5937,6 +5939,7 @@ function refreshReportOptions(reset=false){
  classSelect.disabled=!t||!classes.length;subjectSelect.disabled=!t||!subjects.length;
 }
 function refreshTeacherReport(){
+ const teacherLabel=$('xteacher')?.closest('label');if(teacherLabel)teacherLabel.hidden=!!role?.t;
  const previous=$('xteacher')?.value||'';
  $('xteacher').innerHTML='<option value="">اختر المعلم</option>'+teachers().map((t,i)=>'<option value="'+i+'">'+String(t.n).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</option>').join('');
  if(previous!==''&&teachers()[+previous])$('xteacher').value=previous;
