@@ -4633,7 +4633,7 @@ function summary(){let d=0,all=0;const c=cols();for(let i=0;i<N;i++){const r=inf
  $('count').textContent=(col<0?'اكتمل ':c[col][0]+': ')+d+' من '+N;$('prog').value=d/N;
  $('state').textContent=sheet().sent?'مُرسل للاعتماد (مقفل)':'يُحفظ تلقائياً';return all}
 var role=null;
-function render(){N=names()?.length||0;let s=sheet();let c=cols();
+function render(){if(role?.t)applyTeacherSubjectFilter();N=names()?.length||0;let s=sheet();let c=cols();
  const clearGradesButton=$('clearCurrentClassGrades');
  if(clearGradesButton){clearGradesButton.disabled=!!s.sent;clearGradesButton.title=s.sent?'الكشف مُرسل ومقفل؛ أعد فتحه أولاً.':'حذف درجات المادة المحددة للفصل الحالي فقط.'}
  if(role?.t){
@@ -4738,15 +4738,8 @@ async function clearCurrentClassGrades(){
 }
 $('clearCurrentClassGrades').onclick=clearCurrentClassGrades;
 $('cls').onchange=()=>{
- if(role?.t){
-  const cls=+$('cls').value;
-  if(!role.t.c.includes(cls)){$('cls').value=role.t.c[0];return}
-  const sub=$('sub'),previous=+sub.value;
-  const allowed=subjectsForClass(cls).filter(id=>role.t.s.includes(id));
-  sub.innerHTML='';
-  allowed.forEach(id=>sub.add(new Option(subs[id],id)));
-  if(allowed.includes(previous))sub.value=previous;
- }
+ if(role?.t&&!role.t.c.map(Number).includes(+$('cls').value)){$('cls').value=role.t.c.map(Number)[0];return}
+ if(role?.t)applyTeacherSubjectFilter();
  render();
 };
 $('sub').onchange=()=>render();
@@ -5063,13 +5056,29 @@ $('list').before(fast);
 
 let adminOK=false,want='admin';
 const teachers=()=>db.teachers||[];
+function teacherAssignedSubjectIds(){return new Set((Array.isArray(role?.t?.s)?role.t.s:[]).map(Number).filter(Number.isInteger))}
+function applyTeacherSubjectFilter(){
+ if(!role?.t)return;
+ const select=$('sub');if(!select)return;
+ const keep=String(select.value),assigned=teacherAssignedSubjectIds();
+ const allowed=subjectsForClass(+$('cls').value).filter(id=>assigned.has(Number(id)));
+ select.innerHTML='';
+ allowed.forEach(id=>select.add(new Option(subs[id],id)));
+ if(allowed.some(id=>String(id)===keep))select.value=keep;
+ else if(allowed.length)select.value=String(allowed[0]);
+}
 function options(subIds,clsIds){const c=$('cls'),s=$('sub');c.length=0;s.length=0;
  const allowedClasses=role?.t&&Array.isArray(role.t.c)?[...new Set(role.t.c.map(Number).filter(i=>Number.isInteger(i)&&allCls.includes(i)))]:clsIds.map(Number);
  allowedClasses.forEach(i=>c.add(new Option(classLabel(i),i)));
- const fillSubjects=()=>{const allowed=subjectsForClass(c.value),keep=s.value;s.innerHTML='';allowed.filter(i=>subIds.includes(i)).forEach(i=>s.add(new Option(subs[i],i)));if([...s.options].some(o=>o.value===keep))s.value=keep};
+ const fillSubjects=()=>{
+  if(role?.t){applyTeacherSubjectFilter();return}
+  const allowed=subjectsForClass(c.value),keep=s.value,assigned=new Set((Array.isArray(subIds)?subIds:[]).map(Number));
+  s.innerHTML='';allowed.filter(i=>assigned.has(Number(i))).forEach(i=>s.add(new Option(subs[i],i)));
+  if([...s.options].some(o=>o.value===keep))s.value=keep;
+ };
  fillSubjects();
- c.onchange=()=>{if(role?.t&&!role.t.c.includes(+c.value)){c.value=role.t.c[0];return}fillSubjects();render()};
- s.onchange=()=>{if(role?.t&&!role.t.s.includes(+s.value)){s.value=role.t.s[0];return}render()};
+ c.onchange=()=>{if(role?.t&&!role.t.c.map(Number).includes(+c.value)){c.value=role.t.c.map(Number)[0];return}fillSubjects();render()};
+ s.onchange=()=>{if(role?.t&&!teacherAssignedSubjectIds().has(+s.value)){applyTeacherSubjectFilter();return}render()};
 }
 let allCls=db.school?.level==='إعدادي'?(Array.isArray(db.classIds)?db.classIds.map(Number).filter(Number.isInteger).sort((a,b)=>a-b):[]):(Array.isArray(db.classIds)&&db.classIds.length?db.classIds.map(Number).filter(Number.isInteger).sort((a,b)=>a-b):[1,2,3,4,5,6,7]);db.classIds=[...allCls];
 // حمّل قائمة الفصول من بيانات المدرسة النشطة نفسها عند كل انتقال بين المدارس.
