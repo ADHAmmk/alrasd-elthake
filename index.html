@@ -4236,7 +4236,7 @@ table{max-width:100%}
     <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
     <div class="page-title"><div><h2>رصد درجات الامتحانات</h2><p>الصف الأول الثانوي — درجات الموضوعي والمقالي من 15 درجة لكل منهما.</p></div></div>
     <div class="exam-toolbar">
-      <label>الفصل الدراسي <select id="examClass"></select></label>
+      <strong>الصف الأول الثانوي — جميع الفصول</strong>
       <div class="exam-modes"><button type="button" class="btn gold" id="examObjective">الموضوعي</button><button type="button" class="btn" id="examEssay">المقالي</button></div>
     </div>
     <div class="exam-identity-tools"><button type="button" class="btn" id="examShowNames">إظهار اسم الطالب</button><button type="button" class="btn light" id="examShowCodes">إظهار الرقم السري فقط</button><button type="button" class="btn gold" id="examExportExcel">تصدير Excel</button><span id="examIdentityStatus">طريقة العرض: اسم الطالب</span></div>
@@ -4406,45 +4406,66 @@ table{max-width:100%}
 <script>
  
 let examRasdMode='objective',examIdentityMode='name';
+function examRosterClasses(){
+ const ids=(Array.isArray(allCls)?allCls:[]).filter(id=>classMeta(id).grade==='الأول الثانوي');
+ return ids.length?ids:(Array.isArray(allCls)?allCls:[1]);
+}
 function renderExamRasd(){
- const classSelect=$('examClass'),wrap=$('examRasdTable');if(!classSelect||!wrap||!db.school)return;
- const classIds=new Set();
- Object.keys(db).forEach(key=>{const m=key.match(/^c(\d+)$/);if(m)classIds.add(+m[1]);const n=key.match(/^n(\d+)$/);if(n)classIds.add(+n[1]);});
- Object.keys(db.classMeta||{}).forEach(key=>{if(/^\d+$/.test(key))classIds.add(+key)});
- if(!classIds.size)classIds.add(1);
- const previous=classSelect.value;classSelect.textContent='';
- [...classIds].sort((a,b)=>a-b).forEach(id=>classSelect.add(new Option('فصل '+id+'/1',String(id))));
- if(classIds.has(+previous))classSelect.value=previous;
- const cls=classSelect.value||String([...classIds][0]);
- const namesList=generalNames(cls),subjects=subjectsForClass(cls).filter(id=>allSubs.includes(id));
+ const wrap=$('examRasdTable');if(!wrap||!db.school)return;
+ const classIds=examRosterClasses(),subjects=subjectsForClass(classIds[0]||1).filter(id=>allSubs.includes(id));
  db.examRasd=db.examRasd&&typeof db.examRasd==='object'?db.examRasd:{};
- db.examRasd[cls]=db.examRasd[cls]&&typeof db.examRasd[cls]==='object'?db.examRasd[cls]:{};
- const examClass=db.examRasd[cls];
+ const roster=[];
+ classIds.forEach(cls=>{
+  const namesList=generalNames(String(cls));
+  db.examRasd[String(cls)]=db.examRasd[String(cls)]&&typeof db.examRasd[String(cls)]==='object'?db.examRasd[String(cls)]:{};
+  const records=db.examRasd[String(cls)];
+  namesList.forEach((studentName,index)=>{
+   const key=String(index),record=records[key]&&typeof records[key]==='object'?records[key]:(records[key]={code:'',objective:{},essay:{}});
+   record.objective=record.objective||{};record.essay=record.essay||{};
+   roster.push({cls,index,studentName,record,key});
+  });
+ });
  const table=el('table','exam-table'),thead=el('thead'),hr=el('tr');
- hr.append(el('th','',examIdentityMode==='name'?'اسم الطالب':'الرقم السري')); 
- if(examIdentityMode==='name')hr.append(el('th','','كود الطالب'));
+ hr.append(el('th','',examIdentityMode==='name'?'اسم الطالب':'الرقم السري'));
  subjects.forEach(id=>hr.append(el('th','',subs[id]+' (15)')));
- hr.append(el('th','','المجموع / 15 × المواد'));
+ hr.append(el('th','','المجموع'));
  thead.append(hr);table.append(thead);
  const tbody=el('tbody');
- namesList.forEach((studentName,index)=>{
-  const studentKey=String(index),record=examClass[studentKey]&&typeof examClass[studentKey]==='object'?examClass[studentKey]:(examClass[studentKey]={code:'',objective:{},essay:{}});
-  record.objective=record.objective||{};record.essay=record.essay||{};
-  const tr=el('tr');
-  if(examIdentityMode==='name')tr.append(el('td','',studentName));
-  const codeCell=el('td',''),codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الكود';codeInput.value=record.code||'';codeInput.setAttribute('aria-label','الرقم السري للطالب '+(index+1));codeInput.disabled=!!record.code;
-  codeInput.onchange=()=>{const code=codeInput.value.trim();if(!code)return;const duplicate=Object.keys(examClass).some(key=>key!==studentKey&&examClass[key]?.code===code);if(duplicate){$('examRasdMsg').textContent='هذا الكود مستخدم لطالب آخر في الفصل نفسه.';codeInput.value='';return}record.code=code;save().then(()=>{ $('examRasdMsg').textContent='تم حفظ كود الطالب وتثبيته.';renderExamRasd()})};
-  codeCell.append(codeInput);tr.append(codeCell);
+ roster.forEach((student)=>{
+  const {cls,index,studentName,record,key}=student;
+  const tr=el('tr'),identityCell=el('td','');
+  if(examIdentityMode==='name')identityCell.textContent=studentName;
+  else{
+   const codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=record.code||'';codeInput.setAttribute('aria-label','الرقم السري للطالب '+(index+1));
+   codeInput.disabled=!!record.code;
+   codeInput.onchange=()=>{
+    const code=codeInput.value.trim();if(!code)return;
+    const duplicate=roster.some(other=>other.record!==record&&other.record.code===code);
+    if(duplicate){$('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في الصف الأول الثانوي.';codeInput.value='';return}
+    record.code=code;save();$('examRasdMsg').textContent='تم حفظ الرقم السري على الجهاز، وجارٍ مزامنته.';renderExamRasd();
+   };
+   identityCell.append(codeInput);
+  }
+  tr.append(identityCell);
   const values=examRasdMode==='objective'?record.objective:record.essay;let total=0;
-  subjects.forEach(subjectId=>{const td=el('td',''),input=el('input','exam-grade');input.type='number';input.min='0';input.max='15';input.step='0.5';input.placeholder='0 - 15';input.value=values[subjectId]??'';input.setAttribute('aria-label',subs[subjectId]+' '+(examRasdMode==='objective'?'موضوعي':'مقالي')+' للطالب '+studentName);input.onchange=()=>{const raw=input.value.trim(),value=raw===''?'':Number(raw);if(value!==''&&(!Number.isFinite(value)||value<0||value>15)){input.value=values[subjectId]??'';$('examRasdMsg').textContent='الدرجة يجب أن تكون من 0 إلى 15.';return}if(value==='')delete values[subjectId];else values[subjectId]=value;save().then(()=>{$('examRasdMsg').textContent='تم حفظ الدرجة.';renderExamRasd()})};if(input.value!=='')total+=Number(input.value)||0;td.append(input);tr.append(td)});
+  subjects.forEach(subjectId=>{
+   const td=el('td',''),input=el('input','exam-grade');input.type='number';input.min='0';input.max='15';input.step='0.5';input.placeholder='0 - 15';input.value=values[subjectId]??'';
+   input.setAttribute('aria-label',subs[subjectId]+' '+(examRasdMode==='objective'?'موضوعي':'مقالي')+' للطالب '+studentName);
+   input.onchange=()=>{
+    const raw=input.value.trim(),value=raw===''?'':Number(raw);
+    if(value!==''&&(!Number.isFinite(value)||value<0||value>15)){input.value=values[subjectId]??'';$('examRasdMsg').textContent='الدرجة يجب أن تكون من 0 إلى 15.';return}
+    if(value==='')delete values[subjectId];else values[subjectId]=value;
+    save();$('examRasdMsg').textContent='تم حفظ الدرجة على الجهاز، وجارٍ مزامنتها.';renderExamRasd();
+   };
+   if(input.value!=='')total+=Number(input.value)||0;td.append(input);tr.append(td);
+  });
   tr.append(el('td','',String(Math.round(total*100)/100)));tbody.append(tr);
  });
- if(!namesList.length){const tr=el('tr');tr.append(el('td','','لا توجد أسماء طلاب في هذا الفصل. أضف الأسماء من قسم الطلاب أولاً.'));tbody.append(tr)}
+ if(!roster.length){const tr=el('tr');tr.append(el('td','','لا توجد أسماء طلاب في الصف الأول الثانوي. أضف أسماء الطلاب أولاً من إدارة الطلاب.'));tbody.append(tr)}
  table.append(tbody);wrap.textContent='';wrap.append(table);
  $('examObjective').classList.toggle('active',examRasdMode==='objective');$('examEssay').classList.toggle('active',examRasdMode==='essay');
  $('examIdentityStatus').textContent='طريقة العرض: '+(examIdentityMode==='name'?'اسم الطالب فقط':'الرقم السري فقط');
 }
-
 function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
  const page=document.getElementById(id); if(page) page.classList.add('active');
@@ -4462,32 +4483,35 @@ $('examObjective').onclick=()=>{examRasdMode='objective';renderExamRasd()};
 $('examEssay').onclick=()=>{examRasdMode='essay';renderExamRasd()};
 $('examShowNames').onclick=()=>{examIdentityMode='name';renderExamRasd()};
 $('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};
-$('examClass').onchange=renderExamRasd;
+
 $('examExportExcel').onclick=async()=>{
  const say=message=>{$('examRasdMsg').textContent=message};
  try{
   if(typeof ExcelJS==='undefined')throw new Error('مكتبة Excel غير محملة. تحقق من الاتصال بالإنترنت.');
-  await save();
-  const cls=$('examClass').value||'1',namesList=generalNames(cls),examClass=db.examRasd?.[cls]||{},subjects=subjectsForClass(cls).filter(id=>allSubs.includes(id));
+  const classIds=examRosterClasses(),subjects=subjectsForClass(classIds[0]||1).filter(id=>allSubs.includes(id));
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('رصد الامتحان',{views:[{rightToLeft:true}]});
   const title=examRasdMode==='objective'?'رصد درجات الموضوعي':'رصد درجات المقالي';
-  const heads=[examIdentityMode==='name'?'اسم الطالب':'الرقم السري',...(examIdentityMode==='name'?['الرقم السري']:[]),...subjects.map(id=>subs[id]+' (15)'),'المجموع'];
-  ws.columns=heads.map((_,i)=>({width:i===0?32:i===1&&examIdentityMode==='name'?18:15}));
-  const top=ws.addRow([((db.school?.sch||'')+' — '+title+' — الصف الأول الثانوي — فصل '+cls+'/1')]);
+  const heads=[examIdentityMode==='name'?'اسم الطالب':'الرقم السري',...subjects.map(id=>subs[id]+' (15)'),'المجموع'];
+  ws.columns=heads.map((_,i)=>({width:i===0?32:15}));
+  const top=ws.addRow([((db.school?.sch||'')+' — '+title+' — الصف الأول الثانوي — جميع الفصول')]);
   ws.mergeCells(1,1,1,heads.length);top.getCell(1).font={bold:true,size:14};top.getCell(1).alignment={horizontal:'center',vertical:'middle'};top.height=28;
   const hr=ws.addRow(heads);hr.eachCell(cell=>{cell.font={bold:true};cell.alignment={horizontal:'center',vertical:'middle',wrapText:true};cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8EEF6'}};cell.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}}});
-  namesList.forEach((studentName,index)=>{
-   const record=examClass[String(index)]||{},grades=examRasdMode==='objective'?(record.objective||{}):(record.essay||{});
-   const row=[examIdentityMode==='name'?studentName:(record.code||'')];if(examIdentityMode==='name')row.push(record.code||'');
-   let total=0;subjects.forEach(id=>{const value=grades[id]??'';row.push(value);if(value!=='')total+=Number(value)||0});row.push(total);
-   const added=ws.addRow(row);added.eachCell((cell,col)=>{cell.alignment={horizontal:col===1?'right':'center',vertical:'middle'};cell.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}}});
+  let count=0;
+  classIds.forEach(cls=>{
+   const namesList=generalNames(String(cls)),records=db.examRasd?.[String(cls)]||{};
+   namesList.forEach((studentName,index)=>{
+    const record=records[String(index)]||{},grades=examRasdMode==='objective'?(record.objective||{}):(record.essay||{});
+    const row=[examIdentityMode==='name'?studentName:(record.code||'')];let total=0;
+    subjects.forEach(id=>{const value=grades[id]??'';row.push(value);if(value!=='')total+=Number(value)||0});row.push(total);
+    const added=ws.addRow(row);added.eachCell((cell,col)=>{cell.alignment={horizontal:col===1&&examIdentityMode==='name'?'right':'center',vertical:'middle'};cell.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}}});count++;
+   });
   });
   ws.views=[{rightToLeft:true}];ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
   const data=new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  const filename='رصد '+(examRasdMode==='objective'?'الموضوعي':'المقالي')+' - فصل '+cls+'.xlsx';
+  const filename='رصد '+(examRasdMode==='objective'?'الموضوعي':'المقالي')+' - الصف الأول الثانوي.xlsx';
   if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw new Error('التنزيل غير متاح هنا.');await d.save({filename,data})}
   else{const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-  say('تم تصدير كشف Excel بنجاح.');
+  say('تم تصدير كشف Excel لجميع طلاب الصف الأول الثانوي ('+count+' طالب).');
  }catch(error){say(error?.message||'تعذر تصدير ملف Excel. حاول مرة أخرى.');}
 };
 
@@ -4648,7 +4672,16 @@ try{
 if(db.ver!==2){Object.keys(db).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete db[k]});db.ver=2}
 Object.keys(db).forEach(k=>{const m=k.match(/^\d+-(\d+)$/),s=db[k];if(!m||!s.a)return;const n=db['c'+m[1]]?.length||(+m[1]>8?2:4);Object.keys(s.a).forEach(i=>{if(s.a[i])s.g[i]=Array(n).fill('غ')});s.a={}});
 let localRevision=0;
-let pendingSave=Promise.resolve(true);
+let pendingSave=Promise.resolve(true),saveTimer=null,saveInFlight=false,queuedSchoolSave=null,saveWaiters=[];
+const flushSchoolSave=async()=>{
+ if(saveInFlight||!queuedSchoolSave)return;
+ clearTimeout(saveTimer);saveTimer=null;
+ const task=queuedSchoolSave;queuedSchoolSave=null;saveInFlight=true;
+ let ok=false;try{ok=await apiSaveSchool(task.id,task.snapshot)}catch(e){ok=false}
+ saveInFlight=false;
+ if(queuedSchoolSave){saveTimer=setTimeout(flushSchoolSave,60);return}
+ const waiters=saveWaiters.splice(0);waiters.forEach(resolve=>resolve(ok));
+};
 const save=()=>{
  if(!db.school)return Promise.resolve(false);
  const id=schoolKey(db.school);
@@ -4667,9 +4700,13 @@ const save=()=>{
   setSyncStatus('تعذر حفظ البيانات على هذا الجهاز. تحقق من مساحة التخزين في المتصفح.');
   return Promise.resolve(false);
  }
- const write=()=>apiSaveSchool(id,snapshot);
- pendingSave=pendingSave.then(write,write);
- return pendingSave;
+ queuedSchoolSave={id,snapshot};
+ if(!saveWaiters.length)pendingSave=new Promise(resolve=>saveWaiters.push(resolve));
+ else saveWaiters.push(()=>{});
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(flushSchoolSave,350);
+ // حفظ الجهاز فوري؛ مزامنة الخادم تتم في الخلفية بعد توقف الكتابة لجزء من الثانية.
+ return Promise.resolve(true);
 };
 const baseCols=s=>db['c'+s]||(s>8&&!JUNIOR_EXTRA_SUBJECTS.includes(subs[s])?[['أعمال السنة',70],['امتحان عملي',30]]:[['تقييم',15],['كراسة',15],['سلوك',10],['اختبار',30]]);
 const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s).reduce((a,x)=>a+x[1],0)]]:baseCols(+s);
