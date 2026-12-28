@@ -4449,7 +4449,7 @@ function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
  const page=document.getElementById(id); if(page) page.classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- const labels={dashboard:'الرئيسية',admin:'إدارة البرنامج',teachers:'المعلمين',manager:'متابعة مدير المدرسة',classes:'الفصول الدراسية',subjects:'المواد الدراسية',students:'الطلاب',assign:'توزيع المواد',grading:'إعدادات الرصد',reports:'التقارير والتصدير',logs:'سجل العمليات',rasd:'رصد الدرجات',gate:'تسجيل الدخول',chg:'تغيير الرمز السري'};
+ const labels={dashboard:'الرئيسية',admin:'إدارة البرنامج',teachers:'المعلمين',manager:'متابعة مدير المدرسة',classes:'الفصول الدراسية',subjects:'المواد الدراسية',students:'الطلاب',assign:'توزيع المواد',grading:'إعدادات الرصد',reports:'التقارير والتصدير',logs:'سجل العمليات',examRasd:'رصد درجات الامتحانات',rasd:'رصد الدرجات',gate:'تسجيل الدخول',chg:'تغيير الرمز السري'};
  document.getElementById('crumb').textContent=labels[id]||'الرئيسية';
  if(id==='dashboard'&&typeof updateDashboardMetrics==='function')updateDashboardMetrics(); if(id==='classes')drawClassTools(); if(id==='subjects')drawSchoolSubjects(); if(id==='examRasd')renderExamRasd();
  closeMenu(); keys.hidden=true; document.body.classList.remove('pad');
