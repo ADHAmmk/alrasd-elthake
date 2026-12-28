@@ -3669,7 +3669,7 @@ progress{transition:all .5s}
 .exam-table{width:100%;min-width:720px;border-collapse:collapse;text-align:center}
 .exam-table th,.exam-table td{border:1px solid #b9c5d5;padding:9px 8px;white-space:nowrap}
 .exam-table th{background:#e7edf5;color:var(--navy-900);font-weight:900}
-.exam-table td:first-child{font-weight:800;text-align:right;min-width:190px}
+.exam-table td:first-child{font-weight:800;text-align:right;min-width:190px}.exam-table td.exam-serial{min-width:42px;width:42px;text-align:center;padding:5px 3px}
 .exam-table input{width:92px;max-width:100%;padding:8px;border:1px solid var(--line-strong);border-radius:8px;text-align:center;font:inherit}
 .exam-table input:disabled{background:#f3f6fa;color:var(--ink);opacity:1}
 .exam-table .exam-code{min-width:140px}
@@ -4241,7 +4241,7 @@ table{max-width:100%}
     </div>
     <div class="exam-identity-tools"><button type="button" class="btn" id="examShowNames">إظهار اسم الطالب</button><button type="button" class="btn light" id="examShowCodes">إدخال الرقم السري</button><button type="button" class="btn light" id="examShowStudentsByCode">عرض الطلبة بالرقم السري</button><button type="button" class="btn gold" id="examExportExcel">تصدير Excel</button><span id="examIdentityStatus">طريقة العرض: اسم الطالب</span></div>
     <div id="examRasdTable" class="exam-table-wrap"></div>
-    <p class="hint-line">كود الطالب يُحفظ عند إدخاله لأول مرة ولا يمكن تغييره من شاشة الرصد. كل من الموضوعي والمقالي من 15 درجة، والحفظ تلقائي.</p>
+    <p class="hint-line">يمكن تغيير الرقم السري من زر «تغيير الرقم السري» بجوار الطالب في عرض الطلبة بالرقم السري. كل من الموضوعي والمقالي من 15 درجة، والحفظ تلقائي.</p>
     <div id="examRasdMsg" role="status"></div>
   </section>
 
@@ -4427,7 +4427,7 @@ function renderExamRasd(){
  });
  const codeDisplay=examIdentityMode==='codeDisplay';
  const table=el('table','exam-table'),thead=el('thead'),hr=el('tr');
- if(codeDisplay){hr.append(el('th','','م'));hr.append(el('th','','اسم الطالب'));hr.append(el('th','','الرقم السري'))}
+ if(codeDisplay){hr.append(el('th','','م'));hr.append(el('th','','اسم الطالب'));hr.append(el('th','','الرقم السري'));hr.append(el('th','','تعديل'))}
  else hr.append(el('th','',examIdentityMode==='name'?'اسم الطالب':'الرقم السري'));
  subjects.forEach(id=>hr.append(el('th','',subs[id]+' (15)')));
  hr.append(el('th','','المجموع'));
@@ -4437,9 +4437,21 @@ function renderExamRasd(){
   const {cls,index,studentName,record,key}=student;
   const tr=el('tr'),identityCell=el('td','');
   if(codeDisplay){
-   tr.append(el('td','',String(serial+1)));
+   tr.append(el('td','exam-serial',String(serial+1)));
    tr.append(el('td','',studentName));
    tr.append(el('td','',record.code||'لم يُسجل بعد'));
+   const editCell=el('td',''),editCode=el('button','btn light','تغيير الرقم السري');
+   editCode.type='button';
+   editCode.onclick=()=>{
+    const entered=window.prompt('أدخل الرقم السري الجديد للطالب: '+studentName,record.code||'');
+    if(entered===null)return;
+    const code=entered.trim();
+    if(!code){$('examRasdMsg').textContent='الرقم السري لا يمكن أن يكون فارغًا.';return}
+    const duplicate=roster.some(other=>other.record!==record&&other.record.code===code);
+    if(duplicate){$('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في الصف الأول الثانوي.';return}
+    record.code=code;save();$('examRasdMsg').textContent='تم تغيير الرقم السري وحفظه، وجارٍ مزامنته.';renderExamRasd();
+   };
+   editCell.append(editCode);tr.append(editCell);
   }else{
    if(examIdentityMode==='name')identityCell.textContent=studentName;
    else{
