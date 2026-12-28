@@ -4483,7 +4483,8 @@ const $=id=>document.getElementById(id);
 $('examObjective').onclick=()=>{examRasdMode='objective';renderExamRasd()};
 $('examEssay').onclick=()=>{examRasdMode='essay';renderExamRasd()};
 $('examShowNames').onclick=()=>{examIdentityMode='name';renderExamRasd()};
-$('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};\n$('examShowStudentsByCode').onclick=()=>{examIdentityMode='codeDisplay';renderExamRasd()};
+$('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};
+$('examShowStudentsByCode').onclick=()=>{examIdentityMode='codeDisplay';renderExamRasd()};
 
 $('examExportExcel').onclick=async()=>{
  const say=message=>{$('examRasdMsg').textContent=message};
