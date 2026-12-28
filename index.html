@@ -4451,7 +4451,8 @@ function renderExamRasd(){
   const values=examRasdMode==='objective'?record.objective:record.essay;let total=0;
   subjects.forEach(subjectId=>{
    const td=el('td',''),input=el('input','exam-grade');input.type='number';input.min='0';input.max='15';input.step='0.5';input.placeholder='0 - 15';input.value=values[subjectId]??'';
-   input.setAttribute('aria-label',subs[subjectId]+' '+(examRasdMode==='objective'?'موضوعي':'مقالي')+' للطالب '+studentName);\n   input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();const fields=[...wrap.querySelectorAll('input.exam-grade')],at=fields.indexOf(input);if(at>=0&&fields[at+1]){fields[at+1].focus();fields[at+1].select()}else if(fields.length){fields[0].focus();fields[0].select()}}});
+   input.setAttribute('aria-label',subs[subjectId]+' '+(examRasdMode==='objective'?'موضوعي':'مقالي')+' للطالب '+studentName);
+   input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();const fields=[...wrap.querySelectorAll('input.exam-grade')],at=fields.indexOf(input);if(at>=0&&fields[at+1]){fields[at+1].focus();fields[at+1].select()}else if(fields.length){fields[0].focus();fields[0].select()}}});
    input.onchange=()=>{
     const raw=input.value.trim(),value=raw===''?'':Number(raw);
     if(value!==''&&(!Number.isFinite(value)||value<0||value>15)){input.value=values[subjectId]??'';$('examRasdMsg').textContent='الدرجة يجب أن تكون من 0 إلى 15.';return}
