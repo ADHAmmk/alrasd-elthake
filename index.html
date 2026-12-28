@@ -4488,7 +4488,7 @@ function renderExamRasd(){
    if(examIdentityMode==='name')identityCell.textContent=studentName;
    else{
     const subjectCodeKey=String(examSelectedSubject),previousCode=record.subjectCodes[subjectCodeKey]||'';
-    codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=previousCode;codeInput.setAttribute('aria-label','الرقم السري لمادة '+subs[examSelectedSubject]+' للطالب '+(serial+1));
+    const codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=previousCode;codeInput.setAttribute('aria-label','الرقم السري لمادة '+subs[examSelectedSubject]+' للطالب '+(serial+1));
     codeInput.oninput=()=>{
      const code=codeInput.value;
      if(code.trim())record.subjectCodes[subjectCodeKey]=code;
