@@ -4447,7 +4447,11 @@ function renderExamRasd(){
   db.examRasd[String(cls)]=db.examRasd[String(cls)]&&typeof db.examRasd[String(cls)]==='object'?db.examRasd[String(cls)]:{};
   const records=db.examRasd[String(cls)];
   namesList.forEach((studentName,index)=>{
-   const key=String(index),record=records[key]&&typeof records[key]==='object'?records[key]:(records[key]={code:'',objective:{},essay:{}});
+   const key=String(index),record=records[key]&&typeof records[key]==='object'?records[key]:(records[key]={subjectCodes:{},objective:{},essay:{}});
+   record.subjectCodes=record.subjectCodes&&typeof record.subjectCodes==='object'?record.subjectCodes:{};
+   // ترحيل الأكواد القديمة إلى أول مادة فقط حتى لا يصبح الكود مشتركًا بين المواد.
+   if(record.code&&!Object.keys(record.subjectCodes).length&&subjects.length)record.subjectCodes[String(subjects[0])]=String(record.code);
+   if(Object.prototype.hasOwnProperty.call(record,'code'))delete record.code;
    record.objective=record.objective||{};record.essay=record.essay||{};
    roster.push({cls,index,studentName,record,key});
   });
@@ -4466,29 +4470,43 @@ function renderExamRasd(){
   if(codeDisplay){
    tr.append(el('td','exam-serial',String(serial+1)));
    tr.append(el('td','',studentName));
-   tr.append(el('td','',record.code||'لم يُسجل بعد'));
+   const currentCode=record.subjectCodes[String(examSelectedSubject)]||'';
+   tr.append(el('td','',currentCode||'لم يُسجل بعد'));
    const editCell=el('td',''),editCode=el('button','btn light','تغيير الرقم السري');
    editCode.type='button';
    editCode.onclick=()=>{
-    const entered=window.prompt('أدخل الرقم السري الجديد للطالب: '+studentName,record.code||'');
+    const entered=window.prompt('أدخل الرقم السري لمادة '+subs[examSelectedSubject]+' للطالب: '+studentName,currentCode);
     if(entered===null)return;
     const code=entered.trim();
     if(!code){$('examRasdMsg').textContent='الرقم السري لا يمكن أن يكون فارغًا.';return}
-    const duplicate=roster.some(other=>other.record!==record&&other.record.code===code);
-    if(duplicate){$('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في الصف الأول الثانوي.';return}
-    record.code=code;save();$('examRasdMsg').textContent='تم تغيير الرقم السري وحفظه، وجارٍ مزامنته.';renderExamRasd();
+    const duplicate=roster.some(other=>other.record!==record&&(other.record.subjectCodes?.[String(examSelectedSubject)]||'')===code);
+    if(duplicate){$('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في مادة '+subs[examSelectedSubject]+'.';return}
+    record.subjectCodes[String(examSelectedSubject)]=code;save();$('examRasdMsg').textContent='تم حفظ الرقم السري لمادة '+subs[examSelectedSubject]+'.';renderExamRasd();
    };
    editCell.append(editCode);tr.append(editCell);
   }else{
    if(examIdentityMode==='name')identityCell.textContent=studentName;
    else{
-    const codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=record.code||'';codeInput.setAttribute('aria-label','الرقم السري للطالب '+(serial+1));
-    codeInput.disabled=!!record.code;
+    const subjectCodeKey=String(examSelectedSubject),previousCode=record.subjectCodes[subjectCodeKey]||'';
+    codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=previousCode;codeInput.setAttribute('aria-label','الرقم السري لمادة '+subs[examSelectedSubject]+' للطالب '+(serial+1));
+    codeInput.oninput=()=>{
+     const code=codeInput.value;
+     if(code.trim())record.subjectCodes[subjectCodeKey]=code;
+     else delete record.subjectCodes[subjectCodeKey];
+     save();
+     $('examRasdMsg').textContent='جارٍ حفظ الرقم السري لمادة '+subs[examSelectedSubject]+'...';
+    };
     codeInput.onchange=()=>{
-     const code=codeInput.value.trim();if(!code)return;
-     const duplicate=roster.some(other=>other.record!==record&&other.record.code===code);
-     if(duplicate){$('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في الصف الأول الثانوي.';codeInput.value='';return}
-     record.code=code;save();$('examRasdMsg').textContent='تم حفظ الرقم السري على الجهاز، وجارٍ مزامنته.';renderExamRasd();
+     const code=codeInput.value.trim();
+     if(!code){$('examRasdMsg').textContent='لم يتم إدخال رقم سري.';return}
+     const duplicate=roster.some(other=>other.record!==record&&(other.record.subjectCodes?.[subjectCodeKey]||'')===code);
+     if(duplicate){
+      if(previousCode)record.subjectCodes[subjectCodeKey]=previousCode;else delete record.subjectCodes[subjectCodeKey];
+      codeInput.value=previousCode;save();
+      $('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في مادة '+subs[examSelectedSubject]+'.';return;
+     }
+     record.subjectCodes[subjectCodeKey]=code;save();
+     $('examRasdMsg').textContent='تم حفظ الرقم السري لمادة '+subs[examSelectedSubject]+' بنجاح، ولن يختفي عند الانتقال من الخانة.';
     };
     identityCell.append(codeInput);
    }
@@ -4551,7 +4569,8 @@ $('examExportExcel').onclick=async()=>{
    const namesList=generalNames(String(cls)),records=db.examRasd?.[String(cls)]||{};
    namesList.forEach((studentName,index)=>{
     const record=records[String(index)]||{},grades=examRasdMode==='objective'?(record.objective||{}):(record.essay||{});
-    const row=codeDisplay?[count+1,studentName,record.code||'']: [examIdentityMode==='name'?studentName:(record.code||'')];let total=0;
+    const subjectCode=record.subjectCodes?.[String(examSelectedSubject)]||'';
+    const row=codeDisplay?[count+1,studentName,subjectCode]: [examIdentityMode==='name'?studentName:subjectCode];let total=0;
     subjects.forEach(id=>{const value=grades[id]??'';row.push(value);if(value!=='')total+=Number(value)||0});row.push(total);
     const added=ws.addRow(row);added.eachCell((cell,col)=>{cell.alignment={horizontal:col===1&&examIdentityMode==='name'?'right':'center',vertical:'middle'};cell.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}}});count++;
    });
