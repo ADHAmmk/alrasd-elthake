@@ -4239,7 +4239,7 @@ table{max-width:100%}
       <strong>الصف الأول الثانوي — جميع الفصول</strong>
       <div class="exam-modes"><button type="button" class="btn gold" id="examObjective">الموضوعي</button><button type="button" class="btn" id="examEssay">المقالي</button></div>
     </div>
-    <div class="exam-identity-tools"><button type="button" class="btn" id="examShowNames">إظهار اسم الطالب</button><button type="button" class="btn light" id="examShowCodes">إظهار الرقم السري فقط</button><button type="button" class="btn gold" id="examExportExcel">تصدير Excel</button><span id="examIdentityStatus">طريقة العرض: اسم الطالب</span></div>
+    <div class="exam-identity-tools"><button type="button" class="btn" id="examShowNames">إظهار اسم الطالب</button><button type="button" class="btn light" id="examShowCodes">إدخال الرقم السري</button><button type="button" class="btn light" id="examShowStudentsByCode">عرض الطلبة بالرقم السري</button><button type="button" class="btn gold" id="examExportExcel">تصدير Excel</button><span id="examIdentityStatus">طريقة العرض: اسم الطالب</span></div>
     <div id="examRasdTable" class="exam-table-wrap"></div>
     <p class="hint-line">كود الطالب يُحفظ عند إدخاله لأول مرة ولا يمكن تغييره من شاشة الرصد. كل من الموضوعي والمقالي من 15 درجة، والحفظ تلقائي.</p>
     <div id="examRasdMsg" role="status"></div>
@@ -4435,6 +4435,7 @@ function renderExamRasd(){
   const {cls,index,studentName,record,key}=student;
   const tr=el('tr'),identityCell=el('td','');
   if(examIdentityMode==='name')identityCell.textContent=studentName;
+  else if(examIdentityMode==='codeDisplay')identityCell.textContent=record.code||'لم يُسجل بعد';
   else{
    const codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=record.code||'';codeInput.setAttribute('aria-label','الرقم السري للطالب '+(index+1));
    codeInput.disabled=!!record.code;
@@ -4450,12 +4451,12 @@ function renderExamRasd(){
   const values=examRasdMode==='objective'?record.objective:record.essay;let total=0;
   subjects.forEach(subjectId=>{
    const td=el('td',''),input=el('input','exam-grade');input.type='number';input.min='0';input.max='15';input.step='0.5';input.placeholder='0 - 15';input.value=values[subjectId]??'';
-   input.setAttribute('aria-label',subs[subjectId]+' '+(examRasdMode==='objective'?'موضوعي':'مقالي')+' للطالب '+studentName);
+   input.setAttribute('aria-label',subs[subjectId]+' '+(examRasdMode==='objective'?'موضوعي':'مقالي')+' للطالب '+studentName);\n   input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();const fields=[...wrap.querySelectorAll('input.exam-grade')],at=fields.indexOf(input);if(at>=0&&fields[at+1]){fields[at+1].focus();fields[at+1].select()}else if(fields.length){fields[0].focus();fields[0].select()}}});
    input.onchange=()=>{
     const raw=input.value.trim(),value=raw===''?'':Number(raw);
     if(value!==''&&(!Number.isFinite(value)||value<0||value>15)){input.value=values[subjectId]??'';$('examRasdMsg').textContent='الدرجة يجب أن تكون من 0 إلى 15.';return}
     if(value==='')delete values[subjectId];else values[subjectId]=value;
-    save();$('examRasdMsg').textContent='تم حفظ الدرجة على الجهاز، وجارٍ مزامنتها.';renderExamRasd();
+    save();$('examRasdMsg').textContent='تم حفظ الدرجة على الجهاز، وجارٍ مزامنتها.';
    };
    if(input.value!=='')total+=Number(input.value)||0;td.append(input);tr.append(td);
   });
@@ -4464,7 +4465,7 @@ function renderExamRasd(){
  if(!roster.length){const tr=el('tr');tr.append(el('td','','لا توجد أسماء طلاب في الصف الأول الثانوي. أضف أسماء الطلاب أولاً من إدارة الطلاب.'));tbody.append(tr)}
  table.append(tbody);wrap.textContent='';wrap.append(table);
  $('examObjective').classList.toggle('active',examRasdMode==='objective');$('examEssay').classList.toggle('active',examRasdMode==='essay');
- $('examIdentityStatus').textContent='طريقة العرض: '+(examIdentityMode==='name'?'اسم الطالب فقط':'الرقم السري فقط');
+ $('examIdentityStatus').textContent='طريقة العرض: '+(examIdentityMode==='name'?'اسم الطالب فقط':examIdentityMode==='codeDisplay'?'عرض الطلاب بالرقم السري':'إدخال الرقم السري');
 }
 function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
@@ -4482,7 +4483,7 @@ const $=id=>document.getElementById(id);
 $('examObjective').onclick=()=>{examRasdMode='objective';renderExamRasd()};
 $('examEssay').onclick=()=>{examRasdMode='essay';renderExamRasd()};
 $('examShowNames').onclick=()=>{examIdentityMode='name';renderExamRasd()};
-$('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};
+$('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};\n$('examShowStudentsByCode').onclick=()=>{examIdentityMode='codeDisplay';renderExamRasd()};
 
 $('examExportExcel').onclick=async()=>{
  const say=message=>{$('examRasdMsg').textContent=message};
