@@ -4425,29 +4425,36 @@ function renderExamRasd(){
    roster.push({cls,index,studentName,record,key});
   });
  });
+ const codeDisplay=examIdentityMode==='codeDisplay';
  const table=el('table','exam-table'),thead=el('thead'),hr=el('tr');
- hr.append(el('th','',examIdentityMode==='name'?'اسم الطالب':'الرقم السري'));
+ if(codeDisplay){hr.append(el('th','','م'));hr.append(el('th','','اسم الطالب'));hr.append(el('th','','الرقم السري'))}
+ else hr.append(el('th','',examIdentityMode==='name'?'اسم الطالب':'الرقم السري'));
  subjects.forEach(id=>hr.append(el('th','',subs[id]+' (15)')));
  hr.append(el('th','','المجموع'));
  thead.append(hr);table.append(thead);
  const tbody=el('tbody');
- roster.forEach((student)=>{
+ roster.forEach((student,serial)=>{
   const {cls,index,studentName,record,key}=student;
   const tr=el('tr'),identityCell=el('td','');
-  if(examIdentityMode==='name')identityCell.textContent=studentName;
-  else if(examIdentityMode==='codeDisplay')identityCell.textContent=record.code||'لم يُسجل بعد';
-  else{
-   const codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=record.code||'';codeInput.setAttribute('aria-label','الرقم السري للطالب '+(index+1));
-   codeInput.disabled=!!record.code;
-   codeInput.onchange=()=>{
-    const code=codeInput.value.trim();if(!code)return;
-    const duplicate=roster.some(other=>other.record!==record&&other.record.code===code);
-    if(duplicate){$('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في الصف الأول الثانوي.';codeInput.value='';return}
-    record.code=code;save();$('examRasdMsg').textContent='تم حفظ الرقم السري على الجهاز، وجارٍ مزامنته.';renderExamRasd();
-   };
-   identityCell.append(codeInput);
+  if(codeDisplay){
+   tr.append(el('td','',String(serial+1)));
+   tr.append(el('td','',studentName));
+   tr.append(el('td','',record.code||'لم يُسجل بعد'));
+  }else{
+   if(examIdentityMode==='name')identityCell.textContent=studentName;
+   else{
+    const codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الرقم السري';codeInput.value=record.code||'';codeInput.setAttribute('aria-label','الرقم السري للطالب '+(serial+1));
+    codeInput.disabled=!!record.code;
+    codeInput.onchange=()=>{
+     const code=codeInput.value.trim();if(!code)return;
+     const duplicate=roster.some(other=>other.record!==record&&other.record.code===code);
+     if(duplicate){$('examRasdMsg').textContent='هذا الرقم السري مستخدم لطالب آخر في الصف الأول الثانوي.';codeInput.value='';return}
+     record.code=code;save();$('examRasdMsg').textContent='تم حفظ الرقم السري على الجهاز، وجارٍ مزامنته.';renderExamRasd();
+    };
+    identityCell.append(codeInput);
+   }
+   tr.append(identityCell);
   }
-  tr.append(identityCell);
   const values=examRasdMode==='objective'?record.objective:record.essay;let total=0;
   subjects.forEach(subjectId=>{
    const td=el('td',''),input=el('input','exam-grade');input.type='number';input.min='0';input.max='15';input.step='0.5';input.placeholder='0 - 15';input.value=values[subjectId]??'';
@@ -4457,7 +4464,7 @@ function renderExamRasd(){
     const raw=input.value.trim(),value=raw===''?'':Number(raw);
     if(value!==''&&(!Number.isFinite(value)||value<0||value>15)){input.value=values[subjectId]??'';$('examRasdMsg').textContent='الدرجة يجب أن تكون من 0 إلى 15.';return}
     if(value==='')delete values[subjectId];else values[subjectId]=value;
-    save();$('examRasdMsg').textContent='تم حفظ الدرجة على الجهاز، وجارٍ مزامنتها.';
+    save();$('examRasdMsg').textContent='تم حفظ الدرجة على الجهاز، وجارٍ مزامنته.';
    };
    if(input.value!=='')total+=Number(input.value)||0;td.append(input);tr.append(td);
   });
@@ -4466,7 +4473,7 @@ function renderExamRasd(){
  if(!roster.length){const tr=el('tr');tr.append(el('td','','لا توجد أسماء طلاب في الصف الأول الثانوي. أضف أسماء الطلاب أولاً من إدارة الطلاب.'));tbody.append(tr)}
  table.append(tbody);wrap.textContent='';wrap.append(table);
  $('examObjective').classList.toggle('active',examRasdMode==='objective');$('examEssay').classList.toggle('active',examRasdMode==='essay');
- $('examIdentityStatus').textContent='طريقة العرض: '+(examIdentityMode==='name'?'اسم الطالب فقط':examIdentityMode==='codeDisplay'?'عرض الطلاب بالرقم السري':'إدخال الرقم السري');
+ $('examIdentityStatus').textContent='طريقة العرض: '+(examIdentityMode==='name'?'اسم الطالب فقط':examIdentityMode==='codeDisplay'?'أسماء الطلاب مرتبة مع الأرقام السرية':'إدخال الرقم السري');
 }
 function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
@@ -4494,7 +4501,7 @@ $('examExportExcel').onclick=async()=>{
   const classIds=examRosterClasses(),subjects=subjectsForClass(classIds[0]||1).filter(id=>allSubs.includes(id));
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('رصد الامتحان',{views:[{rightToLeft:true}]});
   const title=examRasdMode==='objective'?'رصد درجات الموضوعي':'رصد درجات المقالي';
-  const heads=[examIdentityMode==='name'?'اسم الطالب':'الرقم السري',...subjects.map(id=>subs[id]+' (15)'),'المجموع'];
+  const codeDisplay=examIdentityMode==='codeDisplay';\n  const heads=codeDisplay?['م','اسم الطالب','الرقم السري',...subjects.map(id=>subs[id]+' (15)'),'المجموع']:[examIdentityMode==='name'?'اسم الطالب':'الرقم السري',...subjects.map(id=>subs[id]+' (15)'),'المجموع'];
   ws.columns=heads.map((_,i)=>({width:i===0?32:15}));
   const top=ws.addRow([((db.school?.sch||'')+' — '+title+' — الصف الأول الثانوي — جميع الفصول')]);
   ws.mergeCells(1,1,1,heads.length);top.getCell(1).font={bold:true,size:14};top.getCell(1).alignment={horizontal:'center',vertical:'middle'};top.height=28;
@@ -4504,7 +4511,7 @@ $('examExportExcel').onclick=async()=>{
    const namesList=generalNames(String(cls)),records=db.examRasd?.[String(cls)]||{};
    namesList.forEach((studentName,index)=>{
     const record=records[String(index)]||{},grades=examRasdMode==='objective'?(record.objective||{}):(record.essay||{});
-    const row=[examIdentityMode==='name'?studentName:(record.code||'')];let total=0;
+    const row=codeDisplay?[count+1,studentName,record.code||'']: [examIdentityMode==='name'?studentName:(record.code||'')];let total=0;
     subjects.forEach(id=>{const value=grades[id]??'';row.push(value);if(value!=='')total+=Number(value)||0});row.push(total);
     const added=ws.addRow(row);added.eachCell((cell,col)=>{cell.alignment={horizontal:col===1&&examIdentityMode==='name'?'right':'center',vertical:'middle'};cell.border={top:{style:'thin'},bottom:{style:'thin'},left:{style:'thin'},right:{style:'thin'}}});count++;
    });
