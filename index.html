@@ -4444,11 +4444,6 @@ function renderExamRasd(){
  $('examObjective').classList.toggle('active',examRasdMode==='objective');$('examEssay').classList.toggle('active',examRasdMode==='essay');
  $('examIdentityStatus').textContent='طريقة العرض: '+(examIdentityMode==='name'?'اسم الطالب فقط':'الرقم السري فقط');
 }
-$('examObjective').onclick=()=>{examRasdMode='objective';renderExamRasd()};
-$('examEssay').onclick=()=>{examRasdMode='essay';renderExamRasd()};
-$('examShowNames').onclick=()=>{examIdentityMode='name';renderExamRasd()};
-$('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};
-$('examClass').onchange=renderExamRasd;
 
 function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
@@ -4463,6 +4458,12 @@ function showPage(id){
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
 const $=id=>document.getElementById(id);
+$('examObjective').onclick=()=>{examRasdMode='objective';renderExamRasd()};
+$('examEssay').onclick=()=>{examRasdMode='essay';renderExamRasd()};
+$('examShowNames').onclick=()=>{examIdentityMode='name';renderExamRasd()};
+$('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};
+$('examClass').onchange=renderExamRasd;
+
 const side=document.querySelector('.sidebar'),keys=$('keys');
 function closeMenu(){side.classList.remove('open');$('menu').setAttribute('aria-expanded','false')}
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',side.classList.toggle('open'));
