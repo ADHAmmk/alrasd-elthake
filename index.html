@@ -4535,10 +4535,11 @@ $('examShowStudentsByCode').onclick=()=>{examIdentityMode='codeDisplay';renderEx
 $('examExportExcel').onclick=async()=>{
  const say=message=>{$('examRasdMsg').textContent=message};
  try{
+  if(examSelectedSubject===null)throw new Error('اختر المادة أولاً قبل تصدير كشف Excel.');
   if(typeof ExcelJS==='undefined')throw new Error('مكتبة Excel غير محملة. تحقق من الاتصال بالإنترنت.');
-  const classIds=examRosterClasses(),subjects=subjectsForClass(classIds[0]||1).filter(id=>allSubs.includes(id));
+  const classIds=examRosterClasses(),subjects=[examSelectedSubject];
   const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('رصد الامتحان',{views:[{rightToLeft:true}]});
-  const title=examRasdMode==='objective'?'رصد درجات الموضوعي':'رصد درجات المقالي';
+  const title=(examRasdMode==='objective'?'رصد درجات الموضوعي':'رصد درجات المقالي')+' - '+subs[examSelectedSubject];
   const codeDisplay=examIdentityMode==='codeDisplay';
   const heads=codeDisplay?['م','اسم الطالب','الرقم السري',...subjects.map(id=>subs[id]+' (15)'),'المجموع']:[examIdentityMode==='name'?'اسم الطالب':'الرقم السري',...subjects.map(id=>subs[id]+' (15)'),'المجموع'];
   ws.columns=heads.map((_,i)=>({width:i===0?32:15}));
@@ -4557,7 +4558,7 @@ $('examExportExcel').onclick=async()=>{
   });
   ws.views=[{rightToLeft:true}];ws.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
   const data=new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  const filename='رصد '+(examRasdMode==='objective'?'الموضوعي':'المقالي')+' - الصف الأول الثانوي.xlsx';
+  const filename='رصد '+(examRasdMode==='objective'?'الموضوعي':'المقالي')+' - '+subs[examSelectedSubject]+' - الصف الأول الثانوي.xlsx';
   if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw new Error('التنزيل غير متاح هنا.');await d.save({filename,data})}
   else{const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
   say('تم تصدير كشف Excel لجميع طلاب الصف الأول الثانوي ('+count+' طالب).');
