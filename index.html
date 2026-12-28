@@ -3658,6 +3658,25 @@ progress{transition:all .5s}
 .sidebar .logo,.brand .logo,.row,.line,.pv{animation:none!important}
 .main{animation:none}
 @media(max-width:720px){#start .st-stage{min-height:600px}#start .st-waves{display:none}}
+
+/* Exam grading */
+.exam-toolbar,.exam-modes,.exam-identity-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.exam-toolbar label{display:flex;align-items:center;gap:8px;font-weight:800}
+.exam-toolbar select{min-width:150px;padding:10px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font:inherit}
+.exam-identity-tools{padding:12px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px}
+.exam-identity-tools span{font-size:13px;color:var(--muted);font-weight:700}
+.exam-table-wrap{width:100%;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.exam-table{width:100%;min-width:720px;border-collapse:collapse;text-align:center}
+.exam-table th,.exam-table td{border:1px solid #b9c5d5;padding:9px 8px;white-space:nowrap}
+.exam-table th{background:#e7edf5;color:var(--navy-900);font-weight:900}
+.exam-table td:first-child{font-weight:800;text-align:right;min-width:190px}
+.exam-table input{width:92px;max-width:100%;padding:8px;border:1px solid var(--line-strong);border-radius:8px;text-align:center;font:inherit}
+.exam-table input:disabled{background:#f3f6fa;color:var(--ink);opacity:1}
+.exam-table .exam-code{min-width:140px}
+.exam-table .exam-grade{width:76px}
+.exam-modes .active{background:var(--gold-500);color:#fff}
+@media(max-width:640px){.exam-toolbar{align-items:stretch}.exam-modes{width:100%}.exam-modes button{flex:1}.exam-identity-tools button{flex:1}.exam-table th,.exam-table td{padding:7px 5px}}
+
 </style>
 
 <style id="responsive-device-fix">
@@ -4079,6 +4098,11 @@ table{max-width:100%}
       </div>
     </div>
     <div class="sections">
+      <div class="section-card" onclick="showPage('examRasd')">
+        <div class="bigico"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h4>رصد درجات الامتحانات</h4>
+        <p>رصد درجات الموضوعي والمقالي للطلاب.</p>
+      </div>
       <div class="section-card" onclick="showPage('rasd')">
         <div class="bigico"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
         <h4>رصد الدرجات</h4>
@@ -4205,6 +4229,20 @@ table{max-width:100%}
       <div id="nmsg" role="status"></div>
       <p class="hint-line">الأسماء تُحفظ في هذا الجهاز فقط.</p>
     </div>
+  </section>
+
+  <!-- Exam Grades -->
+  <section class="content-page" id="examRasd">
+    <button class="btn light back" onclick="showPage('admin')">→ إدارة البرنامج</button>
+    <div class="page-title"><div><h2>رصد درجات الامتحانات</h2><p>الصف الأول الثانوي — درجات الموضوعي والمقالي من 15 درجة لكل منهما.</p></div></div>
+    <div class="exam-toolbar">
+      <label>الفصل الدراسي <select id="examClass"></select></label>
+      <div class="exam-modes"><button type="button" class="btn gold" id="examObjective">الموضوعي</button><button type="button" class="btn" id="examEssay">المقالي</button></div>
+    </div>
+    <div class="exam-identity-tools"><button type="button" class="btn" id="examShowNames">إظهار اسم الطالب</button><button type="button" class="btn light" id="examShowCodes">إظهار الرقم السري فقط</button><span id="examIdentityStatus">طريقة العرض: اسم الطالب</span></div>
+    <div id="examRasdTable" class="exam-table-wrap"></div>
+    <p class="hint-line">كود الطالب يُحفظ عند إدخاله لأول مرة ولا يمكن تغييره من شاشة الرصد. كل من الموضوعي والمقالي من 15 درجة، والحفظ تلقائي.</p>
+    <div id="examRasdMsg" role="status"></div>
   </section>
 
   <!-- Teacher Assignment -->
@@ -4366,13 +4404,59 @@ table{max-width:100%}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script>
- function showPage(id){
+ 
+let examRasdMode='objective',examIdentityMode='name';
+function renderExamRasd(){
+ const classSelect=$('examClass'),wrap=$('examRasdTable');if(!classSelect||!wrap||!db.school)return;
+ const classIds=new Set();
+ Object.keys(db).forEach(key=>{const m=key.match(/^c(\\d+)$/);if(m)classIds.add(+m[1]);const n=key.match(/^n(\\d+)$/);if(n)classIds.add(+n[1]);});
+ Object.keys(db.classMeta||{}).forEach(key=>{if(/^\\d+$/.test(key))classIds.add(+key)});
+ if(!classIds.size)classIds.add(1);
+ const previous=classSelect.value;classSelect.textContent='';
+ [...classIds].sort((a,b)=>a-b).forEach(id=>classSelect.add(new Option('فصل '+id+'/1',String(id))));
+ if(classIds.has(+previous))classSelect.value=previous;
+ const cls=classSelect.value||String([...classIds][0]);
+ const namesList=generalNames(cls),subjects=subjectsForClass(cls).filter(id=>allSubs.includes(id));
+ db.examRasd=db.examRasd&&typeof db.examRasd==='object'?db.examRasd:{};
+ db.examRasd[cls]=db.examRasd[cls]&&typeof db.examRasd[cls]==='object'?db.examRasd[cls]:{};
+ const examClass=db.examRasd[cls];
+ const table=el('table','exam-table'),thead=el('thead'),hr=el('tr');
+ hr.append(el('th','',examIdentityMode==='name'?'اسم الطالب':'الرقم السري'));
+ hr.append(el('th','','كود الطالب'));
+ subjects.forEach(id=>hr.append(el('th','',subs[id]+' (15)')));
+ hr.append(el('th','','المجموع / 15 × المواد'));
+ thead.append(hr);table.append(thead);
+ const tbody=el('tbody');
+ namesList.forEach((studentName,index)=>{
+  const studentKey=String(index),record=examClass[studentKey]&&typeof examClass[studentKey]==='object'?examClass[studentKey]:(examClass[studentKey]={code:'',objective:{},essay:{}});
+  record.objective=record.objective||{};record.essay=record.essay||{};
+  const tr=el('tr');
+  tr.append(el('td','',examIdentityMode==='name'?studentName:(record.code||'—')));
+  const codeCell=el('td',''),codeInput=el('input','exam-code');codeInput.type='text';codeInput.inputMode='numeric';codeInput.autocomplete='off';codeInput.placeholder='أدخل الكود';codeInput.value=record.code||'';codeInput.setAttribute('aria-label','كود الطالب '+(index+1));codeInput.disabled=!!record.code;
+  codeInput.onchange=()=>{const code=codeInput.value.trim();if(!code)return;const duplicate=Object.keys(examClass).some(key=>key!==studentKey&&examClass[key]?.code===code);if(duplicate){$('examRasdMsg').textContent='هذا الكود مستخدم لطالب آخر في الفصل نفسه.';codeInput.value='';return}record.code=code;save().then(()=>{ $('examRasdMsg').textContent='تم حفظ كود الطالب وتثبيته.';renderExamRasd()})};
+  codeCell.append(codeInput);tr.append(codeCell);
+  const values=examRasdMode==='objective'?record.objective:record.essay;let total=0;
+  subjects.forEach(subjectId=>{const td=el('td',''),input=el('input','exam-grade');input.type='number';input.min='0';input.max='15';input.step='0.5';input.placeholder='0 - 15';input.value=values[subjectId]??'';input.setAttribute('aria-label',subs[subjectId]+' '+(examRasdMode==='objective'?'موضوعي':'مقالي')+' للطالب '+studentName);input.onchange=()=>{const raw=input.value.trim(),value=raw===''?'':Number(raw);if(value!==''&&(!Number.isFinite(value)||value<0||value>15)){input.value=values[subjectId]??'';$('examRasdMsg').textContent='الدرجة يجب أن تكون من 0 إلى 15.';return}if(value==='')delete values[subjectId];else values[subjectId]=value;save().then(()=>{$('examRasdMsg').textContent='تم حفظ الدرجة.';renderExamRasd()})};if(input.value!=='')total+=Number(input.value)||0;td.append(input);tr.append(td)});
+  tr.append(el('td','',String(Math.round(total*100)/100)));tbody.append(tr);
+ });
+ if(!namesList.length){const tr=el('tr');tr.append(el('td','','لا توجد أسماء طلاب في هذا الفصل. أضف الأسماء من قسم الطلاب أولاً.'));tbody.append(tr)}
+ table.append(tbody);wrap.textContent='';wrap.append(table);
+ $('examObjective').classList.toggle('active',examRasdMode==='objective');$('examEssay').classList.toggle('active',examRasdMode==='essay');
+ $('examIdentityStatus').textContent='طريقة العرض: '+(examIdentityMode==='name'?'اسم الطالب فقط':'الرقم السري فقط');
+}
+$('examObjective').onclick=()=>{examRasdMode='objective';renderExamRasd()};
+$('examEssay').onclick=()=>{examRasdMode='essay';renderExamRasd()};
+$('examShowNames').onclick=()=>{examIdentityMode='name';renderExamRasd()};
+$('examShowCodes').onclick=()=>{examIdentityMode='code';renderExamRasd()};
+$('examClass').onchange=renderExamRasd;
+
+function showPage(id){
  document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
  const page=document.getElementById(id); if(page) page.classList.add('active');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  const labels={dashboard:'الرئيسية',admin:'إدارة البرنامج',teachers:'المعلمين',manager:'متابعة مدير المدرسة',classes:'الفصول الدراسية',subjects:'المواد الدراسية',students:'الطلاب',assign:'توزيع المواد',grading:'إعدادات الرصد',reports:'التقارير والتصدير',logs:'سجل العمليات',rasd:'رصد الدرجات',gate:'تسجيل الدخول',chg:'تغيير الرمز السري'};
  document.getElementById('crumb').textContent=labels[id]||'الرئيسية';
- if(id==='dashboard'&&typeof updateDashboardMetrics==='function')updateDashboardMetrics(); if(id==='classes')drawClassTools(); if(id==='subjects')drawSchoolSubjects();
+ if(id==='dashboard'&&typeof updateDashboardMetrics==='function')updateDashboardMetrics(); if(id==='classes')drawClassTools(); if(id==='subjects')drawSchoolSubjects(); if(id==='examRasd')renderExamRasd();
  closeMenu(); keys.hidden=true; document.body.classList.remove('pad');
  window.scrollTo({top:0,behavior:'smooth'});
 }
