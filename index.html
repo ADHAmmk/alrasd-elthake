@@ -4409,8 +4409,8 @@ let examRasdMode='objective',examIdentityMode='name';
 function renderExamRasd(){
  const classSelect=$('examClass'),wrap=$('examRasdTable');if(!classSelect||!wrap||!db.school)return;
  const classIds=new Set();
- Object.keys(db).forEach(key=>{const m=key.match(/^c(\\d+)$/);if(m)classIds.add(+m[1]);const n=key.match(/^n(\\d+)$/);if(n)classIds.add(+n[1]);});
- Object.keys(db.classMeta||{}).forEach(key=>{if(/^\\d+$/.test(key))classIds.add(+key)});
+ Object.keys(db).forEach(key=>{const m=key.match(/^c(\d+)$/);if(m)classIds.add(+m[1]);const n=key.match(/^n(\d+)$/);if(n)classIds.add(+n[1]);});
+ Object.keys(db.classMeta||{}).forEach(key=>{if(/^\d+$/.test(key))classIds.add(+key)});
  if(!classIds.size)classIds.add(1);
  const previous=classSelect.value;classSelect.textContent='';
  [...classIds].sort((a,b)=>a-b).forEach(id=>classSelect.add(new Option('فصل '+id+'/1',String(id))));
