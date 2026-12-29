@@ -6523,6 +6523,56 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   align-self: end !important;
   margin-top: 0 !important;
 }
+
+/* ضبط مربعات الرصد على الهاتف ومنع تداخلها */
+@media (max-width: 600px) {
+  #list .cells {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 78px)) !important;
+    justify-content: start !important;
+    align-items: start !important;
+    column-gap: 10px !important;
+    row-gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #list .cells > label {
+    box-sizing: border-box !important;
+    width: 78px !important;
+    min-width: 78px !important;
+    max-width: 78px !important;
+  }
+  #list .cells > label > input,
+  #list .cells > label .grade-entry {
+    box-sizing: border-box !important;
+    width: 78px !important;
+    min-width: 0 !important;
+    max-width: 78px !important;
+  }
+  #list .cells .grade-entry {
+    display: flex !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+  }
+  #list .cells .grade-entry > input {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  #list .cells .grade-entry .grade-mic {
+    flex: 0 0 26px !important;
+    width: 26px !important;
+    min-width: 26px !important;
+  }
+  #list .cells > .sum,
+  #list .cells > .junior-grand-total {
+    box-sizing: border-box !important;
+    width: 78px !important;
+    min-width: 78px !important;
+    max-width: 78px !important;
+  }
+}
 </style>
 
 </body></html>
