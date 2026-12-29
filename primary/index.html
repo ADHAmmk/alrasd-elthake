@@ -5195,6 +5195,16 @@ function refreshSchoolClassState(){
  if(level==='ابتدائي'&&!db.preparatoryClassesManuallyConfigured){db.classIds=[];db.preparatoryClassesManuallyConfigured=true;save()}
  if(!Array.isArray(db.classIds))db.classIds=level==='ابتدائي'?[]:level==='ابتدائي'?[1,2,3,4,5,6]:[1,2,3,4,5,6,7];
  if(level==='ابتدائي'&&!db.classIds.length){db.classIds=[1,2,3,4,5,6];db.classMeta=db.classMeta||{};db.classIds.forEach(id=>db.classMeta[String(id)]={grade:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'][id-1]})}
+ // ترحيل المدارس القديمة مرة واحدة لضمان وجود فصل واحد على الأقل لكل صف ابتدائي.
+ if(level==='ابتدائي'&&!db.primarySixGradesInitialized){
+  db.classMeta=db.classMeta&&typeof db.classMeta==='object'?db.classMeta:{};
+  const grades=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'];
+  for(const grade of grades){
+   const hasGrade=db.classIds.some(id=>(db.classMeta[String(id)]||{}).grade===grade);
+   if(!hasGrade){const next=Math.max(0,...db.classIds.map(Number).filter(Number.isFinite))+1;db.classIds.push(next);db.classMeta[String(next)]={grade,path:''}}
+  }
+  db.primarySixGradesInitialized=true;db.classIds.sort((a,b)=>a-b);save();
+ }
  const stored=db.classIds,valid=[...new Set(stored.map(Number).filter(n=>Number.isInteger(n)&&n>=1))].sort((a,b)=>a-b);
  allCls=level==='ابتدائي'?valid:(valid.length?valid:[1,2,3,4,5,6,7]);db.classIds=[...allCls];
  if(typeof refreshClassOptions==='function')refreshClassOptions();
@@ -5263,7 +5273,7 @@ function checks(box,items){items.forEach(([v,text])=>{const l=el('label'),i=el('
 function groupedChecks(box,groups){const target=$(box);target.textContent='';groups.forEach(group=>{if(!group.items.length)return;const heading=el('div','section-head',group.title);heading.style.gridColumn='1 / -1';target.append(heading);checks(box,group.items)})}
 function classGroups(ids){
  const level=db.school?.level||'ثانوي';
- if(level==='ابتدائي')return ['الأول الابتدائي','الثاني الابتدائي'].map(grade=>({title:'فصول '+grade,items:ids.filter(id=>classMeta(id).grade===grade).map(id=>[id,classLabel(id)])}));
+ if(level==='ابتدائي')return ['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'].map(grade=>({title:'فصول '+grade,items:ids.filter(id=>classMeta(id).grade===grade).map(id=>[id,classLabel(id)])}));
  if(level==='ابتدائي')return [{title:'فصول المرحلة الابتدائية',items:ids.map(id=>[id,classLabel(id)])}];
  return [{title:'فصول الصف الأول الثانوي',items:ids.filter(id=>classMeta(id).grade!=='الثاني بكالوريا').map(id=>[id,classLabel(id)])},{title:'فصول الصف الثاني بكالوريا',items:ids.filter(id=>classMeta(id).grade==='الثاني بكالوريا').map(id=>[id,classLabel(id)])}]
 }
