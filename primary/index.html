@@ -3664,6 +3664,38 @@ progress{transition:all .5s}
 .sum-cards .sum-card b{font-size:22px;font-weight:900;line-height:1.2}
 .sum-cards .sum-card small{font-size:12px;font-weight:700;opacity:.75}
 @media(max-width:520px){.sum.sum-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum-cards .sum-card{min-height:88px;padding:9px 4px;gap:5px;border-radius:12px}.sum-cards .sum-card span{font-size:11px;line-height:1.35}.sum-cards .sum-card b{font-size:19px}.sum-cards .sum-card small{font-size:10px}}
+
+/* توحيد مقاسات مربعات إدخال الدرجات في الابتدائي والإعدادي مع الثانوي */
+#list .row > input,
+#list .row .grade-entry > input,
+#list .cells label > input {
+  box-sizing: border-box;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  height: 42px;
+  min-height: 42px;
+  flex: 0 0 78px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 20px !important;
+  font-weight: 800;
+  line-height: 1.2;
+}
+#list .cells { gap: 8px; align-items: start; }
+#list .cells label { min-width: 0; }
+#list .row .grade-entry { gap: 5px; flex: 0 0 auto; }
+@media (max-width: 768px) {
+  #list .row > input,
+  #list .row .grade-entry > input,
+  #list .cells label > input {
+    width: 78px !important;
+    min-width: 78px !important;
+    max-width: 78px !important;
+    flex-basis: 78px;
+  }
+}
+
 </style>
 
 <style id="responsive-device-fix">
