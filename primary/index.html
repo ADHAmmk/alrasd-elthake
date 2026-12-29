@@ -4518,11 +4518,11 @@ async function apiSchool(id){
   return null;
  }
 }
-async function apiSaveSchool(id,data){
+async function apiSaveSchool(id,data,keepalive=false){
  const access=schoolAccessFor(id);
  if(!access)return false;
  try{
-  const r=await fetch('/api/school/'+encodeURIComponent(id),{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+access.token},body:JSON.stringify(data)});
+  const r=await fetch('/api/school/'+encodeURIComponent(id),{method:'PUT',keepalive,headers:{'Content-Type':'application/json',Authorization:'Bearer '+access.token},body:JSON.stringify(data)});
   if(r.status===401){clearSchoolAccess(id);return false}
   if(!r.ok)throw new Error('HTTP '+r.status);
   const result=await r.json();
@@ -4577,12 +4577,15 @@ if(db.ver!==2){Object.keys(db).forEach(k=>{if(/^(c|\d+-)[0-8]$/.test(k))delete d
 Object.keys(db).forEach(k=>{const m=k.match(/^\d+-(\d+)$/),s=db[k];if(!m||!s.a)return;const n=db['c'+m[1]]?.length||(+m[1]>8?2:4);Object.keys(s.a).forEach(i=>{if(s.a[i])s.g[i]=Array(n).fill('غ')});s.a={}});
 let localRevision=0;
 let pendingSave=Promise.resolve(true);
-const save=()=>{
- if(!db.school)return Promise.resolve(false);
+let syncTimer=null;
+let latestSyncSnapshot=null;
+let latestSyncId='';
+let syncInProgress=false;
+const persistLocal=()=>{
+ if(!db.school)return false;
  const id=schoolKey(db.school);
- let snapshot;
  try{
-  snapshot=JSON.parse(JSON.stringify(db));
+  const snapshot=JSON.parse(JSON.stringify(db));
   localStorage.setItem(ACTIVE_SCHOOL_KEY,id);
   localStorage.setItem(schoolStorageKey(id),JSON.stringify(snapshot));
   let registry=[];try{registry=JSON.parse(localStorage.getItem(SCHOOL_REGISTRY_KEY))||[]}catch(e){}
@@ -4591,14 +4594,32 @@ const save=()=>{
   localStorage.setItem(SCHOOL_REGISTRY_KEY,JSON.stringify(registry));
   updateDashboardMetrics();
   localRevision++;
+  latestSyncId=id;latestSyncSnapshot=snapshot;
+  return true;
  }catch(e){
   setSyncStatus('تعذر حفظ البيانات على هذا الجهاز. تحقق من مساحة التخزين في المتصفح.');
-  return Promise.resolve(false);
+  return false;
  }
- const write=()=>apiSaveSchool(id,snapshot);
+};
+const flushPendingSync=(keepalive=false)=>{
+ if(syncTimer){clearTimeout(syncTimer);syncTimer=null}
+ if(!latestSyncSnapshot||!latestSyncId)return pendingSave;
+ const id=latestSyncId,snapshot=latestSyncSnapshot;
+ latestSyncSnapshot=null;latestSyncId='';
+ const write=()=>apiSaveSchool(id,snapshot,keepalive);
  pendingSave=pendingSave.then(write,write);
  return pendingSave;
 };
+const save=()=>{
+ if(!persistLocal())return Promise.resolve(false);
+ if(syncTimer)clearTimeout(syncTimer);
+ // Save each keystroke locally, but sync with the server only after typing pauses.
+ syncTimer=setTimeout(()=>{syncTimer=null;flushPendingSync(false)},1400);
+ return Promise.resolve(true);
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushPendingSync(true)});
+window.addEventListener('pagehide',()=>{flushPendingSync(true)});
+window.addEventListener('beforeunload',()=>{flushPendingSync(true)});
 const isPrimaryStage=()=>db.school?.level==='ابتدائي';
 const baseCols=(s,c=$('cls')?.value||1)=>{const grade=classMeta(c).grade,annual=PRIMARY_ANNUAL_BY_GRADE[grade]||[];return annual.includes(subs[s])?[['أعمال السنة',100]]:[['التقييم الشهري',15],['المواظبة والسلوك',5],['كراسة الواجب',5],['التقييم الأسبوعي',10]]};
 const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s,c).reduce((a,x)=>a+x[1],0)]]:baseCols(+s,c);
