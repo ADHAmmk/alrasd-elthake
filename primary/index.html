@@ -4600,8 +4600,8 @@ const save=()=>{
  return pendingSave;
 };
 const isPrimaryStage=()=>db.school?.level==='ابتدائي';
-const baseCols=s=>{const grade=classMeta($('cls')?.value||1).grade,annual=PRIMARY_ANNUAL_BY_GRADE[grade]||[];return annual.includes(subs[s])?[['أعمال السنة',100]]:[['التقييم الشهري',15],['المواظبة والسلوك',5],['كراسة الواجب',5],['التقييم الأسبوعي',10]]};
-const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s).reduce((a,x)=>a+x[1],0)]]:baseCols(+s);
+const baseCols=(s,c=$('cls')?.value||1)=>{const grade=classMeta(c).grade,annual=PRIMARY_ANNUAL_BY_GRADE[grade]||[];return annual.includes(subs[s])?[['أعمال السنة',100]]:[['التقييم الشهري',15],['المواظبة والسلوك',5],['كراسة الواجب',5],['التقييم الأسبوعي',10]]};
+const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s,c).reduce((a,x)=>a+x[1],0)]]:baseCols(+s,c);
 const cols=()=>colsFor($('cls').value,$('sub').value);
 const teacherKey=()=>role?.t?(role.t.id||encodeURIComponent(role.t.n.trim().toLowerCase().replace(/\s+/g,'_'))):'';
 const teacherKeyByName=t=>(t?.id||encodeURIComponent((t?.n||'').trim().toLowerCase().replace(/\s+/g,'_')));
