@@ -6345,7 +6345,40 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   width: auto !important;
   min-width: 0 !important;
 }
-#list .cells .sum { min-width: 78px !important; }
+#list .cells > .sum,
+#list .junior-grand-total {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 78px !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  gap: 1px !important;
+  padding: 2px 3px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+#list .cells > .sum span,
+#list .junior-grand-total span {
+  display: block !important;
+  max-width: 100% !important;
+  font-size: 9px !important;
+  line-height: 1.05 !important;
+  white-space: nowrap !important;
+}
+#list .cells > .sum b,
+#list .junior-grand-total b {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
 
 /* إجمالي الإعدادي بجوار خانات الدرجات وبنفس مقاسها مع الحفاظ على لونه */
 #list .junior-grand-total {
