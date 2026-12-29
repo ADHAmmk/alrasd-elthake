@@ -6295,4 +6295,57 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
 })();
 </script>
 
+
+<style id="rasd-grade-box-layout-fix">
+/* تثبيت حجم ومسافات خانات الدرجات في الابتدائي والإعدادي */
+#list .cells {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, 78px) !important;
+  justify-content: start !important;
+  align-items: start !important;
+  column-gap: 10px !important;
+  row-gap: 10px !important;
+  width: 100% !important;
+}
+#list .cells > label {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  box-sizing: border-box !important;
+}
+#list .cells input,
+#list .cells .grade-entry input,
+#list .row > input,
+#list .row .grade-entry input {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  flex: 0 0 78px !important;
+  padding: 6px 4px !important;
+  margin: 0 !important;
+  text-align: center !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+}
+#list .cells .grade-entry {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  min-width: 0 !important;
+}
+#list .cells .sum { min-width: 78px !important; }
+</style>
+
 </body></html>
