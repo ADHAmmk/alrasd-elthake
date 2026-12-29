@@ -6416,7 +6416,7 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
 #list .cells { column-gap: 10px !important; row-gap: 10px !important; }
 
 /* ضبط موحّد لمربعات رصد الثانوي والإعدادي على الشاشات الصغيرة */
-#list .cells {
+#list.junior-grade-layout .cells {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 76px), 1fr)) !important;
   align-items: stretch !important;
@@ -6424,7 +6424,7 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   width: 100% !important;
   min-width: 0 !important;
 }
-#list .cells > label {
+#list.junior-grade-layout .cells > label {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -6436,7 +6436,7 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   text-align: center !important;
   white-space: normal !important;
 }
-#list .cells > label > span {
+#list.junior-grade-layout .cells > label > span {
   display: flex !important;
   align-items: flex-end !important;
   justify-content: center !important;
@@ -6447,8 +6447,8 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   overflow-wrap: anywhere !important;
   font-size: 10px !important;
 }
-#list .cells input,
-#list .cells .grade-entry input {
+#list.junior-grade-layout .cells input,
+#list.junior-grade-layout .cells .grade-entry input {
   box-sizing: border-box !important;
   width: 100% !important;
   min-width: 0 !important;
@@ -6462,21 +6462,21 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   text-align: center !important;
   font-size: 16px !important;
 }
-#list .cells .grade-entry {
+#list.junior-grade-layout .cells .grade-entry {
   display: flex !important;
   flex: 1 1 auto !important;
   width: 100% !important;
   min-width: 0 !important;
   gap: 3px !important;
 }
-#list .cells .grade-entry .grade-mic {
+#list.junior-grade-layout .cells .grade-entry .grade-mic {
   flex: 0 0 34px !important;
   width: 34px !important;
   min-width: 34px !important;
   height: 42px !important;
 }
-#list .cells > .sum,
-#list .cells > .junior-grand-total {
+#list.junior-grade-layout .cells > .sum,
+#list.junior-grade-layout .cells > .junior-grand-total {
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6495,26 +6495,26 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   overflow: hidden !important;
   white-space: normal !important;
 }
-#list .cells > .sum span,
-#list .cells > .junior-grand-total span {
+#list.junior-grade-layout .cells > .sum span,
+#list.junior-grade-layout .cells > .junior-grand-total span {
   display: block !important;
   max-width: 100% !important;
   font-size: 9px !important;
   line-height: 1.05 !important;
   white-space: nowrap !important;
 }
-#list .cells > .sum b,
-#list .cells > .junior-grand-total b {
+#list.junior-grade-layout .cells > .sum b,
+#list.junior-grade-layout .cells > .junior-grand-total b {
   flex: 0 0 auto !important;
   min-width: 0 !important;
   font-size: 15px !important;
   line-height: 1 !important;
 }
 @media (max-width: 420px) {
-  #list .cells { gap: 6px !important; }
-  #list .cells > label > span { font-size: 9px !important; }
-  #list .cells input,
-  #list .cells .grade-entry input { font-size: 15px !important; }
+  #list.junior-grade-layout .cells { gap: 6px !important; }
+  #list.junior-grade-layout .cells > label > span { font-size: 9px !important; }
+  #list.junior-grade-layout .cells input,
+  #list.junior-grade-layout .cells .grade-entry input { font-size: 15px !important; }
 }
 
 </style>
