@@ -4620,6 +4620,7 @@ const save=()=>{
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushPendingSync(true)});
 window.addEventListener('pagehide',()=>{flushPendingSync(true)});
 window.addEventListener('beforeunload',()=>{flushPendingSync(true)});
+document.getElementById('grading')?.addEventListener('focusout',e=>{if(!e.relatedTarget||!e.currentTarget.contains(e.relatedTarget))flushPendingSync(false)});
 const isPrimaryStage=()=>db.school?.level==='ابتدائي';
 const baseCols=(s,c=$('cls')?.value||1)=>{const grade=classMeta(c).grade,annual=PRIMARY_ANNUAL_BY_GRADE[grade]||[];return annual.includes(subs[s])?[['أعمال السنة',100]]:[['التقييم الشهري',15],['المواظبة والسلوك',5],['كراسة الواجب',5],['التقييم الأسبوعي',10]]};
 const colsFor=(c,s,teacher)=>db[sheetKey(c,s,teacher)]?.tot?[['المجموع',baseCols(+s,c).reduce((a,x)=>a+x[1],0)]]:baseCols(+s,c);
@@ -4723,7 +4724,7 @@ function actions(){const s=sheet(),c=cols();$('actions').textContent='';
  if(s.sent){const t=document.createElement('input');t.id='why';t.placeholder='سبب إعادة الفتح';$('actions').append(t);
   btn('إعادة فتح الكشف','light',()=>{if(!t.value.trim()){$('msg').textContent='اكتب سبب إعادة الفتح أولاً.';return}s.log.push([new Date().toISOString(),'أُعيد فتحه: '+t.value]);s.sent=false;save();render()});return}
  if(col>=0&&col<c.length-1)btn('التالي: '+c[col+1][0]+' ←','gold',()=>{col++;render();window.scrollTo({top:0})});
- btn('إرسال للاعتماد','',()=>{if(summary()<N){$('msg').textContent='لم يكتمل الكشف: أكمل كل الخانات أو حدد الغائبين.';return}s.sent=true;(s.log??=[]).push([new Date().toISOString(),'أُرسل للاعتماد'+(role?.t?' — '+role.t.n:' — الإدارة')]);save();render()})}
+ btn('إرسال للاعتماد','',()=>{if(summary()<N){$('msg').textContent='لم يكتمل الكشف: أكمل كل الخانات أو حدد الغائبين.';return}s.sent=true;(s.log??=[]).push([new Date().toISOString(),'أُرسل للاعتماد'+(role?.t?' — '+role.t.n:' — الإدارة')]);save();flushPendingSync(false);render()})}
 function config(){const box=$('cfg');box.hidden=box.previousElementSibling.hidden=!!role?.t||!!sheet().tot;box.textContent='';const c=cols().map(x=>[...x]);
  c.forEach((x,j)=>{const d=document.createElement('div');[0,1].forEach(k=>{const e=document.createElement('input');e.id=`c${j}_${k}`;e.value=x[k];e.setAttribute('aria-label',k?'الدرجة العظمى':'اسم الخانة');
   e.onchange=()=>{const v=k?+num(e.value):e.value.trim();if(!v){e.value=x[k];return}c[j][k]=v;db['c'+$('sub').value]=c;save();render()};d.append(e)});box.append(d)})}
