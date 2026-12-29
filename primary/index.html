@@ -4441,7 +4441,7 @@ const PRIMARY_ANNUAL_BY_GRADE={
 const SECONDARY_CORE_IDS=[];
 const BACC_CORE_IDS=[];
 const BACC_PATH_SUBJECTS={};
-function classMeta(cls){db.classMeta=db.classMeta&&typeof db.classMeta==='object'?db.classMeta:{};const level=db.school?.level||'ثانوي';return db.classMeta[String(cls)]||{grade:level==='ابتدائي'?'الأول الابتدائي':level==='ابتدائي'?'الأول الابتدائي':'الأول الثانوي',path:''}}
+function classMeta(cls){db.classMeta=db.classMeta&&typeof db.classMeta==='object'?db.classMeta:{};const level=db.school?.level||'ثانوي';return db.classMeta[String(cls)]||{grade:'الأول الابتدائي',path:''}}
 function subjectsForClass(cls){
  const meta=classMeta(cls),disabled=new Set((Array.isArray(db.disabledSubjects)?db.disabledSubjects:[]).map(Number));
  const core=JUNIOR_GRADE_SUBJECTS[meta.grade]||[];
@@ -5207,9 +5207,10 @@ function drawTeachers(){refreshClassOptions();const assignedClasses=editing?teac
  const z=el('button','abs','إعادة الرمز');z.onclick=()=>{t.ch=true;delete t.p;save();z.textContent='عاد إلى 1111'};
  const d=el('button','abs','حذف المعلم');d.onclick=()=>{if(!confirm('حذف المعلم '+t.n+'؟'))return;db.teachers.splice(k,1);save();drawTeachers()};const ed=el('button','abs','تعديل / إضافة فصل');ed.onclick=()=>editTeacher(t);r.append(b,ed,z,d);box.append(r)})}
 function classLabel(c){
- const m=classMeta(c),level=db.school?.level||'ثانوي';
- if(level==='ابتدائي'){const grade=m.grade||'الأول الابتدائي',number=allCls.filter(id=>classMeta(id).grade===grade).indexOf(c)+1;return `${grade==='الأول الابتدائي'?'1':grade==='الثاني الابتدائي'?'2':'3'}/${number}`}if(level==='ابتدائي'){const grade=m.grade||'الصف',number=allCls.filter(id=>classMeta(id).grade===grade).indexOf(c)+1;return `${({ 'الأول الابتدائي':'1','الثاني الابتدائي':'2','الثالث الابتدائي':'3','الرابع الابتدائي':'4','الخامس الابتدائي':'5','السادس الابتدائي':'6' }[grade]||'')}/${number}`}
- const isBacc=m.grade==='الثاني بكالوريا',sameGrade=allCls.filter(id=>(classMeta(id).grade==='الثاني بكالوريا')===isBacc),number=sameGrade.indexOf(c)+1;return `${isBacc?'2':'1'}/${number}${isBacc?' · الثاني بكالوريا':' · الأول الثانوي'}${m.path?' · '+m.path:''}`
+ const m=classMeta(c),grade=m.grade||'الأول الابتدائي';
+ const number=allCls.filter(id=>classMeta(id).grade===grade).indexOf(c)+1;
+ const prefix={'الأول الابتدائي':'1','الثاني الابتدائي':'2','الثالث الابتدائي':'3','الرابع الابتدائي':'4','الخامس الابتدائي':'5','السادس الابتدائي':'6'}[grade]||'';
+ return prefix+'/'+number;
 }
 function refreshClassOptions(){
  const keep=+$('cls').value,keepNames=+$('ncls').value;
@@ -5232,12 +5233,11 @@ function refreshClassOptions(){
 function drawClassTools(){const box=$('classTools');if(!box)return;box.textContent='';$('classToolsMsg').textContent='';if(!allCls.length)box.append(el('div','note','لا توجد فصول مضافة بعد. اضغط «إضافة فصل دراسي» لإنشاء الفصول بنفسك.'));allCls.forEach(c=>{const row=el('div','row'),name=el('b','',classLabel(c)),button=el('button','btn light','تفريغ درجات الفصل'),del=el('button','btn light','حذف الفصل');button.type=del.type='button';button.onclick=()=>clearClassGrades(c,button);del.onclick=()=>deleteClass(c);row.append(name,button,del);box.append(row)});const add=el('button','btn gold','＋ إضافة فصل دراسي');add.type='button';add.style.marginTop='14px';add.onclick=addClass;box.append(add)}
 async function addClass(){
  const level=db.school?.level||'ثانوي';let grade='',path='';
- if(level==='ابتدائي'||level==='ابتدائي'){
-  const choices=level==='ابتدائي'?['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي']:['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'];
-  const answer=window.prompt('اختر الصف الجديد بكتابة رقمه:\n'+choices.map((x,i)=>(i+1)+' = '+x).join('\n'),'1');if(answer===null)return;
+ if(level==='ابتدائي'){
+  const choices=['الأول الابتدائي','الثاني الابتدائي','الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي'];
+  const answer=window.prompt('اختر الصف الجديد بكتابة رقمه:\\n'+choices.map((x,i)=>(i+1)+' = '+x).join('\\n'),'1');if(answer===null)return;
   const n=Number(answer);if(!Number.isInteger(n)||n<1||n>choices.length){$('classToolsMsg').textContent='اختيار الصف غير صحيح.';return}grade=choices[n-1];
- }else{
-  const answer=window.prompt('حدد الصف الجديد:\n1 = الصف الأول الثانوي\n2 = الصف الثاني بكالوريا','1');if(answer===null)return;
+ }  const answer=window.prompt('حدد الصف الجديد:\n1 = الصف الأول الثانوي\n2 = الصف الثاني بكالوريا','1');if(answer===null)return;
   const normalized=answer.trim();if(!['1','2','الأول الثانوي','الثاني بكالوريا'].includes(normalized)){$('classToolsMsg').textContent='اختيار الصف غير صحيح.';return}
   const isBacc=normalized==='2'||normalized==='الثاني بكالوريا';grade=isBacc?'الثاني بكالوريا':'الأول الثانوي';
   if(isBacc){const choices=Object.keys(BACC_PATH_SUBJECTS);const answerPath=window.prompt('اختر مسار الصف الثاني بكالوريا بكتابة رقمه:\n'+choices.map((x,i)=>(i+1)+' = '+x).join('\n'),'1');if(answerPath===null)return;const n=Number(answerPath);if(!Number.isInteger(n)||n<1||n>choices.length){$('classToolsMsg').textContent='اختيار المسار غير صحيح.';return}path=choices[n-1]}
