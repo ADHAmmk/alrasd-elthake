@@ -6298,7 +6298,7 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
 
 <style id="rasd-grade-box-layout-fix">
 /* تثبيت حجم ومسافات خانات الدرجات في الابتدائي والإعدادي */
-#list .cells {
+#list.junior-grade-layout .cells {
   display: grid !important;
   grid-template-columns: repeat(auto-fill, 78px) !important;
   justify-content: start !important;
@@ -6307,7 +6307,7 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   row-gap: 10px !important;
   width: 100% !important;
 }
-#list .cells > label {
+#list.junior-grade-layout .cells > label {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -6318,10 +6318,10 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   max-width: 78px !important;
   box-sizing: border-box !important;
 }
-#list .cells input,
-#list .cells .grade-entry input,
-#list .row > input,
-#list .row .grade-entry input {
+#list.junior-grade-layout .cells input,
+#list.junior-grade-layout .cells .grade-entry input,
+#list.junior-grade-layout .row > input,
+#list.junior-grade-layout .row .grade-entry input {
   display: block !important;
   box-sizing: border-box !important;
   width: 78px !important;
@@ -6337,7 +6337,7 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   font-size: 18px !important;
   line-height: 1.2 !important;
 }
-#list .cells .grade-entry {
+#list.junior-grade-layout .cells .grade-entry {
   display: flex !important;
   flex: 0 0 auto !important;
   align-items: center !important;
@@ -6345,8 +6345,8 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   width: auto !important;
   min-width: 0 !important;
 }
-#list .cells > .sum,
-#list .junior-grand-total {
+#list.junior-grade-layout .cells > .sum,
+#list.junior-grade-layout .junior-grand-total {
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6364,16 +6364,16 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   margin: 0 !important;
   overflow: visible !important;
 }
-#list .cells > .sum span,
-#list .junior-grand-total span {
+#list.junior-grade-layout .cells > .sum span,
+#list.junior-grade-layout .junior-grand-total span {
   display: block !important;
   max-width: 100% !important;
   font-size: 9px !important;
   line-height: 1.05 !important;
   white-space: nowrap !important;
 }
-#list .cells > .sum b,
-#list .junior-grand-total b {
+#list.junior-grade-layout .cells > .sum b,
+#list.junior-grade-layout .junior-grand-total b {
   flex: 0 0 auto !important;
   min-width: 0 !important;
   font-size: 15px !important;
@@ -6381,7 +6381,7 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
 }
 
 /* إجمالي الإعدادي بجوار خانات الدرجات وبنفس مقاسها مع الحفاظ على لونه */
-#list .junior-grand-total {
+#list.junior-grade-layout .junior-grand-total {
   box-sizing: border-box !important;
   display: flex !important;
   flex-direction: column !important;
@@ -6400,20 +6400,20 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   overflow: visible !important;
   white-space: normal !important;
 }
-#list .junior-grand-total span {
+#list.junior-grade-layout .junior-grand-total span {
   display: block !important;
   max-width: 100% !important;
   font-size: 9px !important;
   line-height: 1.05 !important;
   white-space: nowrap !important;
 }
-#list .junior-grand-total b {
+#list.junior-grade-layout .junior-grand-total b {
   flex: 0 0 auto !important;
   min-width: 0 !important;
   font-size: 15px !important;
   line-height: 1 !important;
 }
-#list .cells { column-gap: 10px !important; row-gap: 10px !important; }
+#list.junior-grade-layout .cells { column-gap: 10px !important; row-gap: 10px !important; }
 
 /* ضبط موحّد لمربعات رصد الثانوي والإعدادي على الشاشات الصغيرة */
 #list.junior-grade-layout .cells {
