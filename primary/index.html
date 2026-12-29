@@ -6365,13 +6365,34 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   line-height: 1 !important;
   white-space: nowrap !important;
 }
+/* رفع بطاقات الملخص لمستوى خانات إدخال الدرجات نفسها */
+#list .cells .sum-cards .sum-card {
+  margin-top: 25px !important;
+}
 @media (max-width: 600px) {
-  #list .cells { gap: 18px !important; }
+  #list .cells {
+    gap: 14px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
   #list .cells .sum-cards .sum-card {
-    flex-basis: 116px !important;
-    width: 116px !important;
-    min-width: 116px !important;
-    max-width: 116px !important;
+    flex-basis: 108px !important;
+    width: 108px !important;
+    min-width: 108px !important;
+    max-width: 108px !important;
+    margin-top: 25px !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    max-height: 62px !important;
+    padding: 5px 4px !important;
+    gap: 3px !important;
+  }
+  #list .cells .sum-cards .sum-card span {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+  #list .cells .sum-cards .sum-card b {
+    font-size: 15px !important;
   }
 }
 </style>
