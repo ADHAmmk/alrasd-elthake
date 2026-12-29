@@ -3664,54 +3664,68 @@ progress{transition:all .5s}
 .sum-cards .sum-card b{font-size:22px;font-weight:900;line-height:1.2}
 .sum-cards .sum-card small{font-size:12px;font-weight:700;opacity:.75}
 @media(max-width:520px){.sum.sum-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum-cards .sum-card{min-height:88px;padding:9px 4px;gap:5px;border-radius:12px}.sum-cards .sum-card span{font-size:11px;line-height:1.35}.sum-cards .sum-card b{font-size:19px}.sum-cards .sum-card small{font-size:10px}}
-/* تصغير بطاقات مجاميع الابتدائي لتكون بجوار خانات الدرجات */
-#list .cells .sum.sum-cards{
+/* وضع خانات التقييم وبطاقات المجاميع السبعة في صف واحد بمحاذاة موحدة */
+#list .cells{
  display:flex !important;
- flex-direction:row !important;
- flex-wrap:nowrap !important;
- align-items:center !important;
+ flex-flow:row nowrap !important;
+ align-items:flex-start !important;
  justify-content:flex-start !important;
- direction:rtl !important;
- grid-column:1 / -1 !important;
- justify-self:start !important;
- width:max-content !important;
- max-width:calc(100% - 50px) !important;
- margin-top:4px !important;
- margin-left:50px !important;
- gap:10px !important;
+ gap:22px !important;
+ width:100% !important;
+ min-width:0 !important;
+ overflow-x:auto !important;
+ padding:4px 0 8px !important;
+ box-sizing:border-box !important;
+}
+#list .cells > label{
+ flex:0 0 78px !important;
+ align-self:flex-start !important;
+}
+#list .cells .sum.sum-cards{
+ display:contents !important;
 }
 #list .cells .sum-cards .sum-card{
  box-sizing:border-box !important;
  display:flex !important;
+ flex:0 0 112px !important;
+ width:112px !important;
+ min-width:112px !important;
+ max-width:112px !important;
+ height:58px !important;
+ min-height:58px !important;
+ max-height:58px !important;
  flex-direction:column !important;
  align-items:center !important;
  justify-content:center !important;
- width:78px !important;
- min-width:78px !important;
- max-width:78px !important;
- height:48px !important;
- min-height:48px !important;
- max-height:48px !important;
- gap:1px !important;
- padding:2px 3px !important;
+ align-self:flex-start !important;
+ gap:3px !important;
+ padding:4px 6px !important;
  margin:0 !important;
  border-radius:10px !important;
  overflow:visible !important;
+ text-align:center !important;
 }
 #list .cells .sum-cards .sum-card span{
- font-size:9px !important;
- line-height:1 !important;
+ display:block !important;
+ max-width:100% !important;
+ font-size:10px !important;
+ line-height:1.2 !important;
  white-space:nowrap !important;
 }
 #list .cells .sum-cards .sum-card b{
  font-size:15px !important;
- line-height:1 !important;
+ line-height:1.1 !important;
+ white-space:nowrap !important;
 }
 #list .cells .sum-cards .sum-card small{
- font-size:8px !important;
+ font-size:9px !important;
  line-height:1 !important;
+ white-space:nowrap !important;
 }
-
+@media(max-width:600px){
+ #list .cells{gap:14px !important}
+ #list .cells .sum-cards .sum-card{flex-basis:108px !important;width:108px !important;min-width:108px !important;max-width:108px !important}
+}
 /* توحيد مقاسات مربعات إدخال الدرجات في الابتدائي والإعدادي مع الثانوي */
 #list .row > input,
 #list .row .grade-entry > input,
