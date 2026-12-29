@@ -4895,7 +4895,7 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
    }
    if(col<0){const l=document.createElement('label');l.append(el('span','',c[j][0]+' '+max),target);box.append(l)}else box.append(target)});
   if(col<0&&!s.tot){const sumValue=total(i);const l=el('div','sum');const b=el('b','',sumValue);b.id='s'+i;l.append(el('span','','المجموع '+fmax()),b);box.append(l)}
-  if(db.school?.level==='إعدادي'){const grand=el('div','sum junior-grand-total');grand.append(el('span','','المجموع العام لكل المواد'),el('b','',juniorGrandTotal(+$('cls').value,i)));row.append(grand)}
+  if(db.school?.level==='إعدادي'){const grand=el('div','sum junior-grand-total');grand.append(el('span','','المجموع العام'),el('b','',juniorGrandTotal(+$('cls').value,i)));(col<0?box:row).append(grand)}
   list.append(row)}
  drawMode();actions();config();summary()}
 function set(inp,i,j,max){clearTimeout(timer);const s=sheet(),v=num(inp.value);inp.value=v;(s.g[i]??=[])[j]=v;save();const ok=valid(v,max);
@@ -6346,6 +6346,41 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   min-width: 0 !important;
 }
 #list .cells .sum { min-width: 78px !important; }
+
+/* إجمالي الإعدادي بجوار خانات الدرجات وبنفس مقاسها مع الحفاظ على لونه */
+#list .junior-grand-total {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 78px !important;
+  width: 78px !important;
+  min-width: 78px !important;
+  max-width: 78px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  gap: 1px !important;
+  padding: 2px 3px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+#list .junior-grand-total span {
+  display: block !important;
+  max-width: 100% !important;
+  font-size: 9px !important;
+  line-height: 1.05 !important;
+  white-space: nowrap !important;
+}
+#list .junior-grand-total b {
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+#list .cells { column-gap: 10px !important; row-gap: 10px !important; }
 </style>
 
 </body></html>
