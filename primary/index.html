@@ -6264,22 +6264,32 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
 
 
 <style id="rasd-grade-box-layout-fix">
-/* تثبيت حجم ومسافات خانات الدرجات في الابتدائي والإعدادي */
+/* Final primary grade-row layout: fixed-size fields, separated summary cards */
 #list .cells {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, 78px) !important;
-  justify-content: start !important;
-  align-items: start !important;
-  column-gap: 10px !important;
-  row-gap: 10px !important;
-  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 24px !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  overflow: visible !important;
+  padding: 6px 8px 12px !important;
+  box-sizing: border-box !important;
+}
+#list .row {
+  overflow-x: auto !important;
+  max-width: 100% !important;
 }
 #list .cells > label {
   display: flex !important;
+  flex: 0 0 78px !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 5px !important;
+  gap: 7px !important;
   width: 78px !important;
   min-width: 78px !important;
   max-width: 78px !important;
@@ -6312,39 +6322,57 @@ $('bgo').onclick=()=>{if(!pending)return;const next=pending,old=db;
   width: auto !important;
   min-width: 0 !important;
 }
-#list .cells > .sum,
-#list .junior-grand-total {
-  box-sizing: border-box !important;
+#list .cells > .sum.sum-cards {
+  display: contents !important;
+}
+#list .cells .sum-cards .sum-card {
   display: flex !important;
+  flex: 0 0 124px !important;
+  width: 124px !important;
+  min-width: 124px !important;
+  max-width: 124px !important;
+  height: 66px !important;
+  min-height: 66px !important;
+  max-height: 66px !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  flex: 0 0 78px !important;
-  width: 78px !important;
-  min-width: 78px !important;
-  max-width: 78px !important;
-  height: 42px !important;
-  min-height: 42px !important;
-  max-height: 42px !important;
-  gap: 1px !important;
-  padding: 2px 3px !important;
+  align-self: flex-start !important;
+  gap: 4px !important;
+  padding: 6px 8px !important;
   margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 10px !important;
   overflow: visible !important;
+  text-align: center !important;
 }
-#list .cells > .sum span,
-#list .junior-grand-total span {
+#list .cells .sum-cards .sum-card span {
   display: block !important;
   max-width: 100% !important;
-  font-size: 9px !important;
-  line-height: 1.05 !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
   white-space: nowrap !important;
 }
-#list .cells > .sum b,
-#list .junior-grand-total b {
+#list .cells .sum-cards .sum-card b {
   flex: 0 0 auto !important;
   min-width: 0 !important;
-  font-size: 15px !important;
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+#list .cells .sum-cards .sum-card small {
+  font-size: 9px !important;
   line-height: 1 !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 600px) {
+  #list .cells { gap: 18px !important; }
+  #list .cells .sum-cards .sum-card {
+    flex-basis: 116px !important;
+    width: 116px !important;
+    min-width: 116px !important;
+    max-width: 116px !important;
+  }
 }
 </style>
 
