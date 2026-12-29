@@ -4614,7 +4614,7 @@ const save=()=>{
  if(!persistLocal())return Promise.resolve(false);
  if(syncTimer)clearTimeout(syncTimer);
  // Save each keystroke locally, but sync with the server only after typing pauses.
- syncTimer=setTimeout(()=>{syncTimer=null;flushPendingSync(false)},1400);
+ syncTimer=setTimeout(()=>{syncTimer=null;flushPendingSync(false)},15000);
  return Promise.resolve(true);
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushPendingSync(true)});
