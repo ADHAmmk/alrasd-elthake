@@ -4868,7 +4868,7 @@ function render(){N=names()?.length||0;let s=sheet();let c=cols();
  if(!N){$('count').textContent='عدد الطلاب: 0';$('prog').max=1;$('prog').value=0;$('state').textContent='لم تُضف أسماء طلاب';$('list').innerHTML=role?.t?' <div class="note">لا توجد أسماء طلاب لهذا الفصل بعد. يتولى مسؤول الإدارة إضافة الأسماء.</div>':'<div class="note">لا توجد أسماء طلاب لهذا الفصل. أضف الأسماء من إدارة البرنامج ← الطلاب.</div>';$('actions').textContent='';return}
  const chips=$('chips');chips.textContent='';
  [...c.map((x,j)=>[x[0]+' ('+x[1]+')',j]),['كل الخانات',-1]].forEach(([t,j])=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',j===col);b.onclick=()=>{col=j;render()};chips.append(b)});
- const list=$('list');list.textContent='';
+ const list=$('list');list.classList.toggle('junior-grade-layout',db.school?.level==='إعدادي');list.textContent='';
  for(let i=0;i<N;i++){const row=document.createElement('div');row.className='row'+(col<0?' all':'');
   row.innerHTML=`<b><span></span><small id="t${i}"></small></b><button class="abs" aria-pressed="${allAbs(i)}">غائب</button>`;
   row.querySelector('b span').textContent=(i+1)+'. '+nm(i);const ab=row.querySelector('.abs');ab.disabled=s.sent;ab.onclick=()=>{s.g[i]=c.map(()=>allAbs(i)?'':'غ');save();render()};
