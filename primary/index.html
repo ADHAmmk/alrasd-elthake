@@ -3666,7 +3666,19 @@ progress{transition:all .5s}
 @media(max-width:520px){.sum.sum-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum-cards .sum-card{min-height:88px;padding:9px 4px;gap:5px;border-radius:12px}.sum-cards .sum-card span{font-size:11px;line-height:1.35}.sum-cards .sum-card b{font-size:19px}.sum-cards .sum-card small{font-size:10px}}
 /* تصغير بطاقات مجاميع الابتدائي لتكون بجوار خانات الدرجات */
 #list .cells .sum.sum-cards{
- display:contents !important;
+ display:flex !important;
+ flex-direction:row !important;
+ flex-wrap:nowrap !important;
+ align-items:center !important;
+ justify-content:flex-start !important;
+ direction:rtl !important;
+ grid-column:1 / -1 !important;
+ justify-self:start !important;
+ width:max-content !important;
+ max-width:calc(100% - 50px) !important;
+ margin-top:4px !important;
+ margin-left:50px !important;
+ gap:10px !important;
 }
 #list .cells .sum-cards .sum-card{
  box-sizing:border-box !important;
